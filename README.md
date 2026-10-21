@@ -13,9 +13,9 @@
 
 ## 环境
 
-主要依赖：Python、PyTorch、NumPy、tqdm。当前部件分割脚本直接调用 CUDA，需要可用的 NVIDIA GPU 和匹配的 PyTorch 环境。成功运行的依赖版本以小组实际记录为准。
+主要依赖：Python、PyTorch、NumPy、tqdm。当前部件分割脚本直接调用 CUDA，需要可用的 NVIDIA GPU 和匹配的 PyTorch 环境。
 
-原版代码含 `np.float` 等旧接口，新版 NumPy 下可能需要兼容性修正；本 README 不代表已完成本机环境验证。
+原版代码含 `np.float` 等旧接口，新版 NumPy 下可能需要兼容性修正。
 
 ## 数据准备
 
