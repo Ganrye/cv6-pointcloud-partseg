@@ -3,6 +3,7 @@ Author: Benny
 Date: Nov 2019
 """
 import argparse
+import json
 import os
 import torch
 import datetime
@@ -15,7 +16,7 @@ import numpy as np
 
 from pathlib import Path
 from tqdm import tqdm
-from data_utils.ShapeNetDataLoader import PartNormalDataset
+from data_utils.ShapeNetDataLoader import PartNormalDataset, SPLIT_POLICY
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = BASE_DIR
@@ -44,7 +45,7 @@ def to_categorical(y, num_classes):
     return new_y
 
 
-def parse_args():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser('Model')
     parser.add_argument('--model', type=str, default='pointnet_part_seg', help='model name')
     parser.add_argument('--batch_size', type=int, default=16, help='batch Size during training')
@@ -59,7 +60,8 @@ def parse_args():
     parser.add_argument('--step_size', type=int, default=20, help='decay step for lr decay')
     parser.add_argument('--lr_decay', type=float, default=0.5, help='decay rate for lr decay')
 
-    return parser.parse_args()
+    parser.add_argument('--eval_seed', type=int, default=42, help='fixed validation/test sampling seed')
+    return parser.parse_args(argv)
 
 
 def main(args):
@@ -87,7 +89,6 @@ def main(args):
     log_dir.mkdir(exist_ok=True)
 
     '''LOG'''
-    args = parse_args()
     logger = logging.getLogger("Model")
     logger.setLevel(logging.INFO)
     formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -100,12 +101,15 @@ def main(args):
 
     root = 'data/shapenetcore_partanno_segmentation_benchmark_v0_normal/'
 
-    TRAIN_DATASET = PartNormalDataset(root=root, npoints=args.npoint, split='trainval', normal_channel=args.normal)
+    TRAIN_DATASET = PartNormalDataset(root=root, npoints=args.npoint, split='train', normal_channel=args.normal, eval_seed=args.eval_seed)
     trainDataLoader = torch.utils.data.DataLoader(TRAIN_DATASET, batch_size=args.batch_size, shuffle=True, num_workers=10, drop_last=True)
-    TEST_DATASET = PartNormalDataset(root=root, npoints=args.npoint, split='test', normal_channel=args.normal)
-    testDataLoader = torch.utils.data.DataLoader(TEST_DATASET, batch_size=args.batch_size, shuffle=False, num_workers=10)
+    VAL_DATASET = PartNormalDataset(root=root, npoints=args.npoint, split='val', normal_channel=args.normal, eval_seed=args.eval_seed)
+    valDataLoader = torch.utils.data.DataLoader(VAL_DATASET, batch_size=args.batch_size, shuffle=False, num_workers=10)
     log_string("The number of training data is: %d" % len(TRAIN_DATASET))
-    log_string("The number of test data is: %d" % len(TEST_DATASET))
+    log_string("The number of validation data is: %d" % len(VAL_DATASET))
+
+    log_string('SPLIT_PROTOCOL ' + json.dumps(TRAIN_DATASET.split_summary, sort_keys=True))
+    log_string('VAL_SAMPLING ' + json.dumps(VAL_DATASET.eval_sampling, sort_keys=True))
 
     num_classes = 16
     num_part = 50
@@ -128,12 +132,19 @@ def main(args):
             torch.nn.init.xavier_normal_(m.weight.data)
             torch.nn.init.constant_(m.bias.data, 0.0)
 
-    try:
-        checkpoint = torch.load(str(exp_dir) + '/checkpoints/best_model.pth')
+    checkpoint_path = checkpoints_dir / 'best_model.pth'
+    if checkpoint_path.is_file():
+        checkpoint = torch.load(checkpoint_path, weights_only=False)
+        if checkpoint.get('selection_split') != 'val' or checkpoint.get('split_policy') != SPLIT_POLICY:
+            raise ValueError('This checkpoint used the old trainval/test protocol. Use a new --log_dir for independent validation.')
+        if checkpoint.get('eval_sampling') != VAL_DATASET.eval_sampling:
+            raise ValueError('Evaluation sampling differs from the checkpoint. Use matching --eval_seed/--npoint or a new --log_dir.')
+        if checkpoint.get('split_fingerprints') != TRAIN_DATASET.split_summary['membership_sha256']:
+            raise ValueError('Dataset splits differ from the checkpoint. Use a new --log_dir.')
         start_epoch = checkpoint['epoch']
         classifier.load_state_dict(checkpoint['model_state_dict'])
-        log_string('Use pretrain model')
-    except:
+        log_string('Use pretrain model (selected on val)')
+    else:
         log_string('No existing model, starting training from scratch...')
         start_epoch = 0
         classifier = classifier.apply(weights_init)
@@ -204,8 +215,10 @@ def main(args):
         train_instance_acc = np.mean(mean_correct)
         log_string('Train accuracy is: %.5f' % train_instance_acc)
 
-        with torch.no_grad():
-            test_metrics = {}
+        with torch.no_grad(), torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+            # Reset model-side evaluation randomness (e.g. PointNet++ FPS) without changing training RNG.
+            torch.manual_seed(args.eval_seed)
+            val_metrics = {}
             total_correct = 0
             total_seen = 0
             total_seen_class = [0 for _ in range(num_part)]
@@ -219,7 +232,7 @@ def main(args):
 
             classifier = classifier.eval()
 
-            for batch_id, (points, label, target) in tqdm(enumerate(testDataLoader), total=len(testDataLoader), smoothing=0.9):
+            for batch_id, (points, label, target) in tqdm(enumerate(valDataLoader), total=len(valDataLoader), smoothing=0.9):
                 cur_batch_size, NUM_POINT, _ = points.size()
                 points, label, target = points.float().cuda(), label.long().cuda(), target.long().cuda()
                 points = points.transpose(2, 1)
@@ -262,41 +275,49 @@ def main(args):
                     all_shape_ious.append(iou)
                 shape_ious[cat] = np.mean(shape_ious[cat])
             mean_shape_ious = np.mean(list(shape_ious.values()))
-            test_metrics['accuracy'] = total_correct / float(total_seen)
-            test_metrics['class_avg_accuracy'] = np.mean(
+            val_metrics['accuracy'] = total_correct / float(total_seen)
+            val_metrics['class_avg_accuracy'] = np.mean(
                 np.array(total_correct_class) / np.array(total_seen_class, dtype=np.float))
             for cat in sorted(shape_ious.keys()):
                 log_string('eval mIoU of %s %f' % (cat + ' ' * (14 - len(cat)), shape_ious[cat]))
-            test_metrics['class_avg_iou'] = mean_shape_ious
-            test_metrics['inctance_avg_iou'] = np.mean(all_shape_ious)
+            val_metrics['class_avg_iou'] = mean_shape_ious
+            val_metrics['inctance_avg_iou'] = np.mean(all_shape_ious)
 
-        log_string('Epoch %d test Accuracy: %f  Class avg mIOU: %f   Inctance avg mIOU: %f' % (
-            epoch + 1, test_metrics['accuracy'], test_metrics['class_avg_iou'], test_metrics['inctance_avg_iou']))
-        if (test_metrics['inctance_avg_iou'] >= best_inctance_avg_iou):
+        log_string('Epoch %d val Accuracy: %f  Class avg mIOU: %f   Inctance avg mIOU: %f' % (
+            epoch + 1, val_metrics['accuracy'], val_metrics['class_avg_iou'], val_metrics['inctance_avg_iou']))
+        if (val_metrics['inctance_avg_iou'] >= best_inctance_avg_iou):
             logger.info('Save model...')
             savepath = str(checkpoints_dir) + '/best_model.pth'
             log_string('Saving at %s' % savepath)
             state = {
                 'epoch': epoch,
                 'train_acc': train_instance_acc,
-                'test_acc': test_metrics['accuracy'],
-                'class_avg_iou': test_metrics['class_avg_iou'],
-                'inctance_avg_iou': test_metrics['inctance_avg_iou'],
+                'val_acc': val_metrics['accuracy'],
+                'val_class_avg_iou': val_metrics['class_avg_iou'],
+                'val_instance_avg_iou': val_metrics['inctance_avg_iou'],
+                'selection_split': 'val',
+                'split_policy': SPLIT_POLICY,
+                'split_fingerprints': TRAIN_DATASET.split_summary['membership_sha256'],
+                'eval_sampling': VAL_DATASET.eval_sampling,
+                'model': args.model,
+                'normal_channel': args.normal,
+                'class_avg_iou': val_metrics['class_avg_iou'],
+                'inctance_avg_iou': val_metrics['inctance_avg_iou'],
                 'model_state_dict': classifier.state_dict(),
                 'optimizer_state_dict': optimizer.state_dict(),
             }
             torch.save(state, savepath)
             log_string('Saving model....')
 
-        if test_metrics['accuracy'] > best_acc:
-            best_acc = test_metrics['accuracy']
-        if test_metrics['class_avg_iou'] > best_class_avg_iou:
-            best_class_avg_iou = test_metrics['class_avg_iou']
-        if test_metrics['inctance_avg_iou'] > best_inctance_avg_iou:
-            best_inctance_avg_iou = test_metrics['inctance_avg_iou']
-        log_string('Best accuracy is: %.5f' % best_acc)
-        log_string('Best class avg mIOU is: %.5f' % best_class_avg_iou)
-        log_string('Best inctance avg mIOU is: %.5f' % best_inctance_avg_iou)
+        if val_metrics['accuracy'] > best_acc:
+            best_acc = val_metrics['accuracy']
+        if val_metrics['class_avg_iou'] > best_class_avg_iou:
+            best_class_avg_iou = val_metrics['class_avg_iou']
+        if val_metrics['inctance_avg_iou'] > best_inctance_avg_iou:
+            best_inctance_avg_iou = val_metrics['inctance_avg_iou']
+        log_string('Best val accuracy is: %.5f' % best_acc)
+        log_string('Best val class avg mIOU is: %.5f' % best_class_avg_iou)
+        log_string('Best val inctance avg mIOU is: %.5f' % best_inctance_avg_iou)
         global_epoch += 1
 
 

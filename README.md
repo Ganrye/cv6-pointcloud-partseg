@@ -2,6 +2,8 @@
 
 《计算机视觉》课程项目：在 ShapeNetPart 数据集上进行三维点云物体部件分割，为每个点预测部件标签。支持 PointNet、PointNet++ SSG / MSG，输入为 XYZ 坐标与物体类别，可选加入法向量；评测输出点准确率、Class mIoU、Instance mIoU 和各物体类别的 mIoU。
 
+当前流程：**train 更新参数 → 独立 val 固定点评测并选模 → test 固定点最终测试**。三个划分在物体层面互不重叠。
+
 基于 [PointNet / PointNet++ PyTorch 实现](https://github.com/yanx27/Pointnet_Pointnet2_pytorch)。来源与许可证见 [UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)。
 
 ## 环境
@@ -26,7 +28,7 @@ GPU 检查应输出 `True`。以下命令直接使用项目解释器，无需激
 
 ```text
 cv6-pointcloud-partseg/
-├── train_partseg.py          # 训练入口：训练、逐轮评测、保存最优权重
+├── train_partseg.py          # 训练入口：train 训练、val 选模、保存最优权重
 ├── test_partseg.py           # 测试入口：加载已有权重并计算指标
 ├── models/                  # PointNet / PointNet++ 模型与损失
 ├── data_utils/
@@ -48,21 +50,21 @@ cv6-pointcloud-partseg/
 
 | 入口 | 用途 | 关键参数 |
 |---|---|---|
-| `train_partseg.py` | 从数据集训练模型，并保存最优权重 | `--model`、`--epoch`、`--batch_size`、`--npoint`、`--log_dir` |
-| `test_partseg.py` | 加载指定实验的权重，在 test 上评测 | `--log_dir`、`--batch_size`、`--num_point`、`--num_votes` |
+| `train_partseg.py` | train 训练、val 评测并保存最优权重 | `--model`、`--epoch`、`--batch_size`、`--npoint`、`--log_dir`、`--eval_seed` |
+| `test_partseg.py` | 加载指定实验的权重，在 test 上评测 | `--log_dir`、`--batch_size`、`--num_point`、`--num_votes`、`--eval_seed` |
 
 ### 1. 先运行一轮，检查完整流程
 
 ```powershell
-.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 1 --batch_size 4 --npoint 2048 --log_dir pointnet_xyz_check
+.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 1 --batch_size 4 --npoint 2048 --eval_seed 42 --log_dir pointnet_xyz_val_check
 ```
 
-这会使用完整 trainval 划分，完成一轮训练和 test 评测，并将结果保存到 `log/part_seg/pointnet_xyz_check/`。一轮结果仅用于确认流程，不代表模型最终性能。
+这会仅使用 train 划分训练，完成一轮训练和独立 val 评测，并将结果保存到 `log/part_seg/pointnet_xyz_val_check/`。一轮结果仅用于确认流程，不代表模型最终性能。
 
 ### 2. 正式训练
 
 ```powershell
-.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 251 --batch_size 4 --npoint 2048 --log_dir pointnet_xyz_run01
+.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 251 --batch_size 4 --npoint 2048 --eval_seed 42 --log_dir pointnet_xyz_val_run01
 ```
 
 每次独立实验使用新的 `--log_dir`。脚本会尝试加载同名目录中的旧权重，但当前逻辑不支持完整恢复优化器等训练状态。
@@ -75,10 +77,11 @@ cv6-pointcloud-partseg/
 |---|---|---|
 | `--model` | `pointnet_part_seg` | 网络结构名称，对应 `models/<名称>.py`；可选的部件分割模型见下表。新模型应使用新的实验目录。 |
 | `--epoch` | `251` | 训练循环的目标总轮数，不是额外增加的轮数。新实验用 `--epoch 1` 检查流程；已有权重时的起始轮次见下文。 |
-| `--batch_size` | `16` | 每批物体数，同时用于训练和训练中的逐轮 test 评测。每个物体包含 `--npoint` 个点；显存不足时减小。本机已验证 `4`。训练会丢弃最后不足一批的样本。 |
+| `--batch_size` | `16` | 每批物体数，同时用于训练和训练中的逐轮 val 评测。每个物体包含 `--npoint` 个点；显存不足时减小。本机已验证 `4`。训练会丢弃最后不足一批的样本。 |
 | `--npoint` | `2048` | 每个物体采样的点数，用于训练和逐轮评测；例如 `--npoint 2048`。点数越多通常越占显存。 |
 | `--normal` | 关闭 | 加入法向量：输入由 XYZ 三维变为 XYZ＋法向量六维。它是开关，直接写 `--normal`，后面不跟 `True`；不写表示仅用 XYZ。 |
-| `--log_dir` | 按当前日期时间生成目录名 | 实验名称，例如 `pointnet_xyz_run01`，实际目录为 `log/part_seg/pointnet_xyz_run01/`。用于保存日志和权重，也决定是否尝试加载旧权重；填写目录名，不是 `.pth` 文件路径。省略时生成 `YYYY-MM-DD_HH-MM` 名称。 |
+| `--log_dir` | 按当前日期时间生成目录名 | 实验名称，例如 `pointnet_xyz_val_run01`，实际目录为 `log/part_seg/pointnet_xyz_val_run01/`。用于保存日志和权重，也决定是否尝试加载旧权重；填写目录名，不是 `.pth` 文件路径。省略时生成 `YYYY-MM-DD_HH-MM` 名称。 |
+| `--eval_seed` | `42` | **训练期间的 val 评测种子。** 例如 `--eval_seed 42` 使每个 val 物体在每轮评测时使用固定的采样点，并固定评测中的模型随机操作。该值保存进权重，供以后测试时读取。train 的点采样、增强和模型初始化仍保持随机。 |
 | `--gpu` | `0` | 使用的 NVIDIA GPU 编号，本机单卡使用 `--gpu 0`。当前脚本没有 CPU 选项，也未实现多卡并行训练。 |
 | `--optimizer` | `Adam` | 优化器，填写 `Adam` 或 `SGD`，注意大小写。当前代码只有精确匹配 `Adam` 才进入 Adam 分支，其他字符串都会进入 SGD 分支；SGD 的 momentum 固定为 `0.9`。 |
 | `--learning_rate` | `0.001` | 初始学习率，例如 `--learning_rate 0.001`；训练过程中按 `--step_size` 和 `--lr_decay` 调整。 |
@@ -103,27 +106,27 @@ cv6-pointcloud-partseg/
 
 `models/` 中的 `.py` 文件定义网络结构，训练学到的参数存放在 `log/part_seg/<log_dir>/checkpoints/best_model.pth`。
 
-- **从头训练：** 使用新的 `--log_dir`，例如将 `pointnet_xyz_run01` 改为 `pointnet_xyz_run02`。
-- **尝试接着训练：** 使用已有实验的 `--log_dir`，并保持 `--model` 和 `--normal` 与原实验一致；脚本会读取其中的 `best_model.pth`。如果无法加载，当前代码会捕获异常并从头训练，启动日志中的 `Use pretrain model` 才表示加载成功。
+- **从头训练：** 使用新的 `--log_dir`，例如将 `pointnet_xyz_val_run01` 改为 `pointnet_xyz_val_run02`。
+- **尝试接着训练：** 使用已有实验的 `--log_dir`，并保持 `--model` 和 `--normal` 与原实验一致；脚本会读取其中的 `best_model.pth`。只允许加载同一独立 val 协议、相同划分指纹和相同评测采样设置的权重；加载失败会明确报错，不会悄悄从头训练。旧版 trainval/test 权重必须使用新目录重新训练，以免把看过 val/test 的模型用于独立评测。
 - **当前恢复逻辑有限：** 只恢复模型参数和检查点里的 epoch，没有恢复优化器状态、随机状态或历史最优指标；从保存的零基 epoch 本身重新循环，会重复该轮。起点是最优权重对应的轮次，可能早于上次训练的最后一轮。`--epoch 200` 表示循环目标上限为 200，不是再训练 200 轮。
 
-例如，已有 `pointnet_xyz_run01` 时，下面命令会尝试加载其权重并训练到目标轮数：
+例如，已有 `pointnet_xyz_val_run01` 时，下面命令会尝试加载其权重并训练到目标轮数：
 
 ```powershell
-.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 300 --batch_size 4 --npoint 2048 --log_dir pointnet_xyz_run01
+.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 300 --batch_size 4 --npoint 2048 --eval_seed 42 --log_dir pointnet_xyz_val_run01
 ```
 
-每次 Instance mIoU 达到本次运行的新最优值时，脚本覆盖保存 `best_model.pth`，不会保存每一轮的全部权重。重新运行时历史最优指标会重置，因此同名目录继续训练可能覆盖原有最优文件；需要保留的权重请先另行备份。
+每次 **val Instance mIoU** 达到本次运行的新最优值时，脚本覆盖保存 `best_model.pth`，不会保存每一轮的全部权重。重新运行时历史最优指标会重置，因此同名目录继续训练可能覆盖原有最优文件；需要保留的权重请先另行备份。
 
 ### 3. 测试已有权重
 
 先测试上面的一轮检查实验：
 
 ```powershell
-.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_check --batch_size 8 --num_point 2048 --num_votes 1
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_val_check --batch_size 8 --num_point 2048 --num_votes 1
 ```
 
-测试正式训练结果时，将 `--log_dir` 改为 `pointnet_xyz_run01`。测试入口自动从实验日志推断模型；测试点数、法向量选项应与训练保持一致。`--num_votes 1` 表示单次前向评测。
+测试正式训练结果时，将 `--log_dir` 改为 `pointnet_xyz_val_run01`。测试入口优先从检查点元数据读取模型，旧权重才从实验日志推断；测试点数、法向量选项应与训练保持一致。`--num_votes 1` 表示单次前向评测。
 
 #### 测试指令参数
 
@@ -131,37 +134,75 @@ cv6-pointcloud-partseg/
 
 | 参数 | 默认值 | 含义与使用方式 |
 |---|---|---|
-| `--log_dir` | **必填** | 要测试的实验名称。例如 `pointnet_xyz_run01` 会加载 `log/part_seg/pointnet_xyz_run01/checkpoints/best_model.pth`；填写实验目录名，不是完整目录或 `.pth` 路径。 |
+| `--log_dir` | **必填** | 要测试的实验名称。例如 `pointnet_xyz_val_run01` 会加载 `log/part_seg/pointnet_xyz_val_run01/checkpoints/best_model.pth`；填写实验目录名，不是完整目录或 `.pth` 路径。 |
 | `--batch_size` | `24` | 每批测试的物体数，只影响推理时的分批与显存占用。本机已验证 `8`，无需与训练的 batch size 相同。 |
 | `--num_point` | `2048` | 每个测试物体采样的点数；对应训练的 `--npoint`，建议使用相同值以保持评测设置一致。 |
 | `--normal` | 关闭 | 是否使用 XYZ＋法向量，必须与训练权重对应的输入通道一致。训练用了 `--normal`，测试也要加；训练仅用 XYZ，测试也不加。 |
+| `--eval_seed` | 自动读取权重中的种子；权重未记录时用 `42` | **测试期间的 test 评测种子。** 推荐省略，让脚本自动沿用该次训练保存的值。若明确写 `--eval_seed 7`，就使用 `7`，覆盖权重中记录的值。省略参数时，评测点仍然固定。详见下面的对应示例。 |
 | `--gpu` | `0` | 用于推理的 NVIDIA GPU 编号，本机使用 `--gpu 0`。 |
 | `--num_votes` | `3` | 对同一批采样点执行多少次前向传播，再平均分割得分；必须为正整数。`1` 表示单次推理，增大数值会增加耗时，未必提升结果；它不表示重新采样次数或训练轮数。 |
 | `-h` / `--help` | — | 打印参数帮助并退出，不执行评测。 |
 
-测试没有 `--model`、`--epoch`、`--learning_rate` 或 `--optimizer` 参数。当前代码从实验 `logs/` 目录的第一个日志文件名推断模型，再用项目 `models/` 中的结构加载权重；请保留对应日志、保持模型代码兼容，并避免在同一实验目录混用不同模型。如果只有一个单独的 `.pth` 文件，当前测试入口不能直接通过参数指定它。
+测试没有 `--model`、`--epoch`、`--learning_rate` 或 `--optimizer` 参数。新权重记录了模型名称，测试优先读取该名称，再用项目 `models/` 中的结构加载权重；旧权重回退为从实验 `logs/` 目录的第一个日志文件名推断模型。请保持模型代码兼容，旧权重还需保留对应日志，并避免在同一实验目录混用不同模型。如果只有一个单独的 `.pth` 文件，当前测试入口不能直接通过参数指定它。
 
 训练与测试参数的对应关系：
 
 | 训练设置 | 测试如何填写 |
 |---|---|
 | `--log_dir experiment_a` | 使用相同的 `--log_dir experiment_a`，即可找到该次实验的权重。 |
-| `--model pointnet_part_seg` | 测试不填写 `--model`，从实验日志推断；网络结构必须与权重匹配。 |
+| `--model pointnet_part_seg` | 测试不填写 `--model`，从检查点元数据读取，旧权重回退到日志；结构必须与权重匹配。 |
 | `--npoint 2048` | 建议填写 `--num_point 2048`；注意参数名称不同。 |
+| `--eval_seed 42` | 推荐省略，自动读取权重中保存的 `42`；显式填写 `--eval_seed 42` 效果相同。 |
 | 使用 / 不使用 `--normal` | 测试必须保持相同的法向量开关。 |
 | `--batch_size 4` | 测试可以使用 `--batch_size 8`，根据可用显存调整。 |
+
+#### `--eval_seed` 在训练和测试中如何对应
+
+`eval_seed` 是**评测随机种子的编号**，可填写 `0` 到 `4294967295` 的整数；例如 `42`、`7`。每个物体根据自己的 ID 和这个编号生成固定的采样点。点数由训练的 `--npoint`、测试的 `--num_point` 决定，种子数值的大小没有精度高低之分。
+
+训练与测试的取值规则不同：
+
+| 场景 | 实际使用的种子 | 作用 |
+|---|---|---|
+| 训练时省略 `--eval_seed` | `42` | 固定每轮 val 的评测点，并将 `42` 保存进检查点。 |
+| 训练时填写 `--eval_seed 7` | `7` | 固定每轮 val 的评测点，并将 `7` 保存进检查点。 |
+| 测试时省略 `--eval_seed`，权重记录了 `7` | `7` | 自动沿用这次训练记录的评测设置。 |
+| 测试时填写 `--eval_seed 42`，权重记录了 `7` | `42` | 命令行参数优先，改用另一套测试采样点，并改变评测中的模型随机操作；权重本身不会被修改。 |
+| 测试时省略 `--eval_seed`，旧权重没有记录种子 | `42` | 使用默认种子固定测试点；旧权重的历史训练和选模流程仍保持原有性质。 |
+
+例如，下面这次训练明确使用种子 `7`：
+
+```powershell
+.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 1 --batch_size 4 --npoint 2048 --eval_seed 7 --log_dir pointnet_xyz_seed7_run01
+```
+
+测试该次权重时，**推荐省略 `--eval_seed`，自动读取保存的 `7`**：
+
+```powershell
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_seed7_run01 --batch_size 8 --num_point 2048 --num_votes 1
+```
+
+也可以明确写出同一个值，下面的测试命令与上一条使用相同的评测设置：
+
+```powershell
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_seed7_run01 --batch_size 8 --num_point 2048 --num_votes 1 --eval_seed 7
+```
+
+同一实验目录继续训练时，`--eval_seed` 和 `--npoint` 必须与已有权重记录一致，否则训练入口会报错。上例继续训练时仍需填写 `--eval_seed 7`；省略会采用训练默认值 `42`，与原记录冲突。需要更换种子做新实验时，请使用新的 `--log_dir`。
+
+公平比较不同模型或 XYZ/法向量输入时，应保持相同的评测种子和点数。val 与 test 包含不同物体，各自固定自己的点；训练命令中的这个参数只作用于 val 评测。**单独设置 `eval_seed` 无法使整次训练完全可复现**，模型初始化、train 采样、增强等随机过程仍未统一固定。
 
 例如，使用法向量的一组训练与测试命令为：
 
 ```powershell
-.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --normal --epoch 251 --batch_size 4 --npoint 2048 --log_dir pointnet_normal_run01
+.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --normal --epoch 251 --batch_size 4 --npoint 2048 --eval_seed 42 --log_dir pointnet_normal_run01
 .\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_normal_run01 --normal --batch_size 8 --num_point 2048 --num_votes 1
 ```
 
 直接测试本机已经生成的一轮检查权重：
 
 ```powershell
-.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_check_20261022 --batch_size 8 --num_point 2048 --num_votes 1
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_val_fixed_20261022 --batch_size 8 --num_point 2048 --num_votes 1
 ```
 
 结果会打印在终端并追加到该实验的 `eval.txt`，包括点准确率、平均部件准确率、Class mIoU、Instance mIoU 和各物体类别 mIoU。当前测试入口不生成逐点着色图或三维可视化。
@@ -171,7 +212,7 @@ cv6-pointcloud-partseg/
 ```text
 log/part_seg/<log_dir>/
 ├── checkpoints/best_model.pth # 最优权重
-├── logs/<model>.txt          # 训练日志与逐轮指标
+├── logs/<model>.txt          # 训练日志、逐轮 val 指标、划分与采样配置
 └── eval.txt                  # 独立测试的指标
 ```
 
@@ -182,6 +223,28 @@ log/part_seg/<log_dir>/
 .\.venv\Scripts\python.exe test_partseg.py --help
 ```
 
-**实验划分注意：** 当前上游流程使用 trainval 训练、test 选模。本机数据的 train/val、train/test、val/test 列表分别有 9、23、3 个重复物体；正式对照实验前需处理划分重叠，并改为 train 训练、val 选模、test 最终评测。
+## 数据划分与固定评测点
 
-**2026-10-22 测试：** 已完成 PointNet XYZ 一轮训练（trainval 13,998 个物体，2048 点，batch size 4）、权重保存及独立全量测试（2,874 条记录，batch size 8）。独立测试准确率 83.76%、Class mIoU 61.04%、Instance mIoU 67.66%。
+训练入口仅创建 train、val 数据集：train 用于参数更新，val 用于每轮评测并按 **val Instance mIoU** 保存 `best_model.pth`。训练过程不读取 test 点云、不使用 test 指标选模；训练完成后，使用 `test_partseg.py` 对选定权重做最终测试，避免反复根据 test 结果调参。
+
+原始 JSON 的 train/val、train/test、val/test 分别重叠 9、23、3 个物体。DataLoader 保留原始文件，按 **test > val > train** 的优先级确定唯一归属：test 全部保留，val 排除 test 成员，train 排除 val 和 test 成员。匹配键为“类别目录/物体 ID”，不会把不同类别的同名文件混为一谈。
+
+| 划分 | 原始物体数 | 当前有效物体数 | 用途 |
+|---|---:|---:|---|
+| train | 12,137 | 12,105 | 随机采样、增强、反向传播 |
+| val | 1,870 | 1,867 | 固定采样，选最优权重 |
+| test | 2,874 | 2,874 | 固定采样，最终独立测试 |
+
+**固定采样方法：** 对每个 val/test 物体，将采样方法版本、`eval_seed` 和“类别目录/物体 ID”拼成字符串，计算 SHA-256；将前 4 字节按小端解释为局部种子，创建 NumPy `RandomState`（MT19937），再按 `npoints` 有放回采样。保持原版有放回采样策略，只固定索引，不按照真实部件标签挑点。
+
+这样无需预先导出另一份数据，相同物体、种子、点数和原始文件会生成完全相同的采样点，与读取顺序、worker 数量、训练随机数及 XYZ/法向量开关无关；评测 RNG 不消耗训练的 NumPy RNG。归一化在载入时完成一次，避免缓存内容被反复修改。
+
+训练仍用随机点和随机增强。val/test 的模型侧随机数也在独立 PyTorch RNG 上下文中固定，控制 PointNet++ 内部 FPS 等随机操作，同时恢复训练 RNG 状态。固定输入点不等于保证跨 GPU/软件版本逐位一致；改变 batch size 或投票次数也可能改变 PointNet++ 内部随机采样轨迹。
+
+采样设置（版本、种子、点数、有放回策略）、有效划分数量及成员指纹会写入日志和新检查点。训练时省略 `--eval_seed` 使用 `42`；测试时省略则优先读取权重保存的种子，仅在权重没有记录时回退到 `42`。可以在训练日志的 `VAL_SAMPLING`、测试日志的 `TEST_SAMPLING` 中查看最终生效的 `seed`。改变点数或种子就是改变评测设置，不应将结果直接作为同一条件下的比较。
+
+数据回归检查：
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_partseg_data.py" -v
+```

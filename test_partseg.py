@@ -3,6 +3,7 @@ Author: Benny
 Date: Nov 2019
 """
 import argparse
+import json
 import os
 from data_utils.ShapeNetDataLoader import PartNormalDataset
 import torch
@@ -35,7 +36,7 @@ def to_categorical(y, num_classes):
     return new_y
 
 
-def parse_args():
+def parse_args(argv=None):
     '''PARAMETERS'''
     parser = argparse.ArgumentParser('PointNet')
     parser.add_argument('--batch_size', type=int, default=24, help='batch size in testing')
@@ -44,7 +45,8 @@ def parse_args():
     parser.add_argument('--log_dir', type=str, required=True, help='experiment root')
     parser.add_argument('--normal', action='store_true', default=False, help='use normals')
     parser.add_argument('--num_votes', type=int, default=3, help='aggregate segmentation scores with voting')
-    return parser.parse_args()
+    parser.add_argument('--eval_seed', type=int, default=None, help='fixed evaluation seed; defaults to checkpoint setting, otherwise 42')
+    return parser.parse_args(argv)
 
 
 def main(args):
@@ -57,7 +59,6 @@ def main(args):
     experiment_dir = 'log/part_seg/' + args.log_dir
 
     '''LOG'''
-    args = parse_args()
     logger = logging.getLogger("Model")
     logger.setLevel(logging.INFO)
     formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -68,22 +69,34 @@ def main(args):
     log_string('PARAMETER ...')
     log_string(args)
 
+    checkpoint = torch.load(experiment_dir + '/checkpoints/best_model.pth', weights_only=False)
+    if args.eval_seed is None:
+        args.eval_seed = checkpoint.get('eval_sampling', {}).get('seed', 42)
+    if checkpoint.get('selection_split') != 'val':
+        log_string('LEGACY CHECKPOINT: trained/selected under the old trainval/test protocol; results are not an independent test estimate.')
+    if args.num_votes < 1:
+        raise ValueError('--num_votes must be positive')
+
     root = 'data/shapenetcore_partanno_segmentation_benchmark_v0_normal/'
 
-    TEST_DATASET = PartNormalDataset(root=root, npoints=args.num_point, split='test', normal_channel=args.normal)
+    TEST_DATASET = PartNormalDataset(root=root, npoints=args.num_point, split='test', normal_channel=args.normal, eval_seed=args.eval_seed)
     testDataLoader = torch.utils.data.DataLoader(TEST_DATASET, batch_size=args.batch_size, shuffle=False, num_workers=4)
     log_string("The number of test data is: %d" % len(TEST_DATASET))
+    log_string('SPLIT_PROTOCOL ' + json.dumps(TEST_DATASET.split_summary, sort_keys=True))
+    log_string('TEST_SAMPLING ' + json.dumps(TEST_DATASET.eval_sampling, sort_keys=True))
     num_classes = 16
     num_part = 50
 
     '''MODEL LOADING'''
-    model_name = os.listdir(experiment_dir + '/logs')[0].split('.')[0]
+    model_name = checkpoint.get('model') or os.listdir(experiment_dir + '/logs')[0].split('.')[0]
+    if 'normal_channel' in checkpoint and checkpoint['normal_channel'] != args.normal:
+        raise ValueError('--normal must match the training checkpoint')
     MODEL = importlib.import_module(model_name)
     classifier = MODEL.get_model(num_part, normal_channel=args.normal).cuda()
-    checkpoint = torch.load(str(experiment_dir) + '/checkpoints/best_model.pth')
     classifier.load_state_dict(checkpoint['model_state_dict'])
 
-    with torch.no_grad():
+    with torch.no_grad(), torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+        torch.manual_seed(args.eval_seed)
         test_metrics = {}
         total_correct = 0
         total_seen = 0
