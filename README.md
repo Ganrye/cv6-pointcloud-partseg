@@ -300,5 +300,3 @@ log/part_seg/<log_dir>/
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
-
-**日志与可视化验证（2026-10-22）：** 本机检查实验 `pointnet_logs_vis_20261022` 已完成两轮完整 train/val 和 2,874 个 test 物体评测；生成两轮真实学习曲线、16 类指标图、16 个真实物体三视图与交互报告。日志、指标计算及预测导出的 6 项回归检查通过。两轮仅用于验证流程，不代表最终模型性能。
