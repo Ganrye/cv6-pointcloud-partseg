@@ -1,326 +1,159 @@
-"""
-Author: Benny
-Date: Nov 2019
-"""
+"""Train on train, select checkpoints on val, and record each run independently."""
 import argparse
+from datetime import datetime
+import importlib
 import json
 import os
-import torch
-import datetime
-import logging
-import sys
-import importlib
-import shutil
-import provider
-import numpy as np
-
 from pathlib import Path
-from tqdm import tqdm
+import shutil
+import sys
+import time
+
+import torch
 from data_utils.ShapeNetDataLoader import PartNormalDataset, SPLIT_POLICY
+from experiment_utils import ExperimentRun, file_sha256
+from partseg_engine import train_epoch, evaluate
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = BASE_DIR
-sys.path.append(os.path.join(ROOT_DIR, 'models'))
-
-seg_classes = {'Earphone': [16, 17, 18], 'Motorbike': [30, 31, 32, 33, 34, 35], 'Rocket': [41, 42, 43],
-               'Car': [8, 9, 10, 11], 'Laptop': [28, 29], 'Cap': [6, 7], 'Skateboard': [44, 45, 46], 'Mug': [36, 37],
-               'Guitar': [19, 20, 21], 'Bag': [4, 5], 'Lamp': [24, 25, 26, 27], 'Table': [47, 48, 49],
-               'Airplane': [0, 1, 2, 3], 'Pistol': [38, 39, 40], 'Chair': [12, 13, 14, 15], 'Knife': [22, 23]}
-seg_label_to_cat = {}  # {0:Airplane, 1:Airplane, ...49:Table}
-for cat in seg_classes.keys():
-    for label in seg_classes[cat]:
-        seg_label_to_cat[label] = cat
-
-
-def inplace_relu(m):
-    classname = m.__class__.__name__
-    if classname.find('ReLU') != -1:
-        m.inplace=True
-
-def to_categorical(y, num_classes):
-    """ 1-hot encodes a tensor """
-    new_y = torch.eye(num_classes)[y.cpu().data.numpy(),]
-    if (y.is_cuda):
-        return new_y.cuda()
-    return new_y
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'models'))
 
 
 def parse_args(argv=None):
-    parser = argparse.ArgumentParser('Model')
-    parser.add_argument('--model', type=str, default='pointnet_part_seg', help='model name')
-    parser.add_argument('--batch_size', type=int, default=16, help='batch Size during training')
-    parser.add_argument('--epoch', default=251, type=int, help='epoch to run')
-    parser.add_argument('--learning_rate', default=0.001, type=float, help='initial learning rate')
-    parser.add_argument('--gpu', type=str, default='0', help='specify GPU devices')
-    parser.add_argument('--optimizer', type=str, default='Adam', help='Adam or SGD')
-    parser.add_argument('--log_dir', type=str, default=None, help='log path')
-    parser.add_argument('--decay_rate', type=float, default=1e-4, help='weight decay')
-    parser.add_argument('--npoint', type=int, default=2048, help='point Number')
-    parser.add_argument('--normal', action='store_true', default=False, help='use normals')
-    parser.add_argument('--step_size', type=int, default=20, help='decay step for lr decay')
-    parser.add_argument('--lr_decay', type=float, default=0.5, help='decay rate for lr decay')
-
-    parser.add_argument('--eval_seed', type=int, default=42, help='fixed validation/test sampling seed')
+    parser = argparse.ArgumentParser('Train ShapeNetPart with independent validation')
+    parser.add_argument('--model', default='pointnet_part_seg')
+    parser.add_argument('--batch_size', type=int, default=16)
+    parser.add_argument('--epoch', type=int, default=251)
+    parser.add_argument('--learning_rate', type=float, default=0.001)
+    parser.add_argument('--gpu', default='0')
+    parser.add_argument('--optimizer', default='Adam')
+    parser.add_argument('--log_dir', default=None)
+    parser.add_argument('--decay_rate', type=float, default=1e-4)
+    parser.add_argument('--npoint', type=int, default=2048)
+    parser.add_argument('--normal', action='store_true')
+    parser.add_argument('--step_size', type=int, default=20)
+    parser.add_argument('--lr_decay', type=float, default=0.5)
+    parser.add_argument('--eval_seed', type=int, default=42, help='fixed validation sampling and model evaluation seed')
+    parser.add_argument('--num_workers', type=int, default=10, help='train/val DataLoader worker processes; use 0 to disable multiprocessing')
     return parser.parse_args(argv)
 
 
+def inplace_relu(module):
+    if isinstance(module, torch.nn.ReLU):
+        module.inplace = True
+
+
+def weights_init(module):
+    if isinstance(module, (torch.nn.Conv2d, torch.nn.Linear)):
+        torch.nn.init.xavier_normal_(module.weight)
+        if module.bias is not None:
+            torch.nn.init.zeros_(module.bias)
+
+
 def main(args):
-    def log_string(str):
-        logger.info(str)
-        print(str)
-
-    '''HYPER PARAMETER'''
-    os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
-
-    '''CREATE DIR'''
-    timestr = str(datetime.datetime.now().strftime('%Y-%m-%d_%H-%M'))
-    exp_dir = Path('./log/')
-    exp_dir.mkdir(exist_ok=True)
-    exp_dir = exp_dir.joinpath('part_seg')
-    exp_dir.mkdir(exist_ok=True)
-    if args.log_dir is None:
-        exp_dir = exp_dir.joinpath(timestr)
-    else:
-        exp_dir = exp_dir.joinpath(args.log_dir)
-    exp_dir.mkdir(exist_ok=True)
-    checkpoints_dir = exp_dir.joinpath('checkpoints/')
-    checkpoints_dir.mkdir(exist_ok=True)
-    log_dir = exp_dir.joinpath('logs/')
-    log_dir.mkdir(exist_ok=True)
-
-    '''LOG'''
-    logger = logging.getLogger("Model")
-    logger.setLevel(logging.INFO)
-    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    file_handler = logging.FileHandler('%s/%s.txt' % (log_dir, args.model))
-    file_handler.setLevel(logging.INFO)
-    file_handler.setFormatter(formatter)
-    logger.addHandler(file_handler)
-    log_string('PARAMETER ...')
-    log_string(args)
-
-    root = 'data/shapenetcore_partanno_segmentation_benchmark_v0_normal/'
-
-    TRAIN_DATASET = PartNormalDataset(root=root, npoints=args.npoint, split='train', normal_channel=args.normal, eval_seed=args.eval_seed)
-    trainDataLoader = torch.utils.data.DataLoader(TRAIN_DATASET, batch_size=args.batch_size, shuffle=True, num_workers=10, drop_last=True)
-    VAL_DATASET = PartNormalDataset(root=root, npoints=args.npoint, split='val', normal_channel=args.normal, eval_seed=args.eval_seed)
-    valDataLoader = torch.utils.data.DataLoader(VAL_DATASET, batch_size=args.batch_size, shuffle=False, num_workers=10)
-    log_string("The number of training data is: %d" % len(TRAIN_DATASET))
-    log_string("The number of validation data is: %d" % len(VAL_DATASET))
-
-    log_string('SPLIT_PROTOCOL ' + json.dumps(TRAIN_DATASET.split_summary, sort_keys=True))
-    log_string('VAL_SAMPLING ' + json.dumps(VAL_DATASET.eval_sampling, sort_keys=True))
-
-    num_classes = 16
-    num_part = 50
-
-    '''MODEL LOADING'''
-    MODEL = importlib.import_module(args.model)
-    shutil.copy('models/%s.py' % args.model, str(exp_dir))
-    shutil.copy('models/pointnet2_utils.py', str(exp_dir))
-
-    classifier = MODEL.get_model(num_part, normal_channel=args.normal).cuda()
-    criterion = MODEL.get_loss().cuda()
-    classifier.apply(inplace_relu)
-
-    def weights_init(m):
-        classname = m.__class__.__name__
-        if classname.find('Conv2d') != -1:
-            torch.nn.init.xavier_normal_(m.weight.data)
-            torch.nn.init.constant_(m.bias.data, 0.0)
-        elif classname.find('Linear') != -1:
-            torch.nn.init.xavier_normal_(m.weight.data)
-            torch.nn.init.constant_(m.bias.data, 0.0)
-
-    checkpoint_path = checkpoints_dir / 'best_model.pth'
-    if checkpoint_path.is_file():
-        checkpoint = torch.load(checkpoint_path, weights_only=False)
-        if checkpoint.get('selection_split') != 'val' or checkpoint.get('split_policy') != SPLIT_POLICY:
-            raise ValueError('This checkpoint used the old trainval/test protocol. Use a new --log_dir for independent validation.')
-        if checkpoint.get('eval_sampling') != VAL_DATASET.eval_sampling:
-            raise ValueError('Evaluation sampling differs from the checkpoint. Use matching --eval_seed/--npoint or a new --log_dir.')
-        if checkpoint.get('split_fingerprints') != TRAIN_DATASET.split_summary['membership_sha256']:
-            raise ValueError('Dataset splits differ from the checkpoint. Use a new --log_dir.')
-        start_epoch = checkpoint['epoch']
-        classifier.load_state_dict(checkpoint['model_state_dict'])
-        log_string('Use pretrain model (selected on val)')
-    else:
-        log_string('No existing model, starting training from scratch...')
-        start_epoch = 0
-        classifier = classifier.apply(weights_init)
-
-    if args.optimizer == 'Adam':
-        optimizer = torch.optim.Adam(
-            classifier.parameters(),
-            lr=args.learning_rate,
-            betas=(0.9, 0.999),
-            eps=1e-08,
-            weight_decay=args.decay_rate
-        )
-    else:
-        optimizer = torch.optim.SGD(classifier.parameters(), lr=args.learning_rate, momentum=0.9)
-
-    def bn_momentum_adjust(m, momentum):
-        if isinstance(m, torch.nn.BatchNorm2d) or isinstance(m, torch.nn.BatchNorm1d):
-            m.momentum = momentum
-
-    LEARNING_RATE_CLIP = 1e-5
-    MOMENTUM_ORIGINAL = 0.1
-    MOMENTUM_DECCAY = 0.5
-    MOMENTUM_DECCAY_STEP = args.step_size
-
-    best_acc = 0
-    global_epoch = 0
-    best_class_avg_iou = 0
-    best_inctance_avg_iou = 0
-
-    for epoch in range(start_epoch, args.epoch):
-        mean_correct = []
-
-        log_string('Epoch %d (%d/%s):' % (global_epoch + 1, epoch + 1, args.epoch))
-        '''Adjust learning rate and BN momentum'''
-        lr = max(args.learning_rate * (args.lr_decay ** (epoch // args.step_size)), LEARNING_RATE_CLIP)
-        log_string('Learning rate:%f' % lr)
-        for param_group in optimizer.param_groups:
-            param_group['lr'] = lr
-        momentum = MOMENTUM_ORIGINAL * (MOMENTUM_DECCAY ** (epoch // MOMENTUM_DECCAY_STEP))
-        if momentum < 0.01:
-            momentum = 0.01
-        print('BN momentum updated to: %f' % momentum)
-        classifier = classifier.apply(lambda x: bn_momentum_adjust(x, momentum))
-        classifier = classifier.train()
-
-        '''learning one epoch'''
-        for i, (points, label, target) in tqdm(enumerate(trainDataLoader), total=len(trainDataLoader), smoothing=0.9):
-            optimizer.zero_grad()
-
-            points = points.data.numpy()
-            points[:, :, 0:3] = provider.random_scale_point_cloud(points[:, :, 0:3])
-            points[:, :, 0:3] = provider.shift_point_cloud(points[:, :, 0:3])
-            points = torch.Tensor(points)
-            points, label, target = points.float().cuda(), label.long().cuda(), target.long().cuda()
-            points = points.transpose(2, 1)
-
-            seg_pred, trans_feat = classifier(points, to_categorical(label, num_classes))
-            seg_pred = seg_pred.contiguous().view(-1, num_part)
-            target = target.view(-1, 1)[:, 0]
-            pred_choice = seg_pred.data.max(1)[1]
-
-            correct = pred_choice.eq(target.data).cpu().sum()
-            mean_correct.append(correct.item() / (args.batch_size * args.npoint))
-            loss = criterion(seg_pred, target, trans_feat)
-            loss.backward()
-            optimizer.step()
-
-        train_instance_acc = np.mean(mean_correct)
-        log_string('Train accuracy is: %.5f' % train_instance_acc)
-
-        with torch.no_grad(), torch.random.fork_rng(devices=[torch.cuda.current_device()]):
-            # Reset model-side evaluation randomness (e.g. PointNet++ FPS) without changing training RNG.
-            torch.manual_seed(args.eval_seed)
-            val_metrics = {}
-            total_correct = 0
-            total_seen = 0
-            total_seen_class = [0 for _ in range(num_part)]
-            total_correct_class = [0 for _ in range(num_part)]
-            shape_ious = {cat: [] for cat in seg_classes.keys()}
-            seg_label_to_cat = {}  # {0:Airplane, 1:Airplane, ...49:Table}
-
-            for cat in seg_classes.keys():
-                for label in seg_classes[cat]:
-                    seg_label_to_cat[label] = cat
-
-            classifier = classifier.eval()
-
-            for batch_id, (points, label, target) in tqdm(enumerate(valDataLoader), total=len(valDataLoader), smoothing=0.9):
-                cur_batch_size, NUM_POINT, _ = points.size()
-                points, label, target = points.float().cuda(), label.long().cuda(), target.long().cuda()
-                points = points.transpose(2, 1)
-                seg_pred, _ = classifier(points, to_categorical(label, num_classes))
-                cur_pred_val = seg_pred.cpu().data.numpy()
-                cur_pred_val_logits = cur_pred_val
-                cur_pred_val = np.zeros((cur_batch_size, NUM_POINT)).astype(np.int32)
-                target = target.cpu().data.numpy()
-
-                for i in range(cur_batch_size):
-                    cat = seg_label_to_cat[target[i, 0]]
-                    logits = cur_pred_val_logits[i, :, :]
-                    cur_pred_val[i, :] = np.argmax(logits[:, seg_classes[cat]], 1) + seg_classes[cat][0]
-
-                correct = np.sum(cur_pred_val == target)
-                total_correct += correct
-                total_seen += (cur_batch_size * NUM_POINT)
-
-                for l in range(num_part):
-                    total_seen_class[l] += np.sum(target == l)
-                    total_correct_class[l] += (np.sum((cur_pred_val == l) & (target == l)))
-
-                for i in range(cur_batch_size):
-                    segp = cur_pred_val[i, :]
-                    segl = target[i, :]
-                    cat = seg_label_to_cat[segl[0]]
-                    part_ious = [0.0 for _ in range(len(seg_classes[cat]))]
-                    for l in seg_classes[cat]:
-                        if (np.sum(segl == l) == 0) and (
-                                np.sum(segp == l) == 0):  # part is not present, no prediction as well
-                            part_ious[l - seg_classes[cat][0]] = 1.0
-                        else:
-                            part_ious[l - seg_classes[cat][0]] = np.sum((segl == l) & (segp == l)) / float(
-                                np.sum((segl == l) | (segp == l)))
-                    shape_ious[cat].append(np.mean(part_ious))
-
-            all_shape_ious = []
-            for cat in shape_ious.keys():
-                for iou in shape_ious[cat]:
-                    all_shape_ious.append(iou)
-                shape_ious[cat] = np.mean(shape_ious[cat])
-            mean_shape_ious = np.mean(list(shape_ious.values()))
-            val_metrics['accuracy'] = total_correct / float(total_seen)
-            val_metrics['class_avg_accuracy'] = np.mean(
-                np.array(total_correct_class) / np.array(total_seen_class, dtype=np.float))
-            for cat in sorted(shape_ious.keys()):
-                log_string('eval mIoU of %s %f' % (cat + ' ' * (14 - len(cat)), shape_ious[cat]))
-            val_metrics['class_avg_iou'] = mean_shape_ious
-            val_metrics['inctance_avg_iou'] = np.mean(all_shape_ious)
-
-        log_string('Epoch %d val Accuracy: %f  Class avg mIOU: %f   Inctance avg mIOU: %f' % (
-            epoch + 1, val_metrics['accuracy'], val_metrics['class_avg_iou'], val_metrics['inctance_avg_iou']))
-        if (val_metrics['inctance_avg_iou'] >= best_inctance_avg_iou):
-            logger.info('Save model...')
-            savepath = str(checkpoints_dir) + '/best_model.pth'
-            log_string('Saving at %s' % savepath)
-            state = {
-                'epoch': epoch,
-                'train_acc': train_instance_acc,
-                'val_acc': val_metrics['accuracy'],
-                'val_class_avg_iou': val_metrics['class_avg_iou'],
-                'val_instance_avg_iou': val_metrics['inctance_avg_iou'],
-                'selection_split': 'val',
-                'split_policy': SPLIT_POLICY,
-                'split_fingerprints': TRAIN_DATASET.split_summary['membership_sha256'],
-                'eval_sampling': VAL_DATASET.eval_sampling,
-                'model': args.model,
-                'normal_channel': args.normal,
-                'class_avg_iou': val_metrics['class_avg_iou'],
-                'inctance_avg_iou': val_metrics['inctance_avg_iou'],
-                'model_state_dict': classifier.state_dict(),
-                'optimizer_state_dict': optimizer.state_dict(),
-            }
-            torch.save(state, savepath)
-            log_string('Saving model....')
-
-        if val_metrics['accuracy'] > best_acc:
-            best_acc = val_metrics['accuracy']
-        if val_metrics['class_avg_iou'] > best_class_avg_iou:
-            best_class_avg_iou = val_metrics['class_avg_iou']
-        if val_metrics['inctance_avg_iou'] > best_inctance_avg_iou:
-            best_inctance_avg_iou = val_metrics['inctance_avg_iou']
-        log_string('Best val accuracy is: %.5f' % best_acc)
-        log_string('Best val class avg mIOU is: %.5f' % best_class_avg_iou)
-        log_string('Best val inctance avg mIOU is: %.5f' % best_inctance_avg_iou)
-        global_epoch += 1
+    os.environ['CUDA_VISIBLE_DEVICES'] = args.gpu
+    experiment = ROOT / 'log' / 'part_seg' / (args.log_dir or datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
+    with ExperimentRun(experiment, 'train', args) as run:
+        log = run.logger.info
+        if not torch.cuda.is_available():
+            raise RuntimeError('Training requires CUDA')
+        if args.batch_size < 2 or args.epoch < 1 or args.step_size < 1 or args.num_workers < 0:
+            raise ValueError('Use batch_size >= 2, epoch >= 1, step_size >= 1 and num_workers >= 0')
+        device = torch.device('cuda:0')
+        root = ROOT / 'data/shapenetcore_partanno_segmentation_benchmark_v0_normal'
+        train_data = PartNormalDataset(root=root, split='train', npoints=args.npoint, normal_channel=args.normal, eval_seed=args.eval_seed)
+        val_data = PartNormalDataset(root=root, split='val', npoints=args.npoint, normal_channel=args.normal, eval_seed=args.eval_seed)
+        train_loader = torch.utils.data.DataLoader(train_data, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, drop_last=True)
+        val_loader = torch.utils.data.DataLoader(val_data, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers)
+        if not len(train_loader) or not len(val_loader):
+            raise ValueError('Empty train/val loader; check data and batch size')
+        run.update(data=train_data.split_summary, eval_sampling=val_data.eval_sampling,
+                   dataset_sizes={'train': len(train_data), 'val': len(val_data)},
+                   training_drop_last=True)
+        log('PARAMETER %s', json.dumps(vars(args), ensure_ascii=False))
+        log('SPLIT_PROTOCOL %s', json.dumps(train_data.split_summary, sort_keys=True))
+        log('VAL_SAMPLING %s', json.dumps(val_data.eval_sampling, sort_keys=True))
+        module = importlib.import_module(args.model)
+        classifier = module.get_model(50, normal_channel=args.normal).to(device)
+        criterion = module.get_loss().to(device)
+        classifier.apply(inplace_relu)
+        checkpoints = experiment / 'checkpoints'
+        checkpoints.mkdir(exist_ok=True)
+        checkpoint_path = checkpoints / 'best_model.pth'
+        checkpoint = None
+        if checkpoint_path.is_file():
+            checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
+            if checkpoint.get('selection_split') != 'val' or checkpoint.get('split_policy') != SPLIT_POLICY:
+                raise ValueError('Old trainval/test checkpoint: use a new --log_dir')
+            if checkpoint.get('eval_sampling') != val_data.eval_sampling:
+                raise ValueError('Use matching --eval_seed/--npoint or a new --log_dir')
+            if checkpoint.get('split_fingerprints') != train_data.split_summary['membership_sha256']:
+                raise ValueError('Dataset splits changed: use a new --log_dir')
+            if checkpoint.get('model', args.model) != args.model or checkpoint.get('normal_channel', args.normal) != args.normal:
+                raise ValueError('Model/normal setting differs from checkpoint')
+            classifier.load_state_dict(checkpoint['model_state_dict'])
+            start_epoch = checkpoint['epoch']
+            run.update(initial_checkpoint={'path': str(checkpoint_path), 'sha256': file_sha256(checkpoint_path),
+                                           'epoch_zero_based': start_epoch, 'mode': 'weights_only_replay_saved_epoch'})
+            log('Use pretrain model (val-selected; weights-only initialization, optimizer is new)')
+        else:
+            start_epoch = 0
+            classifier.apply(weights_init)
+            run.update(initial_checkpoint=None)
+            log('No existing model, starting training from scratch')
+        source_dir = run.directory / 'sources'
+        for relative in run.config['code']['sha256']:
+            destination = source_dir / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / relative, destination)
+        # Preserve the familiar model snapshot beside the checkpoint directory.
+        shutil.copyfile(ROOT / 'models' / f'{args.model}.py', experiment / f'{args.model}.py')
+        optimizer = (torch.optim.Adam(classifier.parameters(), lr=args.learning_rate, betas=(0.9, 0.999), eps=1e-8, weight_decay=args.decay_rate)
+                     if args.optimizer == 'Adam' else torch.optim.SGD(classifier.parameters(), lr=args.learning_rate, momentum=0.9))
+        best_score = float(checkpoint['val_instance_avg_iou']) if checkpoint else -1.0
+        best_epoch = int(checkpoint['epoch']) + 1 if checkpoint else None
+        run.update(start_epoch_zero_based=start_epoch, historical_best_val_instance_miou=best_score if checkpoint else None)
+        for epoch in range(start_epoch, args.epoch):
+            started = time.perf_counter()
+            torch.cuda.reset_peak_memory_stats()
+            lr = max(args.learning_rate * args.lr_decay ** (epoch // args.step_size), 1e-5)
+            momentum = max(0.1 * 0.5 ** (epoch // args.step_size), 0.01)
+            for group in optimizer.param_groups:
+                group['lr'] = lr
+            for layer in classifier.modules():
+                if isinstance(layer, (torch.nn.BatchNorm1d, torch.nn.BatchNorm2d)):
+                    layer.momentum = momentum
+            train = train_epoch(classifier, criterion, optimizer, train_loader, device)
+            val, categories, _, _ = evaluate(classifier, criterion, val_loader, device, args.eval_seed)
+            is_best = val['instance_miou'] >= best_score
+            if is_best:
+                best_score, best_epoch = val['instance_miou'], epoch + 1
+                torch.save({'epoch': epoch, 'train_acc': train['accuracy'], 'train_loss': train['loss'],
+                            'val_acc': val['accuracy'], 'val_loss': val['loss'],
+                            'val_class_avg_iou': val['class_miou'], 'val_instance_avg_iou': val['instance_miou'],
+                            'class_avg_iou': val['class_miou'], 'inctance_avg_iou': val['instance_miou'],
+                            'selection_split': 'val', 'split_policy': SPLIT_POLICY,
+                            'split_fingerprints': train_data.split_summary['membership_sha256'],
+                            'eval_sampling': val_data.eval_sampling, 'model': args.model, 'normal_channel': args.normal,
+                            'logging_run_id': run.run_id, 'model_state_dict': classifier.state_dict(),
+                            'optimizer_state_dict': optimizer.state_dict()}, checkpoint_path)
+            row = {'epoch': epoch + 1, 'learning_rate': lr, 'bn_momentum': momentum,
+                   'train_loss': train['loss'], 'train_nll_loss': train['nll_loss'], 'train_accuracy': train['accuracy'],
+                   'val_loss': val['loss'], 'val_nll_loss': val['nll_loss'], 'val_accuracy': val['accuracy'],
+                   'val_class_accuracy': val['class_accuracy'], 'val_class_miou': val['class_miou'],
+                   'val_instance_miou': val['instance_miou'], 'train_objects': train['objects'], 'train_points': train['points'],
+                   'val_objects': val['objects'], 'val_points': val['points'], 'train_seconds': train['seconds'],
+                   'val_seconds': val['seconds'], 'epoch_seconds_before_plotting': time.perf_counter() - started,
+                   'peak_cuda_allocated_mb': torch.cuda.max_memory_allocated() / 1024 ** 2,
+                   'is_best': is_best, 'best_epoch': best_epoch, 'best_val_instance_miou': best_score}
+            run.record_epoch(row, categories)
+            run.update(best_epoch=best_epoch, best_val_instance_miou=best_score, completed_epochs=len(run.rows))
+            log('Epoch %d/%d | train loss %.6f acc %.5f | val loss %.6f acc %.5f class mIoU %.5f instance mIoU %.5f | train %.1fs val %.1fs | best=%s',
+                epoch+1, args.epoch, train['loss'], train['accuracy'], val['loss'], val['accuracy'],
+                val['class_miou'], val['instance_miou'], train['seconds'], val['seconds'], is_best)
+            for category, values in sorted(categories.items()):
+                log('val category %s: IoU=%s objects=%d', category, values['iou'], values['count'])
+        log('Best val Instance mIoU %.6f at epoch %s; figures: %s', best_score, best_epoch, experiment / 'figures')
 
 
 if __name__ == '__main__':
-    args = parse_args()
-    main(args)
+    main(parse_args())

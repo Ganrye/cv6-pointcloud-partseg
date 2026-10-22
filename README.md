@@ -8,7 +8,7 @@
 
 ## 环境
 
-使用项目根目录的 `.venv`：Python 3.11、PyTorch 2.5.1（CUDA 12.1）、NumPy 1.23.5、tqdm 4.67.1。训练和测试需要 NVIDIA GPU，当前入口直接使用 CUDA。
+使用项目根目录的 `.venv`：Python 3.11、PyTorch 2.5.1（CUDA 12.1）、NumPy 1.23.5、tqdm 4.67.1、Matplotlib 3.8.4。训练和测试需要 NVIDIA GPU，当前入口直接使用 CUDA。
 
 以下命令均在**项目根目录的 PowerShell** 中执行：
 
@@ -22,14 +22,18 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
 ```
 
-GPU 检查应输出 `True`。以下命令直接使用项目解释器，无需激活环境。原版评测含 `np.float`，请保持 `requirements.txt` 中的 NumPy 版本；显存不足时减小 `--batch_size`。
+GPU 检查应输出 `True`。以下命令直接使用项目解释器，无需激活环境。请按 `requirements.txt` 安装固定版本，以保持采样和绘图环境一致；显存不足时减小 `--batch_size`。
 
 ## 项目结构
 
 ```text
 cv6-pointcloud-partseg/
 ├── train_partseg.py          # 训练入口：train 训练、val 选模、保存最优权重
-├── test_partseg.py           # 测试入口：加载已有权重并计算指标
+├── test_partseg.py           # 测试入口：指标、预测数据与可视化报告
+├── partseg_engine.py         # 训练/评测循环与统一指标计算
+├── experiment_utils.py       # 日志、CSV/JSON、图表和报告导出
+├── plot_results.py           # 不训练，重画已有记录的图表
+├── assets/                  # 离线交互点云报告模板
 ├── models/                  # PointNet / PointNet++ 模型与损失
 ├── data_utils/
 │   └── ShapeNetDataLoader.py # 数据划分、采样、归一化和读取
@@ -80,8 +84,9 @@ cv6-pointcloud-partseg/
 | `--batch_size` | `16` | 每批物体数，同时用于训练和训练中的逐轮 val 评测。每个物体包含 `--npoint` 个点；显存不足时减小。本机已验证 `4`。训练会丢弃最后不足一批的样本。 |
 | `--npoint` | `2048` | 每个物体采样的点数，用于训练和逐轮评测；例如 `--npoint 2048`。点数越多通常越占显存。 |
 | `--normal` | 关闭 | 加入法向量：输入由 XYZ 三维变为 XYZ＋法向量六维。它是开关，直接写 `--normal`，后面不跟 `True`；不写表示仅用 XYZ。 |
-| `--log_dir` | 按当前日期时间生成目录名 | 实验名称，例如 `pointnet_xyz_val_run01`，实际目录为 `log/part_seg/pointnet_xyz_val_run01/`。用于保存日志和权重，也决定是否尝试加载旧权重；填写目录名，不是 `.pth` 文件路径。省略时生成 `YYYY-MM-DD_HH-MM` 名称。 |
+| `--log_dir` | 按当前日期时间生成目录名 | 实验名称，例如 `pointnet_xyz_val_run01`，实际目录为 `log/part_seg/pointnet_xyz_val_run01/`。用于保存日志和权重，也决定是否尝试加载旧权重；填写目录名，不是 `.pth` 文件路径。省略时生成 `YYYY-MM-DD_HH-MM-SS` 名称。 |
 | `--eval_seed` | `42` | **训练期间的 val 评测种子。** 例如 `--eval_seed 42` 使每个 val 物体在每轮评测时使用固定的采样点，并固定评测中的模型随机操作。该值保存进权重，供以后测试时读取。train 的点采样、增强和模型初始化仍保持随机。 |
+| `--num_workers` | `10` | train/val 的 DataLoader 子进程数；设为 `0` 可关闭多进程，便于 Windows 下排查读取问题。 |
 | `--gpu` | `0` | 使用的 NVIDIA GPU 编号，本机单卡使用 `--gpu 0`。当前脚本没有 CPU 选项，也未实现多卡并行训练。 |
 | `--optimizer` | `Adam` | 优化器，填写 `Adam` 或 `SGD`，注意大小写。当前代码只有精确匹配 `Adam` 才进入 Adam 分支，其他字符串都会进入 SGD 分支；SGD 的 momentum 固定为 `0.9`。 |
 | `--learning_rate` | `0.001` | 初始学习率，例如 `--learning_rate 0.001`；训练过程中按 `--step_size` 和 `--lr_decay` 调整。 |
@@ -108,7 +113,7 @@ cv6-pointcloud-partseg/
 
 - **从头训练：** 使用新的 `--log_dir`，例如将 `pointnet_xyz_val_run01` 改为 `pointnet_xyz_val_run02`。
 - **尝试接着训练：** 使用已有实验的 `--log_dir`，并保持 `--model` 和 `--normal` 与原实验一致；脚本会读取其中的 `best_model.pth`。只允许加载同一独立 val 协议、相同划分指纹和相同评测采样设置的权重；加载失败会明确报错，不会悄悄从头训练。旧版 trainval/test 权重必须使用新目录重新训练，以免把看过 val/test 的模型用于独立评测。
-- **当前恢复逻辑有限：** 只恢复模型参数和检查点里的 epoch，没有恢复优化器状态、随机状态或历史最优指标；从保存的零基 epoch 本身重新循环，会重复该轮。起点是最优权重对应的轮次，可能早于上次训练的最后一轮。`--epoch 200` 表示循环目标上限为 200，不是再训练 200 轮。
+- **当前恢复逻辑有限：** 只恢复模型参数和检查点里的 epoch，没有恢复优化器及随机状态，但会沿用检查点的历史 val 最优阈值；从保存的零基 epoch 本身重新循环，会重复该轮。起点是最优权重对应的轮次，可能早于上次训练的最后一轮。`--epoch 200` 表示循环目标上限为 200，不是再训练 200 轮。
 
 例如，已有 `pointnet_xyz_val_run01` 时，下面命令会尝试加载其权重并训练到目标轮数：
 
@@ -116,7 +121,7 @@ cv6-pointcloud-partseg/
 .\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg --epoch 300 --batch_size 4 --npoint 2048 --eval_seed 42 --log_dir pointnet_xyz_val_run01
 ```
 
-每次 **val Instance mIoU** 达到本次运行的新最优值时，脚本覆盖保存 `best_model.pth`，不会保存每一轮的全部权重。重新运行时历史最优指标会重置，因此同名目录继续训练可能覆盖原有最优文件；需要保留的权重请先另行备份。
+每次 **val Instance mIoU** 达到本次运行的新最优值时，脚本覆盖保存 `best_model.pth`，不会保存每一轮的全部权重。同名目录继续训练时，沿用检查点的 val 最优阈值，达到或超过该值才覆盖权重。每次运行单独留档，CSV 中用 `run_id` 区分；重复的 epoch 不会被连成同一条学习曲线。
 
 ### 3. 测试已有权重
 
@@ -139,11 +144,13 @@ cv6-pointcloud-partseg/
 | `--num_point` | `2048` | 每个测试物体采样的点数；对应训练的 `--npoint`，建议使用相同值以保持评测设置一致。 |
 | `--normal` | 关闭 | 是否使用 XYZ＋法向量，必须与训练权重对应的输入通道一致。训练用了 `--normal`，测试也要加；训练仅用 XYZ，测试也不加。 |
 | `--eval_seed` | 自动读取权重中的种子；权重未记录时用 `42` | **测试期间的 test 评测种子。** 推荐省略，让脚本自动沿用该次训练保存的值。若明确写 `--eval_seed 7`，就使用 `7`，覆盖权重中记录的值。省略参数时，评测点仍然固定。详见下面的对应示例。 |
+| `--num_workers` | `4` | test 的 DataLoader 子进程数，`0` 关闭多进程。 |
+| `--vis_samples` | `16` | 测试时导出的真实点云样本数；按类别轮流、文件顺序预先选择，默认每类一个，不按预测好坏挑选。`0` 关闭点云 PNG/NPZ 导出，仍保存指标、类别图和报告。 |
 | `--gpu` | `0` | 用于推理的 NVIDIA GPU 编号，本机使用 `--gpu 0`。 |
 | `--num_votes` | `3` | 对同一批采样点执行多少次前向传播，再平均分割得分；必须为正整数。`1` 表示单次推理，增大数值会增加耗时，未必提升结果；它不表示重新采样次数或训练轮数。 |
 | `-h` / `--help` | — | 打印参数帮助并退出，不执行评测。 |
 
-测试没有 `--model`、`--epoch`、`--learning_rate` 或 `--optimizer` 参数。新权重记录了模型名称，测试优先读取该名称，再用项目 `models/` 中的结构加载权重；旧权重回退为从实验 `logs/` 目录的第一个日志文件名推断模型。请保持模型代码兼容，旧权重还需保留对应日志，并避免在同一实验目录混用不同模型。如果只有一个单独的 `.pth` 文件，当前测试入口不能直接通过参数指定它。
+测试没有 `--model`、`--epoch`、`--learning_rate` 或 `--optimizer` 参数。新权重记录了模型名称，测试优先读取该名称，再用项目 `models/` 中的结构加载权重；旧权重要求实验 `logs/` 下恰好有一个模型日志，再从其文件名推断模型。请保持模型代码兼容，旧权重还需保留对应日志，并避免在同一实验目录混用不同模型。如果只有一个单独的 `.pth` 文件，当前测试入口不能直接通过参数指定它。
 
 训练与测试参数的对应关系：
 
@@ -202,19 +209,64 @@ cv6-pointcloud-partseg/
 直接测试本机已经生成的一轮检查权重：
 
 ```powershell
-.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_val_fixed_20261022 --batch_size 8 --num_point 2048 --num_votes 1
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_logs_vis_20261022 --batch_size 8 --num_point 2048 --num_votes 1
 ```
 
-结果会打印在终端并追加到该实验的 `eval.txt`，包括点准确率、平均部件准确率、Class mIoU、Instance mIoU 和各物体类别 mIoU。当前测试入口不生成逐点着色图或三维可视化。
+结果会打印到终端并追加到该实验的 `eval.txt`。每次测试还会新建 `evaluations/<eval_id>/`，保存完整指标、逐物体结果、类别图、点云三视图及可旋转的离线 HTML 报告。
 
-每个实验的主要输出：
+## 日志与可视化
+
+训练和测试会自动生成下列文件，数据仍仅从 train/val/test 各自读取：
 
 ```text
 log/part_seg/<log_dir>/
-├── checkpoints/best_model.pth # 最优权重
-├── logs/<model>.txt          # 训练日志、逐轮 val 指标、划分与采样配置
-└── eval.txt                  # 独立测试的指标
+├── checkpoints/best_model.pth       # 按 val Instance mIoU 选出的权重
+├── logs/<model>.txt                # 累计训练文本日志
+├── metrics.csv                    # 每轮汇总，含 run_id；可用 Excel 打开
+├── metrics.jsonl                  # 每轮完整记录，含各类别 IoU 和物体数
+├── figures/                       # 最近一次训练会话的图表
+│   ├── learning_curves.png         # loss、准确率、val mIoU、学习率
+│   └── val_category_iou.png        # 该会话最后一轮的 val 各类别 IoU
+├── runs/<run_id>/
+│   ├── config.json                # 本次训练配置、环境、来源、状态、总耗时
+│   ├── events.log                 # 本次训练文本日志；失败时含异常
+│   ├── sources/                   # 运行时源代码与依赖文件副本
+│   ├── history.csv                # 仅本次训练会话的逐轮指标
+│   └── figures/                   # 本次会话图表，后续运行不会覆盖
+├── eval.txt                       # 累计测试文本日志
+└── evaluations/<eval_id>/          # 每次测试独立目录，ID 使用 UTC 时间
+    ├── config.json                # 最终生效参数、权重 SHA-256、划分与采样配置
+    ├── metrics.json               # 总体及各类别指标，数值为 0～1
+    ├── per_category.csv           # 类别名、物体数、平均形状 IoU
+    ├── per_shape.csv              # 所有测试物体的 ID、类别、点数、准确率、IoU
+    ├── report.html                # 离线交互报告：可旋转/缩放，同步三个视图
+    ├── figures/                   # 类别柱状图；真实标签/预测/错误点 PNG
+    └── predictions/               # 选定样本的 points、truth、prediction 数组（NPZ）
 ```
+
+**每轮记录：** train/val 总 loss、分割 NLL、点准确率、val 部件平均准确率、Class/Instance mIoU、学习率、BatchNorm momentum、实际处理的物体/点数、train/val 耗时、绘图前的 epoch 耗时、GPU 张量分配峰值、是否更新最优权重及最优 epoch。训练会丢弃最后不足一批的样本，因此实际训练数可能小于划分总数。
+
+总 loss 包含模型自身的正则项；`nll_loss` 只记录分割 NLL。loss 按实际点数加权汇总。训练准确率按全部 50 类取最大分数，val/test 则限制在已知物体类别的合法部件内，所以两者的准确率定义不同。物体类别来自 DataLoader 返回的类别标签；IoU 计算仍使用真实逐点标签。不存在的部件类别指标保存为 JSON `null`，不伪造数值。
+
+`config.json` 保存 Python/PyTorch/NumPy/Matplotlib/CUDA 版本、GPU、Git 提交及工作区状态、代码 SHA-256、实际采样种子、划分指纹、初始权重信息，以及 `running/completed/failed` 状态。每次训练/测试都有使用 UTC 时间的独立 ID，不会覆盖以前的会话或测试记录。历史文本日志没有的 loss、耗时和逐点预测不会被补造。
+
+**查看图：** 训练后打开 `figures/learning_curves.png`；仅训练一轮时图上只有一个点。测试后打开对应 `evaluations/<eval_id>/report.html`，从下拉框选物体，拖动旋转、滚轮缩放，真实标签/预测/错误点同步显示；灰色是预测正确，红色是错误点。报告完全离线，无需额外网页服务。PNG 可以直接用于汇报，NPZ 保留画图使用的精确数组，HTML 坐标为显示而保留六位小数。
+
+例如，测试并导出每个物体类别的一个真实样本：
+
+```powershell
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_logs_vis_20261022 --batch_size 8 --num_point 2048 --num_votes 1 --vis_samples 16
+```
+
+图中的部件名使用数据集的全局标签编号（如 `Part 12`），不猜测其语义名称；真实标签与预测使用同一套颜色、相同点和视角；默认按 Y 轴向上显示，NPZ 仍保存原始 XYZ 顺序。预选样本仅用于展示，不代表总体精度，应结合全部测试物体的 CSV 指标。
+
+只重画已有学习曲线和测试类别柱状图，不重新训练或推理：
+
+```powershell
+.\.venv\Scripts\python.exe plot_results.py --log_dir pointnet_logs_vis_20261022
+```
+
+默认选择最后一个有结构化记录的训练会话和最后一个有指标文件的测试记录。可通过 `--run_id <训练ID>`、`--eval_id <测试ID>` 指定历史记录；图表写回各自目录。旧实验若只有文本日志，需要重新运行才能取得原先未记录的指标。
 
 查看全部参数：
 
@@ -243,8 +295,10 @@ log/part_seg/<log_dir>/
 
 采样设置（版本、种子、点数、有放回策略）、有效划分数量及成员指纹会写入日志和新检查点。训练时省略 `--eval_seed` 使用 `42`；测试时省略则优先读取权重保存的种子，仅在权重没有记录时回退到 `42`。可以在训练日志的 `VAL_SAMPLING`、测试日志的 `TEST_SAMPLING` 中查看最终生效的 `seed`。改变点数或种子就是改变评测设置，不应将结果直接作为同一条件下的比较。
 
-数据回归检查：
+回归检查：
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_partseg_data.py" -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+**日志与可视化验证（2026-10-22）：** 本机检查实验 `pointnet_logs_vis_20261022` 已完成两轮完整 train/val 和 2,874 个 test 物体评测；生成两轮真实学习曲线、16 类指标图、16 个真实物体三视图与交互报告。日志、指标计算及预测导出的 6 项回归检查通过。两轮仅用于验证流程，不代表最终模型性能。

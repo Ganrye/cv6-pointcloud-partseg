@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点云分割测试报告</title>
+<style>
+body{font:15px system-ui,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:24px}main{max-width:1250px;margin:auto}h1{font-size:27px}p{line-height:1.7;color:#475569}.cards,.views{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.panel{background:white;padding:18px;border:1px solid #e2e8f0;border-radius:12px}.value{font-size:30px;font-weight:700;color:#2563eb}canvas{display:block;width:100%;height:360px;touch-action:none;cursor:grab}.panel h3{margin:0 0 8px;font-size:16px}select,button{font:inherit;padding:8px;margin:6px;border:1px solid #cbd5e1;border-radius:7px;background:white}#legend span{display:inline-block;margin:8px 16px 8px 0}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}a{color:#2563eb}img{max-width:100%;height:auto}.muted{font-size:12px;color:#64748b;overflow-wrap:anywhere}@media(max-width:800px){.views,.cards{grid-template-columns:1fr}body{padding:12px}}
+</style><main>
+<h1>点云部件分割 · 测试报告</h1><p id="run" class="muted"></p>
+<div class="cards" id="metrics"></div>
+<p>这些是当前权重在 test 上的结果。样本在推理前按类别和文件顺序选定，未按预测好坏筛选。颜色使用全局部件标签编号，未附加部件语义名称。</p>
+<div class="panel"><label>查看物体 <select id="sample"></select></label><button id="reset">恢复视角</button>
+<p id="details"></p><p>拖动任一视图旋转，滚轮缩放；三个视图同步。灰色表示预测正确，红色表示错误。</p>
+<div class="views"><div><h3>真实标签</h3><canvas id="truth"></canvas></div><div><h3>预测标签</h3><canvas id="prediction"></canvas></div><div><h3>错误点</h3><canvas id="errors"></canvas></div></div>
+<div id="legend"></div><p><a id="png">下载三视图 PNG</a> · <a id="npz">预测数据 NPZ</a> · <a href="per_shape.csv">全部物体指标 CSV</a> · <a href="metrics.json">完整指标 JSON</a> · <a href="config.json">运行配置</a></p></div>
+<div class="panel" style="margin-top:18px"><h2>各物体类别 mIoU</h2><img src="figures/test_category_iou.png" alt="各类别测试 mIoU"></div>
+</main><script type="application/json" id="data">__REPORT_DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent), select=document.getElementById('sample');
+document.getElementById('run').textContent='运行 ID：'+data.run_id;
+for(const [key,name] of [['accuracy','点准确率'],['class_miou','Class mIoU'],['instance_miou','Instance mIoU']]){const card=document.createElement('div');card.className='card';const label=document.createElement('div');label.textContent=name;const value=document.createElement('div');value.className='value';value.textContent=data.summary[key]===null?'n/a':(100*data.summary[key]).toFixed(2)+'%';card.append(label,value);document.getElementById('metrics').append(card)}
+data.samples.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.category+' · '+s.object_id;select.append(o)});
+let yaw=-0.9,pitch=0.35,zoom=1,active=null;
+const canvases=['truth','prediction','errors'].map(id=>document.getElementById(id));
+function draw(){if(!active)return;const projected=active.points.map((p,i)=>{const x=p[0]*Math.cos(yaw)-p[2]*Math.sin(yaw), depth=p[0]*Math.sin(yaw)+p[2]*Math.cos(yaw);return {i,x,y:p[1]*Math.cos(pitch)-depth*Math.sin(pitch),z:p[1]*Math.sin(pitch)+depth*Math.cos(pitch)}}).sort((a,b)=>a.z-b.z);
+canvases.forEach((canvas,k)=>{const dpr=devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);const scale=Math.min(w,h)*0.42*zoom;for(const p of projected){const gt=active.truth[p.i],pred=active.prediction[p.i];ctx.fillStyle=k===2?(gt===pred?'#cbd5e1':'#ef4444'):active.palette[k===0?gt:pred];ctx.beginPath();ctx.arc(w/2+p.x*scale,h/2-p.y*scale,1.7,0,Math.PI*2);ctx.fill()}})}
+function choose(){active=data.samples[Number(select.value)];if(!active){select.disabled=true;document.getElementById('png').hidden=true;document.getElementById('npz').hidden=true;document.getElementById('details').textContent='此运行未保存点云样本（vis_samples=0）。';return}document.getElementById('details').textContent=active.category+' | '+active.points.length+' 个采样点 | 准确率 '+(100*active.accuracy).toFixed(2)+'% | 物体 IoU '+(100*active.iou).toFixed(2)+'%';document.getElementById('png').href=active.image;document.getElementById('npz').href=active.npz;const legend=document.getElementById('legend');legend.replaceChildren();for(const part of active.parts){const item=document.createElement('span'),dot=document.createElement('i');dot.className='dot';dot.style.background=active.palette[part];item.append(dot,document.createTextNode('Part '+part));legend.append(item)}draw()}
+for(const canvas of canvases){let previous=null;canvas.addEventListener('pointerdown',e=>{previous=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!previous)return;yaw+=(e.clientX-previous[0])*0.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-previous[1])*0.01));previous=[e.clientX,e.clientY];draw()});for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>previous=null);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.3,Math.min(4,zoom*Math.exp(-e.deltaY*0.001)));draw()},{passive:false})}
+select.addEventListener('change',choose);document.getElementById('reset').onclick=()=>{yaw=-0.9;pitch=0.35;zoom=1;draw()};window.addEventListener('resize',draw);choose();
+</script></html>

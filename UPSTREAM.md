@@ -11,6 +11,9 @@ Local changes to the imported source:
 - Validation/test point sampling is fixed per object ID and evaluation seed; evaluation model RNG is isolated from training.
 - Checkpoints and logs record split fingerprints, selection split, and evaluation sampling settings. Legacy test-selected weights are rejected for training under the new protocol.
 
+- Structured per-run CSV/JSON records, environment/source snapshots, learning curves, category IoU plots and real prediction reports are added.
+- Evaluation metrics use the provided object category, with shared train/evaluation routines in partseg_engine.py.
+
 The upstream log directory, pretrained weights, local datasets,
 and Python environments are excluded from this import.
 The original server training project is kept separately.
