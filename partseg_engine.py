@@ -1,0 +1,143 @@
+"""Shared metric computation for validation, testing and prediction exports."""
+from collections import defaultdict
+import time
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from tqdm import tqdm
+
+import provider
+
+
+def one_hot(labels, device):
+    return F.one_hot(labels.reshape(-1).long(), 16).float().to(device)
+
+
+class SegmentationMetrics:
+    def __init__(self, dataset):
+        self.categories = dataset.seg_classes
+        self.class_names = {index: cat for cat, index in dataset.classes.items()}
+        self.shape_ious = defaultdict(list)
+        self.seen = np.zeros(50, dtype=np.int64)
+        self.correct = np.zeros(50, dtype=np.int64)
+        self.total = self.right = 0
+        self.shapes = []
+
+    def update(self, logits, truth, labels, object_ids):
+        predictions = []
+        for scores, target, label, identity in zip(logits, truth, labels, object_ids):
+            category = self.class_names[int(label)]
+            parts = self.categories[category]
+            prediction = np.asarray(parts)[scores[:, parts].argmax(axis=1)]
+            match = prediction == target
+            ious = []
+            for part in parts:
+                intersection = np.sum((prediction == part) & (target == part))
+                union = np.sum((prediction == part) | (target == part))
+                ious.append(float(intersection / union) if union else 1.0)
+            shape_iou = float(np.mean(ious))
+            self.shape_ious[category].append(shape_iou)
+            self.total += len(target)
+            self.right += int(match.sum())
+            self.seen += np.bincount(target, minlength=50)
+            self.correct += np.bincount(target[match], minlength=50)
+            self.shapes.append({'object_id': identity, 'category': category, 'points': len(target),
+                                'accuracy': float(match.mean()), 'iou': shape_iou})
+            predictions.append(prediction)
+        return predictions
+
+    def summary(self):
+        if not self.total:
+            raise ValueError('Cannot evaluate an empty dataset')
+        categories = {cat: {'count': len(self.shape_ious[cat]),
+                            'iou': float(np.mean(self.shape_ious[cat])) if self.shape_ious[cat] else None}
+                      for cat in self.categories}
+        observed = self.seen > 0
+        summary = {'accuracy': self.right / self.total,
+                   'class_accuracy': float(np.mean(self.correct[observed] / self.seen[observed])),
+                   'class_miou': float(np.mean([v['iou'] for v in categories.values() if v['count']])),
+                   'instance_miou': float(np.mean([row['iou'] for row in self.shapes])),
+                   'objects': len(self.shapes), 'points': self.total}
+        return summary, categories
+
+
+def train_epoch(model, criterion, optimizer, loader, device):
+    model.train()
+    loss_sum = nll_sum = right = total = objects = 0
+    started = time.perf_counter()
+    for points, labels, target in tqdm(loader, desc='train', smoothing=0.9):
+        points = points.numpy()
+        points[:, :, :3] = provider.random_scale_point_cloud(points[:, :, :3])
+        points[:, :, :3] = provider.shift_point_cloud(points[:, :, :3])
+        points = torch.from_numpy(points).float().to(device).transpose(2, 1)
+        labels, target = labels.to(device), target.long().to(device).reshape(-1)
+        optimizer.zero_grad(set_to_none=True)
+        scores, features = model(points, one_hot(labels, device))
+        scores = scores.reshape(-1, 50)
+        loss = criterion(scores, target, features)
+        if not torch.isfinite(loss):
+            raise FloatingPointError('Non-finite training loss')
+        loss.backward()
+        optimizer.step()
+        count = target.numel()
+        loss_sum += loss.item() * count
+        nll_sum += F.nll_loss(scores.detach(), target).item() * count
+        right += int((scores.argmax(1) == target).sum().item())
+        total += count
+        objects += points.shape[0]
+    if not total:
+        raise ValueError('No training batches; reduce --batch_size or check the dataset')
+    return {'loss': loss_sum / total, 'nll_loss': nll_sum / total, 'accuracy': right / total,
+            'objects': objects, 'points': total, 'seconds': time.perf_counter() - started}
+
+
+def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0):
+    dataset = loader.dataset
+    grouped = defaultdict(list)
+    for index, (category, _) in enumerate(dataset.datapath):
+        grouped[category].append(index)
+    # Selection precedes inference and is independent of prediction quality.
+    order = [grouped[cat][depth] for depth in range(max(map(len, grouped.values()), default=0))
+             for cat in grouped if depth < len(grouped[cat])]
+    selected = set(order[:vis_samples])
+    metrics = SegmentationMetrics(dataset)
+    samples = []
+    total_loss = total_nll = total_points = offset = 0
+    started = time.perf_counter()
+    devices = [device.index if device.index is not None else torch.cuda.current_device()] if device.type == 'cuda' else []
+    model.eval()
+    with torch.no_grad(), torch.random.fork_rng(devices=devices):
+        torch.random.default_generator.manual_seed(seed)
+        if device.type == 'cuda':
+            torch.cuda.manual_seed(seed)
+        for points, labels, target in tqdm(loader, desc=dataset.split, smoothing=0.9):
+            xyz = points[:, :, :3].numpy().copy()
+            labels_numpy, truth = labels.reshape(-1).numpy(), target.numpy()
+            inputs, targets = points.float().to(device).transpose(2, 1), target.long().to(device)
+            scores = None
+            for _ in range(num_votes):
+                output, features = model(inputs, one_hot(labels, device))
+                scores = output if scores is None else scores + output
+            scores = scores / num_votes
+            flat, flat_targets = scores.reshape(-1, 50), targets.reshape(-1)
+            loss = criterion(flat, flat_targets, features)
+            if not torch.isfinite(loss):
+                raise FloatingPointError('Non-finite evaluation loss')
+            count = flat_targets.numel()
+            total_loss += loss.item() * count
+            total_nll += F.nll_loss(flat, flat_targets).item() * count
+            total_points += count
+            identities = [dataset.object_id(dataset.datapath[i][1]) for i in range(offset, offset + len(points))]
+            predictions = metrics.update(scores.cpu().numpy(), truth, labels_numpy, identities)
+            for local, prediction in enumerate(predictions):
+                if offset + local in selected:
+                    row = metrics.shapes[-len(points) + local]
+                    samples.append({**row, 'parts': dataset.seg_classes[row['category']],
+                                    'points': xyz[local], 'truth': truth[local].copy(),
+                                    'prediction': prediction.copy()})
+            offset += len(points)
+    summary, categories = metrics.summary()
+    summary.update(loss=total_loss / total_points, nll_loss=total_nll / total_points,
+                   seconds=time.perf_counter() - started, num_votes=num_votes)
+    return summary, categories, metrics.shapes, samples

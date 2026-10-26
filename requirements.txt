@@ -1,0 +1,9 @@
+# Part-segmentation training and visualization; use Python 3.11.
+# CUDA 12.1 wheel, as listed in the official PyTorch previous-versions guide:
+# https://pytorch.org/get-started/previous-versions/#v251
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+# Keep the tested NumPy version for reproducible baseline sampling.
+numpy==1.23.5
+tqdm==4.67.1
+matplotlib==3.8.4
