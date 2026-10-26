@@ -1,5 +1,7 @@
 """Shared metric computation for validation, testing and prediction exports."""
 from collections import defaultdict
+from pathlib import Path
+import tempfile
 import time
 
 import numpy as np
@@ -23,19 +25,28 @@ class SegmentationMetrics:
         self.correct = np.zeros(50, dtype=np.int64)
         self.total = self.right = 0
         self.shapes = []
+        self.confusion = np.zeros((50, 50), dtype=np.int64)
+        self.part_rows = []
 
     def update(self, logits, truth, labels, object_ids):
         predictions = []
         for scores, target, label, identity in zip(logits, truth, labels, object_ids):
             category = self.class_names[int(label)]
             parts = self.categories[category]
+            if not np.isin(target, parts).all():
+                raise ValueError(f'{identity}: GT contains illegal parts for {category}')
             prediction = np.asarray(parts)[scores[:, parts].argmax(axis=1)]
             match = prediction == target
+            self.confusion += np.bincount(target * 50 + prediction, minlength=2500).reshape(50, 50)
             ious = []
             for part in parts:
                 intersection = np.sum((prediction == part) & (target == part))
                 union = np.sum((prediction == part) | (target == part))
                 ious.append(float(intersection / union) if union else 1.0)
+                self.part_rows.append({'object_id': identity, 'category': category, 'part': part,
+                                       'intersection': int(intersection), 'union': int(union),
+                                       'gt_points': int(np.sum(target == part)),
+                                       'pred_points': int(np.sum(prediction == part)), 'iou': ious[-1]})
             shape_iou = float(np.mean(ious))
             self.shape_ious[category].append(shape_iou)
             self.total += len(target)
@@ -92,7 +103,7 @@ def train_epoch(model, criterion, optimizer, loader, device):
             'objects': objects, 'points': total, 'seconds': time.perf_counter() - started}
 
 
-def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0):
+def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0, analysis=False):
     dataset = loader.dataset
     grouped = defaultdict(list)
     for index, (category, _) in enumerate(dataset.datapath):
@@ -107,7 +118,7 @@ def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0)
     started = time.perf_counter()
     devices = [device.index if device.index is not None else torch.cuda.current_device()] if device.type == 'cuda' else []
     model.eval()
-    with torch.no_grad(), torch.random.fork_rng(devices=devices):
+    with tempfile.TemporaryDirectory(prefix='partseg_analysis_') as cache, torch.no_grad(), torch.random.fork_rng(devices=devices):
         torch.random.default_generator.manual_seed(seed)
         if device.type == 'cuda':
             torch.cuda.manual_seed(seed)
@@ -131,13 +142,28 @@ def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0)
             identities = [dataset.object_id(dataset.datapath[i][1]) for i in range(offset, offset + len(points))]
             predictions = metrics.update(scores.cpu().numpy(), truth, labels_numpy, identities)
             for local, prediction in enumerate(predictions):
+                if analysis and vis_samples:
+                    np.savez_compressed(Path(cache) / f'{offset + local}.npz', points=xyz[local],
+                                        truth=truth[local], prediction=prediction)
                 if offset + local in selected:
                     row = metrics.shapes[-len(points) + local]
                     samples.append({**row, 'parts': dataset.seg_classes[row['category']],
                                     'points': xyz[local], 'truth': truth[local].copy(),
                                     'prediction': prediction.copy()})
             offset += len(points)
+        if analysis and vis_samples:
+            # Read selected arrays from disk instead of retaining all test clouds in RAM.
+            for category in sorted(grouped):
+                ranked = sorted((i for i, row in enumerate(metrics.shapes) if row['category'] == category),
+                                key=lambda i: (metrics.shapes[i]['iou'], metrics.shapes[i]['object_id']))
+                for role, index in [('worst', ranked[0]), ('median', ranked[(len(ranked)-1)//2])]:
+                    row = metrics.shapes[index]
+                    with np.load(Path(cache) / f'{index}.npz') as arrays:
+                        samples.append({**row, 'selection': role, 'parts': dataset.seg_classes[category],
+                                        **{key: arrays[key].copy() for key in ('points', 'truth', 'prediction')}})
     summary, categories = metrics.summary()
     summary.update(loss=total_loss / total_points, nll_loss=total_nll / total_points,
                    seconds=time.perf_counter() - started, num_votes=num_votes)
+    if analysis:
+        summary['analysis'] = {'confusion': metrics.confusion.tolist(), 'per_shape_parts': metrics.part_rows}
     return summary, categories, metrics.shapes, samples

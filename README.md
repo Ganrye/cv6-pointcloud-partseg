@@ -1,5 +1,7 @@
 # cv6-pointcloud-partseg
 
+P3 新增：测试自动导出部件交并集、混淆矩阵、类别分布与最低分/中位样本。使用和指标手算说明见 [P3 评测与分析](docs/P3评测与分析.md)。
+
 《计算机视觉》课程项目：在 ShapeNetPart 数据集上进行三维点云物体部件分割，为每个点预测部件标签。支持 PointNet、PointNet++ SSG / MSG，输入为 XYZ 坐标与物体类别，可选加入法向量；评测输出点准确率、Class mIoU、Instance mIoU 和各物体类别的 mIoU。
 
 当前流程：**train 更新参数 → 独立 val 固定点评测并选模 → test 固定点最终测试**。三个划分在物体层面互不重叠。
