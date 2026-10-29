@@ -3,6 +3,10 @@
     "sha256": "72d1bdbc51848036e54e8aa96a4543402b99ff03236379fedda4c3930b10225e",
     "normalization": "CRLF-to-LF"
   },
+  "category_part_comparison.csv": {
+    "sha256": "1bbd80eae610a9115ab334221b21a7ca51170e551e6fc2c8e509cd9d2d596815",
+    "normalization": "CRLF-to-LF"
+  },
   "comparison.json": {
     "sha256": "bf21da01a84f5df5b35edd5cc9055e7c22f9e0508d917a86206a550cade90502",
     "normalization": "CRLF-to-LF"
@@ -11,12 +15,28 @@
     "sha256": "3734a8083eaa30c02e4e84d772437d4335e0b2dfbfcde82b3c19eeacc65fe218",
     "normalization": "CRLF-to-LF"
   },
+  "paired_object_parts.csv": {
+    "sha256": "64e502d631c46b5d74dab417a829024ab92c7928c5af9a283893b51d8ae7dc7a",
+    "normalization": "CRLF-to-LF"
+  },
+  "part_aggregation_check.json": {
+    "sha256": "63459cfcfa56a02597adcc34fa9a10a7ca1ae19c36baf1d084c9706f82744359",
+    "normalization": "CRLF-to-LF"
+  },
+  "part_confusion_comparison.csv": {
+    "sha256": "539c3ce742f168a00e20452a61c6494f80ec6b3d3030f85c023838a2316faa37",
+    "normalization": "CRLF-to-LF"
+  },
+  "part_level_validation.json": {
+    "sha256": "e9f7e4a3ee7e9b5917c8e4644acb4e424624dbd3c629e17c866cb47680552792",
+    "normalization": "CRLF-to-LF"
+  },
   "part_size_comparison.csv": {
     "sha256": "c51351b81de6658e925d06009a5c05657a6f637c2a20d6db324f0bd8a797430d",
     "normalization": "CRLF-to-LF"
   },
   "README.md": {
-    "sha256": "c5646377a3d222ba0e51ecf02f8306e15b462de023363a47333e0ba7d17d689e",
+    "sha256": "e5e175096e6149d78b00e235b5ada29f1b36a83d7525245e8022f76620fd27d9",
     "normalization": "CRLF-to-LF"
   },
   "selected_cases.csv": {
@@ -25,6 +45,10 @@
   },
   "validation.json": {
     "sha256": "c6a5bd0844e4744bdabe091b2a5442ea34319bf7bb47d00e1238f2377418c910",
+    "normalization": "CRLF-to-LF"
+  },
+  "物体与部件两级分析.md": {
+    "sha256": "f61d57bd3b5e578f3cbeda4f876c75870950f1a9b1b1000fa7f01fc3629a5144",
     "normalization": "CRLF-to-LF"
   },
   "研究方向初稿.md": {
@@ -177,6 +201,10 @@
   },
   "figures/paired_distribution.png": {
     "sha256": "52d5a50f7160142831d3d691bcbd6cf3ab5310644fd1d3d6e212748272c9727f",
+    "normalization": "none"
+  },
+  "figures/part_effect.png": {
+    "sha256": "8772686c2c87fbf7000aa7d32d3fbb912acd1bb05403ea6445d98505c7bb6883",
     "normalization": "none"
   },
   "figures/Pistol_largest_drop.png": {

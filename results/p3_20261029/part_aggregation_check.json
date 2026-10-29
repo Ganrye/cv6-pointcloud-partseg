@@ -1,0 +1,197 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "category": "Airplane",
+      "model": "xyz",
+      "reconstructed": 0.8114554873377536,
+      "recorded": 0.8114554873377535
+    },
+    {
+      "category": "Airplane",
+      "model": "normal",
+      "reconstructed": 0.8275636380386975,
+      "recorded": 0.8275636380386973
+    },
+    {
+      "category": "Bag",
+      "model": "xyz",
+      "reconstructed": 0.6860771588269554,
+      "recorded": 0.6860771588269554
+    },
+    {
+      "category": "Bag",
+      "model": "normal",
+      "reconstructed": 0.774607582178144,
+      "recorded": 0.7746075821781442
+    },
+    {
+      "category": "Cap",
+      "model": "xyz",
+      "reconstructed": 0.782657646667938,
+      "recorded": 0.782657646667938
+    },
+    {
+      "category": "Cap",
+      "model": "normal",
+      "reconstructed": 0.817973650997236,
+      "recorded": 0.8179736509972358
+    },
+    {
+      "category": "Car",
+      "model": "xyz",
+      "reconstructed": 0.7119167610456958,
+      "recorded": 0.7119167610456958
+    },
+    {
+      "category": "Car",
+      "model": "normal",
+      "reconstructed": 0.7405953703029771,
+      "recorded": 0.7405953703029768
+    },
+    {
+      "category": "Chair",
+      "model": "xyz",
+      "reconstructed": 0.8881675168507545,
+      "recorded": 0.8881675168507545
+    },
+    {
+      "category": "Chair",
+      "model": "normal",
+      "reconstructed": 0.9003489768312625,
+      "recorded": 0.9003489768312624
+    },
+    {
+      "category": "Earphone",
+      "model": "xyz",
+      "reconstructed": 0.6976601693156593,
+      "recorded": 0.6976601693156594
+    },
+    {
+      "category": "Earphone",
+      "model": "normal",
+      "reconstructed": 0.7178777867424122,
+      "recorded": 0.7178777867424123
+    },
+    {
+      "category": "Guitar",
+      "model": "xyz",
+      "reconstructed": 0.9012715667568378,
+      "recorded": 0.9012715667568376
+    },
+    {
+      "category": "Guitar",
+      "model": "normal",
+      "reconstructed": 0.9075472269698418,
+      "recorded": 0.907547226969842
+    },
+    {
+      "category": "Knife",
+      "model": "xyz",
+      "reconstructed": 0.8375084206816377,
+      "recorded": 0.8375084206816379
+    },
+    {
+      "category": "Knife",
+      "model": "normal",
+      "reconstructed": 0.8600971586167252,
+      "recorded": 0.8600971586167251
+    },
+    {
+      "category": "Lamp",
+      "model": "xyz",
+      "reconstructed": 0.7757536820382518,
+      "recorded": 0.7757536820382518
+    },
+    {
+      "category": "Lamp",
+      "model": "normal",
+      "reconstructed": 0.8022649387445602,
+      "recorded": 0.8022649387445603
+    },
+    {
+      "category": "Laptop",
+      "model": "xyz",
+      "reconstructed": 0.948893809735478,
+      "recorded": 0.9488938097354782
+    },
+    {
+      "category": "Laptop",
+      "model": "normal",
+      "reconstructed": 0.9506583776982851,
+      "recorded": 0.950658377698285
+    },
+    {
+      "category": "Motorbike",
+      "model": "xyz",
+      "reconstructed": 0.6024879571520864,
+      "recorded": 0.6024879571520864
+    },
+    {
+      "category": "Motorbike",
+      "model": "normal",
+      "reconstructed": 0.6011819483447495,
+      "recorded": 0.6011819483447494
+    },
+    {
+      "category": "Mug",
+      "model": "xyz",
+      "reconstructed": 0.9278152723960437,
+      "recorded": 0.9278152723960438
+    },
+    {
+      "category": "Mug",
+      "model": "normal",
+      "reconstructed": 0.9406674619792159,
+      "recorded": 0.9406674619792161
+    },
+    {
+      "category": "Pistol",
+      "model": "xyz",
+      "reconstructed": 0.7986807024896193,
+      "recorded": 0.7986807024896191
+    },
+    {
+      "category": "Pistol",
+      "model": "normal",
+      "reconstructed": 0.8004979708560173,
+      "recorded": 0.8004979708560171
+    },
+    {
+      "category": "Rocket",
+      "model": "xyz",
+      "reconstructed": 0.48949103463971544,
+      "recorded": 0.48949103463971544
+    },
+    {
+      "category": "Rocket",
+      "model": "normal",
+      "reconstructed": 0.5426239950152827,
+      "recorded": 0.5426239950152826
+    },
+    {
+      "category": "Skateboard",
+      "model": "xyz",
+      "reconstructed": 0.7319023951784521,
+      "recorded": 0.731902395178452
+    },
+    {
+      "category": "Skateboard",
+      "model": "normal",
+      "reconstructed": 0.7437410201273732,
+      "recorded": 0.7437410201273733
+    },
+    {
+      "category": "Table",
+      "model": "xyz",
+      "reconstructed": 0.8215690129983972,
+      "recorded": 0.8215690129983974
+    },
+    {
+      "category": "Table",
+      "model": "normal",
+      "reconstructed": 0.819288512125602,
+      "recorded": 0.819288512125602
+    }
+  ]
+}
