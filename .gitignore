@@ -225,9 +225,13 @@ __marimo__/
 /log/
 /runs/
 /checkpoints/
+/.tmp/
 .venv/
 *.pth
 *.pt
 *.zip
 .env
 .env.*
+
+# Local sharing archives
+/deliverables/

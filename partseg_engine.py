@@ -73,11 +73,22 @@ class SegmentationMetrics:
         return summary, categories
 
 
-def train_epoch(model, criterion, optimizer, loader, device):
+def train_epoch(model, criterion, optimizer, loader, device, progress=None, on_batch_end=None):
     model.train()
-    loss_sum = nll_sum = right = total = objects = 0
+    saved = progress or {}
+    loss_sum = saved.get('loss_sum', 0.0)
+    nll_sum = saved.get('nll_sum', 0.0)
+    right, total, objects = (saved.get(name, 0) for name in ('right', 'total', 'objects'))
+    prior_seconds = saved.get('seconds', 0.0)
     started = time.perf_counter()
-    for points, labels, target in tqdm(loader, desc='train', smoothing=0.9):
+    sampler = loader.batch_sampler
+    initial = sampler.next_batch if hasattr(sampler, 'next_batch') else 0
+    # Reconstructing a DataLoader iterator must not consume a second worker-base seed.
+    generator_state = loader.generator.get_state() if progress is not None else None
+    iterator = iter(loader)
+    if generator_state is not None:
+        loader.generator.set_state(generator_state)
+    for points, labels, target in tqdm(iterator, desc='train', total=len(loader), initial=initial, smoothing=0.9):
         points = points.numpy()
         points[:, :, :3] = provider.random_scale_point_cloud(points[:, :, :3])
         points[:, :, :3] = provider.shift_point_cloud(points[:, :, :3])
@@ -97,11 +108,14 @@ def train_epoch(model, criterion, optimizer, loader, device):
         right += int((scores.argmax(1) == target).sum().item())
         total += count
         objects += points.shape[0]
+        current = dict(loss_sum=loss_sum, nll_sum=nll_sum, right=right, total=total,
+                       objects=objects, seconds=prior_seconds + time.perf_counter() - started)
+        if on_batch_end is not None and on_batch_end(current):
+            return {'paused': True, 'progress': current}
     if not total:
         raise ValueError('No training batches; reduce --batch_size or check the dataset')
     return {'loss': loss_sum / total, 'nll_loss': nll_sum / total, 'accuracy': right / total,
-            'objects': objects, 'points': total, 'seconds': time.perf_counter() - started}
-
+            'objects': objects, 'points': total, 'seconds': prior_seconds + time.perf_counter() - started}
 
 def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0, analysis=False):
     dataset = loader.dataset

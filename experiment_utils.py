@@ -101,14 +101,15 @@ class ExperimentRun:
         except (OSError, subprocess.SubprocessError):
             commit, dirty = None, None
         sources = ['train_partseg.py', 'test_partseg.py', 'experiment_utils.py', 'partseg_engine.py',
-                   'provider.py', 'data_utils/ShapeNetDataLoader.py', 'requirements.txt',
-                   'assets/pointcloud_report.html', 'analyze_results.py']
+                   'provider.py', 'training_state.py', 'data_utils/ShapeNetDataLoader.py', 'requirements.txt',
+                   'assets/pointcloud_report.html', 'analyze_results.py', 'compare_evaluations.py']
         sources += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'models').glob('*.py'))]
         self.config = {
             'schema_version': 1, 'run_id': self.run_id, 'phase': phase, 'status': 'running',
             'started_utc': datetime.now(timezone.utc).isoformat(), 'args': vars(args).copy(),
             'environment': {'python': sys.version, 'platform': platform.platform(),
-                            'torch': torch.__version__, 'numpy': np.__version__,
+                            'torch': torch.__version__, 'torch_num_threads': torch.get_num_threads(),
+                            'numpy': np.__version__,
                             'matplotlib': matplotlib.__version__, 'cuda_runtime': torch.version.cuda,
                             'gpu': torch.cuda.get_device_name(0) if torch.cuda.is_available() else None},
             'code': {'git_commit': commit, 'git_dirty': dirty,
@@ -134,7 +135,7 @@ class ExperimentRun:
     def __exit__(self, kind, error, traceback):
         if error is not None:
             self.logger.error('Run failed', exc_info=(kind, error, traceback))
-        self.update(status='failed' if error else 'completed',
+        self.update(status='failed' if error else ('paused' if self.config.get('status') == 'paused' else 'completed'),
                     ended_utc=datetime.now(timezone.utc).isoformat(),
                     duration_seconds=time.perf_counter() - self.started,
                     error=str(error) if error else None)
