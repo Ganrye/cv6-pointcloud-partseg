@@ -6,6 +6,7 @@
 - [训练设置](docs/P2_RUN_PLAN.md)
 - [暂停与续训](docs/P2_PAUSE_RESUME.md)
 - [实验结果与分析](docs/P2_RESULTS.md)
+- [模型结构与损失](docs/P2_MODEL.md)
 
 权重、200 轮指标和完整测试明细通过 `P2_交接包_20261028.zip` 单独共享。数据集和 Python 环境另行准备；本仓库保留代码、结果表和精选图表。
 
