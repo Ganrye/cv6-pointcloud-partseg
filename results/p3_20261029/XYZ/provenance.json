@@ -1,0 +1,95 @@
+{
+  "run_id": "20261029T040118787171Z_ce538d",
+  "environment": {
+    "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.14.1+cu130",
+    "torch_num_threads": 8,
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "cuda_runtime": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4060"
+  },
+  "code": {
+    "git_commit": "11798a049623e567bbdd232b34db714ae4ad39b8",
+    "git_dirty": true,
+    "sha256": {
+      "train_partseg.py": "e6e5e212088782177a8c24cf0b8ad5651423aabf66206702bd92d8672c31c4cf",
+      "test_partseg.py": "159a0002b9250a2f0d73e39850915ada7fc5ebe3ffc9fd22e7ecb9b72750ea06",
+      "experiment_utils.py": "449114089ceadc175fe2c16b35084b014fa67c2045e3004d83d4d8f9684646ce",
+      "partseg_engine.py": "4c2e9eefa1cb31e2912e85e3cf6083f4d981179576ee5380787bb1b73631f3fb",
+      "provider.py": "cd04c96a66a780aaaa327e900d273d9fc0ad67a26a0b300ab26261dfa4149b2e",
+      "training_state.py": "b37c98ff53e5f83829adbe4067d75c5886ab72daa031df85d7b7e117371f877c",
+      "data_utils/ShapeNetDataLoader.py": "1ef0f69fd5e32bad1e20ce7c16b7e84a8b03b3f92589db2a769fd310d7a65d74",
+      "requirements.txt": "a640412cca945c43e7f3b26c98277ae1271b365fec44d0d868b8e3b4f1daa08d",
+      "assets/pointcloud_report.html": "e24d03d22385e41d6bee44c35ad20e2bafab8671f8c9242df67df4bf812b296d",
+      "analyze_results.py": "a4b749246f60131629fabca35d03a2e6909eb256daa78a51004cbbdd153873ae",
+      "models/pointnet2_cls_msg.py": "fbda51b2f64138d413353c5893d0569b320ed950ed1df61f8a0892ce8f4fe5d3",
+      "models/pointnet2_cls_ssg.py": "27556e8f68092e9ef2357bbc83f907ced13fa5750bb6cf4d590c2770fd8029f2",
+      "models/pointnet2_part_seg_msg.py": "f6da4915bfac6267ae604ecd4edef4c4a85e5712faa0cd28152c0d7cf1ffe10e",
+      "models/pointnet2_part_seg_ssg.py": "3ec7b5188835d69688a56dd1040eb9266f8d042147bfd9fab76c2051bef8729d",
+      "models/pointnet2_sem_seg.py": "d88c9fbacd5c6c50a04e5f16fecd8211a63dcd34b7025bf64a3b562405453e56",
+      "models/pointnet2_sem_seg_msg.py": "9235d457396dd17f3ccdb8787e318a35ec7eac2a0187a240ce8a36723474cdfc",
+      "models/pointnet2_utils.py": "760ffef3ff5c63d504c5fd6509490473fa544bbeb6e0942b60c849d5d13096ab",
+      "models/pointnet_cls.py": "1078b2f2436c968b3c2bfd082f0c85753b0bc97a6a93c48132a09223249f67ad",
+      "models/pointnet_part_seg.py": "1ec264016f82036dcf7f3679851d2a20dc4ef3976d338ce0be722c2a18877b32",
+      "models/pointnet_sem_seg.py": "6eaddf0064cf4dbbfdb8e3776808f6f01918498ad169a70c382aaecf68f8a5d8",
+      "models/pointnet_utils.py": "f720a0570a90b220d471983366a777d8b043bcb1cb12d442cf93bfe48ff087a2"
+    }
+  },
+  "data": {
+    "policy": "test-val-train-priority-v1",
+    "raw_counts": {
+      "train": 12137,
+      "val": 1870,
+      "test": 2874
+    },
+    "effective_counts": {
+      "test": 2874,
+      "val": 1867,
+      "train": 12105,
+      "trainval": 13972
+    },
+    "removed_counts": {
+      "train": 32,
+      "val": 3,
+      "test": 0
+    },
+    "raw_overlaps": {
+      "train/val": 9,
+      "train/test": 23,
+      "val/test": 3
+    },
+    "membership_sha256": {
+      "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841",
+      "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23",
+      "test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244"
+    }
+  },
+  "eval_sampling": {
+    "method": "sha256-mt19937-choice-replacement-v1",
+    "seed": 42,
+    "npoints": 2048,
+    "replace": true
+  },
+  "model": "pointnet_part_seg",
+  "checkpoint": {
+    "path": "F:\\cv lab\\github-review\\cv6-pointcloud-partseg\\log\\part_seg\\P3_XYZ\\checkpoints\\best_model.pth",
+    "sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+    "epoch_zero_based": 132,
+    "selection_split": "val",
+    "logging_run_id": "20261027T033432589876Z_45cc4b"
+  },
+  "visual_selection": "preselected file-order round robin, plus post-evaluation worst/lower-median shape IoU per category when vis_samples > 0",
+  "args": {
+    "batch_size": 16,
+    "num_point": 2048,
+    "log_dir": "P3_XYZ",
+    "normal": false,
+    "num_votes": 1,
+    "eval_seed": 42,
+    "num_workers": 0,
+    "vis_samples": 0,
+    "save_all_predictions": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "objects": 2874,
+  "points": 5885952,
+  "wrong_to_right": 139505,
+  "right_to_wrong": 107884,
+  "both_right": 5367323,
+  "both_wrong": 271240,
+  "net_corrected_points": 31621,
+  "improved_objects": 1739,
+  "degraded_objects": 1104,
+  "tied_objects": 31,
+  "exact_points_and_gt_alignment": true,
+  "reference_checks": {
+    "XYZ": {
+      "reference_run_id": "20261028T103118285095Z_8aeede",
+      "metric_delta": {
+        "accuracy": 5.946361777975362e-06,
+        "class_miou": 3.4747922080025084e-05,
+        "instance_miou": 1.105903146880749e-05
+      },
+      "max_abs_shape_iou_delta": 0.006065962868414765,
+      "max_abs_shape_accuracy_delta": 0.00244140625
+    },
+    "XYZ_normals": {
+      "reference_run_id": "20261028T103249925183Z_ce9ea2",
+      "metric_delta": {
+        "accuracy": 6.795842032447652e-07,
+        "class_miou": -2.723315042452157e-05,
+        "instance_miou": 1.2115727893169392e-06
+      },
+      "max_abs_shape_iou_delta": 0.020468704401558124,
+      "max_abs_shape_accuracy_delta": 0.001953125
+    }
+  },
+  "evaluations": {
+    "XYZ": {
+      "directory": "F:\\cv lab\\github-review\\cv6-pointcloud-partseg\\log\\part_seg\\P3_XYZ\\evaluations\\20261029T040118787171Z_ce538d",
+      "run_id": "20261029T040118787171Z_ce538d",
+      "checkpoint_sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+      "eval_sampling": {
+        "method": "sha256-mt19937-choice-replacement-v1",
+        "seed": 42,
+        "npoints": 2048,
+        "replace": true
+      },
+      "class_miou": 0.7758317871319547,
+      "instance_miou": 0.8280259070291304,
+      "accuracy": 0.9302160466140397
+    },
+    "XYZ_normals": {
+      "directory": "F:\\cv lab\\github-review\\cv6-pointcloud-partseg\\log\\part_seg\\P3_XYZ_normals\\evaluations\\20261029T040215902563Z_adb3d7",
+      "run_id": "20261029T040215902563Z_adb3d7",
+      "checkpoint_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+      "eval_sampling": {
+        "method": "sha256-mt19937-choice-replacement-v1",
+        "seed": 42,
+        "npoints": 2048,
+        "replace": true
+      },
+      "class_miou": 0.7967209759730238,
+      "instance_miou": 0.8386789579633531,
+      "accuracy": 0.9355883296363953
+    }
+  }
+}

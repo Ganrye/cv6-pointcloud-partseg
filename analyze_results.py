@@ -17,6 +17,20 @@ def write_table(path, rows, fields):
         writer.writerows(rows)
 
 
+def part_size_diagnostics(part_rows):
+    """Sizes count sampled points (including replacement duplicates), not physical area."""
+    result = []
+    for name, low, high in [('1-32',1,32),('33-128',33,128),('129-512',129,512),('513+',513,float('inf'))]:
+        rows = [r for r in part_rows if low <= int(r['gt_points']) <= high]
+        gt = sum(int(r['gt_points']) for r in rows)
+        inter = sum(int(r['intersection']) for r in rows)
+        result.append({'sampled_gt_size':name,'part_instances':len(rows),
+                       'completely_missed':sum(int(r['pred_points']) == 0 for r in rows),
+                       'gt_points':gt,'correct_points':inter,'point_recall':inter/gt if gt else None,
+                       'mean_part_iou':float(np.mean([float(r['iou']) for r in rows])) if rows else None})
+    return result
+
+
 def export_analysis(directory, summary, categories, shapes, analysis=None):
     directory = Path(directory)
     out = directory / 'analysis'
@@ -90,6 +104,8 @@ def export_analysis(directory, summary, categories, shapes, analysis=None):
         if not np.isclose(np.trace(matrix) / matrix.sum(), checks['accuracy'], atol=1e-9, rtol=0):
             raise ValueError('Confusion accuracy differs from per-object accuracy')
         part_rows = analysis['per_shape_parts']
+        sizes = part_size_diagnostics(part_rows)
+        write_table(out / 'part_size_diagnostics.csv', sizes, list(sizes[0]))
         write_table(out / 'per_shape_parts.csv', part_rows,
                     ['object_id', 'category', 'part', 'intersection', 'union', 'gt_points', 'pred_points', 'iou'])
         np.save(out / 'confusion_counts.npy', matrix)

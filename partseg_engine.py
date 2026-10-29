@@ -1,5 +1,6 @@
 """Shared metric computation for validation, testing and prediction exports."""
 from collections import defaultdict
+import csv
 from pathlib import Path
 import tempfile
 import time
@@ -117,7 +118,8 @@ def train_epoch(model, criterion, optimizer, loader, device, progress=None, on_b
     return {'loss': loss_sum / total, 'nll_loss': nll_sum / total, 'accuracy': right / total,
             'objects': objects, 'points': total, 'seconds': prior_seconds + time.perf_counter() - started}
 
-def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0, analysis=False):
+def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0, analysis=False,
+             prediction_dir=None):
     dataset = loader.dataset
     grouped = defaultdict(list)
     for index, (category, _) in enumerate(dataset.datapath):
@@ -128,6 +130,10 @@ def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0,
     selected = set(order[:vis_samples])
     metrics = SegmentationMetrics(dataset)
     samples = []
+    prediction_records = []
+    if prediction_dir is not None:
+        prediction_dir = Path(prediction_dir)
+        prediction_dir.mkdir(parents=True, exist_ok=True)
     total_loss = total_nll = total_points = offset = 0
     started = time.perf_counter()
     devices = [device.index if device.index is not None else torch.cuda.current_device()] if device.type == 'cuda' else []
@@ -156,6 +162,13 @@ def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0,
             identities = [dataset.object_id(dataset.datapath[i][1]) for i in range(offset, offset + len(points))]
             predictions = metrics.update(scores.cpu().numpy(), truth, labels_numpy, identities)
             for local, prediction in enumerate(predictions):
+                if prediction_dir is not None:
+                    name = f'{offset + local:06d}.npz'
+                    np.savez_compressed(prediction_dir / name, points=xyz[local], truth=truth[local],
+                                        prediction=prediction)
+                    prediction_records.append({'object_id': identities[local],
+                                               'category': metrics.shapes[-len(points) + local]['category'],
+                                               'file': name})
                 if analysis and vis_samples:
                     np.savez_compressed(Path(cache) / f'{offset + local}.npz', points=xyz[local],
                                         truth=truth[local], prediction=prediction)
@@ -180,4 +193,9 @@ def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0,
                    seconds=time.perf_counter() - started, num_votes=num_votes)
     if analysis:
         summary['analysis'] = {'confusion': metrics.confusion.tolist(), 'per_shape_parts': metrics.part_rows}
+    if prediction_dir is not None:
+        with (prediction_dir / 'manifest.csv').open('w', newline='', encoding='utf-8') as stream:
+            writer = csv.DictWriter(stream, fieldnames=['object_id', 'category', 'file'])
+            writer.writeheader()
+            writer.writerows(prediction_records)
     return summary, categories, metrics.shapes, samples

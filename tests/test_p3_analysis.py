@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from analyze_results import export_analysis
+from analyze_results import export_analysis, part_size_diagnostics
 from experiment_utils import ExperimentRun, save_evaluation
 from partseg_engine import SegmentationMetrics, evaluate
 from test_experiment_records import TinyDataset, RandomModel, NLL
@@ -24,6 +24,17 @@ def scores_for(predictions):
 
 
 class P3Tests(unittest.TestCase):
+    def test_part_size_diagnostics_excludes_absent_gt(self):
+        rows=[{'gt_points':15,'pred_points':0,'intersection':0,'iou':0},
+              {'gt_points':0,'pred_points':20,'intersection':0,'iou':0},
+              {'gt_points':32,'pred_points':32,'intersection':32,'iou':1},
+              {'gt_points':33,'pred_points':33,'intersection':33,'iou':1}]
+        sizes=part_size_diagnostics(rows)
+        self.assertEqual(sizes[0]['part_instances'],2)
+        self.assertEqual(sizes[0]['completely_missed'],1)
+        self.assertAlmostEqual(sizes[0]['point_recall'],32/47)
+        self.assertEqual(sizes[1]['part_instances'],1)
+
     def test_hand_calculation_and_absent_parts(self):
         dataset = TinyDataset()
         dataset.seg_classes = {'Airplane': [0, 1, 2], 'Chair': [12, 13]}
