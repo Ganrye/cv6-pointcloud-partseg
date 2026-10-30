@@ -36,7 +36,7 @@
     "normalization": "CRLF-to-LF"
   },
   "README.md": {
-    "sha256": "e5e175096e6149d78b00e235b5ada29f1b36a83d7525245e8022f76620fd27d9",
+    "sha256": "ac3b408980a247e3502b2d0f7bca210b29c20ae290ccb8d2e59256e7b728267a",
     "normalization": "CRLF-to-LF"
   },
   "selected_cases.csv": {
@@ -45,6 +45,18 @@
   },
   "validation.json": {
     "sha256": "c6a5bd0844e4744bdabe091b2a5442ea34319bf7bb47d00e1238f2377418c910",
+    "normalization": "CRLF-to-LF"
+  },
+  "xyz_part_error_ranking.csv": {
+    "sha256": "8dd5c39813c45b0961a955898e6ff6c714b99db5e35186ffc51057e1dc078b0b",
+    "normalization": "CRLF-to-LF"
+  },
+  "xyz_training_coverage.json": {
+    "sha256": "d5909bf553b5f38be90a70ef322c60ccf06be94023718ed198d4f836f345df92",
+    "normalization": "CRLF-to-LF"
+  },
+  "XYZ高错分部件分析.md": {
+    "sha256": "5eb553e69819b188a9ddd9ab7772082b88f7b0eef2b30a24fa9c66152903463e",
     "normalization": "CRLF-to-LF"
   },
   "物体与部件两级分析.md": {

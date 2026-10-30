@@ -1,0 +1,36 @@
+{
+  "train_objects": 12105,
+  "split_summary": {
+    "policy": "test-val-train-priority-v1",
+    "raw_counts": {
+      "train": 12137,
+      "val": 1870,
+      "test": 2874
+    },
+    "effective_counts": {
+      "test": 2874,
+      "val": 1867,
+      "train": 12105,
+      "trainval": 13972
+    },
+    "removed_counts": {
+      "train": 32,
+      "val": 3,
+      "test": 0
+    },
+    "raw_overlaps": {
+      "train/val": 9,
+      "train/test": 23,
+      "val/test": 3
+    },
+    "membership_sha256": {
+      "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841",
+      "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23",
+      "test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244"
+    }
+  },
+  "training_counts": "full raw train objects/labels before epoch sampling; not unique exposure per epoch",
+  "test_error_rate": "sum wrong GT points / sum GT points for that part, with replacement sampled points",
+  "mean_part_iou": "unweighted mean on GT-present test objects; distinct from point error rate",
+  "split_fingerprints_match_xyz_provenance": true
+}
