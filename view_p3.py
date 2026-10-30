@@ -1,5 +1,6 @@
 """Local, lazy-loading viewer for all paired P3 clouds; no weights or GPU needed."""
 import argparse
+import csv
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -7,9 +8,28 @@ from urllib.parse import urlparse, parse_qs
 
 import numpy as np
 
-from compare_evaluations import read_csv, indexed, load_arrays
-
 ROOT=Path(__file__).resolve().parent
+
+
+def read_csv(path):
+    with Path(path).open(encoding='utf-8-sig',newline='') as stream:
+        return list(csv.DictReader(stream))
+
+
+def indexed(rows):
+    result={row['object_id']:row for row in rows}
+    if len(result)!=len(rows):
+        raise ValueError('Duplicate object IDs')
+    return result
+
+
+def load_arrays(directory, entry):
+    root=(directory/'all_predictions').resolve()
+    path=(root/entry['file']).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError('Prediction file is outside export directory')
+    with np.load(path,allow_pickle=False) as arrays:
+        return {key:arrays[key].copy() for key in ('points','truth','prediction')}
 
 
 class Gallery:
@@ -49,6 +69,9 @@ def make_handler(gallery):
                 if route.path=='/':
                     content=(ROOT/'assets/p3_gallery.html').read_bytes()
                     kind='text/html; charset=utf-8'
+                elif route.path=='/api/health':
+                    content=json.dumps({'service':'p3-gallery','objects':len(gallery.objects)}).encode('utf-8')
+                    kind='application/json; charset=utf-8'
                 elif route.path=='/api/metadata':
                     content=json.dumps(gallery.metadata(),ensure_ascii=False,allow_nan=False).encode('utf-8')
                     kind='application/json; charset=utf-8'

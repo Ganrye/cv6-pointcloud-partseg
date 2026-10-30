@@ -10,6 +10,7 @@ from view_p3 import make_handler
 
 
 class FakeGallery:
+    objects=[{'object_id':'folder/a'}]
     def metadata(self):
         return {'objects':[{'object_id':'folder/a'}]}
 
@@ -26,6 +27,8 @@ class GalleryTests(unittest.TestCase):
         worker.start()
         base=f'http://127.0.0.1:{server.server_port}'
         try:
+            with urlopen(base+'/api/health',timeout=3) as r:
+                self.assertEqual(json.load(r),{'service':'p3-gallery','objects':1})
             with urlopen(base+'/api/metadata',timeout=3) as r:
                 self.assertEqual(json.load(r)['objects'][0]['object_id'],'folder/a')
             with urlopen(base+'/api/cloud?id=folder%2Fa',timeout=3) as r:
