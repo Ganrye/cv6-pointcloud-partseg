@@ -115,8 +115,8 @@ P4 当前环境已单独记录于 [环境核验](../results/p4_20261030/environm
 
 | 组别 | 本机实验 | eval_id | 完整指标 / 配置 |
 |---|---|---|---|
-| XYZ | P4_XYZ | `20261031T112504209332Z_73c853` | [metrics](../log/part_seg/P4_XYZ/evaluations/20261031T112504209332Z_73c853/metrics.json) / [config](../log/part_seg/P4_XYZ/evaluations/20261031T112504209332Z_73c853/config.json) |
-| XYZ＋法向量 | P4_normals | `20261031T112643836024Z_0509c8` | [metrics](../log/part_seg/P4_normals/evaluations/20261031T112643836024Z_0509c8/metrics.json) / [config](../log/part_seg/P4_normals/evaluations/20261031T112643836024Z_0509c8/config.json) |
+| XYZ | P4_XYZ | `20261031T112504209332Z_73c853` | [metrics](../results/p4_20261030/reproduction/XYZ/metrics.json) / [config](../results/p4_20261030/reproduction/XYZ/config.json) |
+| XYZ＋法向量 | P4_normals | `20261031T112643836024Z_0509c8` | [metrics](../results/p4_20261030/reproduction/XYZ_normals/metrics.json) / [config](../results/p4_20261030/reproduction/XYZ_normals/config.json) |
 
 执行的测试参数如下，均为加载 best 推理，没有追加训练：
 
@@ -125,7 +125,7 @@ P4 当前环境已单独记录于 [环境核验](../results/p4_20261030/environm
 .venv\Scripts\python.exe test_partseg.py --log_dir P4_normals --normal --batch_size 4 --num_point 2048 --eval_seed 42 --num_votes 1 --num_workers 0 --vis_samples 16 --save_all_predictions
 ```
 
-P2 对照记录保存在各实验的 `reference_p2/`，分别为 [XYZ 原测指标](../log/part_seg/P4_XYZ/reference_p2/metrics.json)和[法向量原测指标](../log/part_seg/P4_normals/reference_p2/metrics.json)。完整日志与 NPZ 在被 Git 忽略的 log 目录，本地路径用于核查；公开汇总见 [P4 配对复测记录](../results/p4_20261030/reproduction/comparison.json)。
+P2 对照记录已归档到结果目录，分别为 [XYZ 原测指标](../results/p4_20261030/reproduction/XYZ/reference_p2/metrics.json)和[法向量原测指标](../results/p4_20261030/reproduction/XYZ_normals/reference_p2/metrics.json)。以上链接均指向随 Git 提交的副本。完整日志与 NPZ 保留在本机被 Git 忽略的 `log/part_seg/P4_XYZ/`、`log/part_seg/P4_normals/` 下；配对汇总见 [P4 配对复测记录](../results/p4_20261030/reproduction/comparison.json)。
 
 ### 总体差异
 

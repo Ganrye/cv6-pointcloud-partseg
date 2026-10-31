@@ -9,7 +9,6 @@
 | 内容 | 文件 |
 |---|---|
 | P4 报告文字与复测结论 | [P4_RESULTS.md](../../docs/P4_RESULTS.md) |
-| 两页汇报 | [P4_midterm.pptx](P4_midterm.pptx) |
 | 五例身份、选样依据与分析 | [cases.md](cases.md)、[cases.csv](cases.csv) |
 | 双视角 GT/A/B/错误点图 | [figures/final/](figures/final/) |
 | 单视角汇报图 | [figures/slides/](figures/slides/) |
@@ -24,4 +23,4 @@
 
 C01–C04 沿用 P3 诊断 ID，并在 P4 复测前冻结；C05 来自推理前按类别/文件顺序预选的 Chair 展示物体，均不是全体随机样本。图和分数来自本机新预测，包含改善与退步。
 
-大文件保留于本机被 Git 忽略的 `data/`、`log/`、`.venv/`，当前目录包含可提交的代码、结果和汇报材料。尚需另一位组员人工审阅后按组内 PR 流程合并。
+PPT 保留在本机，单独共享，不包含在本次 Git 交付中。大文件保留于本机被 Git 忽略的 `data/`、`log/`、`.venv/`，当前目录包含可提交的代码、结果、图片和报告文字。尚需另一位组员人工审阅后按组内 PR 流程合并。

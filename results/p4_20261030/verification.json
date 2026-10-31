@@ -13,5 +13,30 @@
   },
   "actual_full_prediction_pairing": "passed; comparison.json",
   "final_image_and_slide_visual_review": "completed",
-  "human_teammate_review": "not represented by automated checks"
+  "human_teammate_review": "not represented by automated checks",
+  "review_20261101": {
+    "status": "passed",
+    "saved_prediction_files_independently_recomputed": 5748,
+    "objects_each_experiment": 2874,
+    "all_ab_xyz_and_gt_exactly_aligned": true,
+    "five_cases_resampled_from_original_dataset": "passed",
+    "plotting_tests_passed": 13,
+    "tracked_markdown_link_targets_checked": 90,
+    "fixes": [
+      "Six P2 review evidence links now target tracked result archives",
+      "Slide 1 speaker notes describe the reproduction table, not Slide 2 cases",
+      "Clarified category median selection wording for C01 and C04"
+    ],
+    "final_ppt_reimport_render_review": "passed",
+    "final_ppt_sha256": "23135fca8135ed2fa059901e35e49e38ada75c2900da97eb1cd4a5629c2ebbd5",
+    "new_training_or_gpu_test_run": false
+  },
+  "git_delivery_20261101": {
+    "branch": "nzy",
+    "ppt_artifact_scope": "local only; excluded from the branch current tree",
+    "ppt_file_preserved_locally": true,
+    "tracked_markdown_targets_checked": 87,
+    "user_report_edits_preserved": true,
+    "large_local_data_weights_logs_environments": "excluded"
+  }
 }

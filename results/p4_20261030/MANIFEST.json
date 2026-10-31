@@ -1,6 +1,6 @@
 {
   "prepared_utc": "2026-10-31T11:48:47.106011+00:00",
-  "scope": "Byte-preserved P4 result files and LF renderer source; excludes this manifest and ordinary Git-normalized documentation. Raw data/checkpoints/all NPZ remain local.",
+  "scope": "Byte-preserved P4 result files and LF renderer source; excludes local-only PowerPoint, this manifest and ordinary Git-normalized documentation. Raw data/checkpoints/all NPZ remain local.",
   "files": [
     {
       "path": "results/p4_20261030/cases.csv",
@@ -9,8 +9,8 @@
     },
     {
       "path": "results/p4_20261030/cases.md",
-      "bytes": 9656,
-      "sha256": "2e1822de4db0d8c148b57c2b0b95c6f7a0e9adc9e11e23e4e5b3c2d4512f5986"
+      "bytes": 9713,
+      "sha256": "169aac01b6e178e92cc7895892ee5aba5649fadc6d1abc113b2d7514d5e53fcc"
     },
     {
       "path": "results/p4_20261030/environment/dataset_check.json",
@@ -113,14 +113,9 @@
       "sha256": "da08765a0d745cc6b2ae8dbb0051daf0d7774ff69a26d62757f542f829d8fc45"
     },
     {
-      "path": "results/p4_20261030/P4_midterm.pptx",
-      "bytes": 241039,
-      "sha256": "2e0cd5572f6ab1b7a3ac9ae4d8497b5f09db1085c806f3c9efdfb8ab2cb7f5d6"
-    },
-    {
       "path": "results/p4_20261030/README.md",
-      "bytes": 2159,
-      "sha256": "da4b1e2f06d60c4f50bd30378005b8510238fe739e3703112c7f5e5e8c05169d"
+      "bytes": 2185,
+      "sha256": "5d61b13222f5796f76663a9621cd1112d879a5629f818fec57a910eb3662a630"
     },
     {
       "path": "results/p4_20261030/reproduction/category_comparison.csv",
@@ -269,13 +264,14 @@
     },
     {
       "path": "results/p4_20261030/verification.json",
-      "bytes": 564,
-      "sha256": "4d143334a645489e87d22243c20b463b00acd6b7a0e22111c164213f9e5e6fd1"
+      "bytes": 1677,
+      "sha256": "69e5e04ea94d8a3c79bc7e5c46e4ec601fe3cc979ee6afc90754c011acd133e5"
     },
     {
       "path": "tools/plot_p4_cases.py",
       "bytes": 18830,
       "sha256": "bafea6222c28608314d0e63b84f007212f897e07773989a85d049f5d2a434dcf"
     }
-  ]
+  ],
+  "updated_utc": "2026-10-31T22:27:15.519054+00:00"
 }
