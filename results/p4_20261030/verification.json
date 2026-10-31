@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "full_objects_per_run": 2874,
+  "cases": 5,
+  "images": 10,
+  "ppt_slides": 2,
+  "relative_markdown_links": "passed",
+  "source_and_archive_hashes": "passed",
+  "targeted_plotting_tests": {
+    "passed": 13,
+    "source": "tests/test_p4_plotting.py",
+    "scope": "temporary synthetic data; executed during renderer implementation"
+  },
+  "actual_full_prediction_pairing": "passed; comparison.json",
+  "final_image_and_slide_visual_review": "completed",
+  "human_teammate_review": "not represented by automated checks"
+}

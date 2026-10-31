@@ -1,0 +1,4 @@
+# Preserve the recorded bytes of P4 evidence and render manifests.
+/results/p4_20261030/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Keep the renderer source SHA256 stable across Windows and Linux checkouts.
+/tools/plot_p4_cases.py text eol=lf

@@ -1,0 +1,185 @@
+{
+  "checked_at_utc": "2026-10-31T11:24:12.334077+00:00",
+  "dataset_root": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\data\\shapenetcore_partanno_segmentation_benchmark_v0_normal",
+  "test_objects": 2874,
+  "split_summary": {
+    "policy": "test-val-train-priority-v1",
+    "raw_counts": {
+      "train": 12137,
+      "val": 1870,
+      "test": 2874
+    },
+    "effective_counts": {
+      "test": 2874,
+      "val": 1867,
+      "train": 12105,
+      "trainval": 13972
+    },
+    "removed_counts": {
+      "train": 32,
+      "val": 3,
+      "test": 0
+    },
+    "raw_overlaps": {
+      "train/val": 9,
+      "train/test": 23,
+      "val/test": 3
+    },
+    "membership_sha256": {
+      "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841",
+      "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23",
+      "test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244"
+    }
+  },
+  "eval_sampling": {
+    "method": "sha256-mt19937-choice-replacement-v1",
+    "seed": 42,
+    "npoints": 2048,
+    "replace": true
+  },
+  "checkpoint_checks": [
+    {
+      "experiment": "P4_XYZ",
+      "normal": false,
+      "best_epoch": 133,
+      "metadata_and_splits": "passed"
+    },
+    {
+      "experiment": "P4_normals",
+      "normal": true,
+      "best_epoch": 123,
+      "metadata_and_splits": "passed"
+    }
+  ],
+  "one_sample_per_category": [
+    {
+      "category": "Airplane",
+      "object_id": "02691156/10aa040f470500c6a66ef8df4909ded9",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Bag",
+      "object_id": "02773838/1b84dededd445058e44a5473032f38f",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Cap",
+      "object_id": "02954340/254e230d31a62470a52821bf1aa3b19a",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Car",
+      "object_id": "02958343/1079efee042629d4ce28f0f1b509eda",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Chair",
+      "object_id": "03001627/11506b96d41f7d3dd7c4a943f33e0384",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Earphone",
+      "object_id": "03261776/1757fe64e76a9630fc176230c2f2d294",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Guitar",
+      "object_id": "03467517/10d2c216c70b788485b61f146daff2fb",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Knife",
+      "object_id": "03624134/1640911b9dc0ef0da95c6095f89cd899",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Lamp",
+      "object_id": "03636649/122fb7bfa09c184ca249f8489bc060dd",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Laptop",
+      "object_id": "03642806/1312ea502b4e9b51701c1f58e22b85e8",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Motorbike",
+      "object_id": "03790512/170cfc531a4fd09fe6905ba5363784c3",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Mug",
+      "object_id": "03797390/10f6e09036350e92b3f21f1137c3c347",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Pistol",
+      "object_id": "03948459/14fe99eb0c105a90fc9c56fb43681c11",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Rocket",
+      "object_id": "04099429/15474cf9caa757a528eba1f0b7744e9",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Skateboard",
+      "object_id": "04225987/1e5fd1de723cc66cbb1ed6d4d8526a19",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    },
+    {
+      "category": "Table",
+      "object_id": "04379243/1011e1c9812b84d2a9ed7bb5b55809f8",
+      "raw_columns": 7,
+      "finite": true,
+      "legal_integer_gt": true,
+      "fixed_ab_sample_alignment": true
+    }
+  ],
+  "scope": "All split memberships and test file availability checked. Raw schema, finite values, labels and A/B sampling checked for one preselected object per category. Full test reads remaining objects."
+}

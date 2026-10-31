@@ -1,0 +1,6 @@
+﻿case_id,object_id,category,selection_role,selection_basis
+C01,03001627/fdac1f9c0b030841c8687ff9b0b4e4ac,Chair,xyz_median,Frozen diagnostic ID selected from P3 results; not reranked on P4
+C02,04379243/e3cc0b06be2c972cab610b0c94236463,Table,largest_drop,Frozen diagnostic ID selected from P3 results; not reranked on P4
+C03,03636649/b4af7e9a7338a9a3225afab722d9fd2,Lamp,largest_gain,Frozen diagnostic ID selected from P3 results; not reranked on P4
+C04,04099429/9b75297c580ff937b61ce5beb9f92726,Rocket,xyz_median,Frozen diagnostic ID selected from P3 results; not reranked on P4
+C05,03001627/11506b96d41f7d3dd7c4a943f33e0384,Chair,preselected_file_order,Preselected by category and file order before inference; Chair display selected by category
