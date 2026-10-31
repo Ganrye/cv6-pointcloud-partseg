@@ -104,6 +104,6 @@ A为PointNet XYZ，B为PointNet XYZ＋法向量。本文分数统一来自本机
 
 五例的A/B完整ID、逐点坐标和GT完全一致；标签均在类别合法部件范围内；从NPZ重算的单物体IoU、准确率与各自评测CSV一致。每例四种点状态之和为2048，差值及错误点数已核对。检查和每图参数记录在[figures/final/render_manifest.json](figures/final/render_manifest.json)。
 
-正式图为3740×1870双视角PNG；[figures/slides/](figures/slides/)另有同源3740×561单视角紧凑版，用于PPT，需在承载文档补充完整ID、分数和选样依据。原始NPZ保留在被Git忽略的`log/part_seg/P4_*/evaluations/.../all_predictions/`；P3原图保留在[../p3_20261029/figures/](../p3_20261029/figures/)，未复制进P4交付，非本次绘图输入。
+正式图为3740×1870双视角PNG；[figures/slides/](figures/slides/)另有同源3740×561单视角紧凑版，需在承载文档补充完整ID、分数和选样依据。原始NPZ保留在被Git忽略的`log/part_seg/P4_*/evaluations/.../all_predictions/`；P3原图保留在[../p3_20261029/figures/](../p3_20261029/figures/)，未复制进P4交付，非本次绘图输入。
 
 这五例用于展示现象和核查错误，不替代全量结果。总体比较使用本机2874物体的[reproduction/comparison.json](reproduction/comparison.json)与相关CSV；单种子训练、冻结诊断案例和文件顺序预选不足以证明稳定收益或因果机制。以上是本机技术核验记录，不等于已取得队友人工签字复核。
