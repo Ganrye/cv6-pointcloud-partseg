@@ -47,6 +47,10 @@
     "sha256": "c6a5bd0844e4744bdabe091b2a5442ea34319bf7bb47d00e1238f2377418c910",
     "normalization": "CRLF-to-LF"
   },
+  "xyz_parts_below_60.csv": {
+    "sha256": "8a5fa1d8735eaa1026068a3c81e95953b3926f2fe2c6187f161d5735f8773e6d",
+    "normalization": "CRLF-to-LF"
+  },
   "xyz_part_error_ranking.csv": {
     "sha256": "8dd5c39813c45b0961a955898e6ff6c714b99db5e35186ffc51057e1dc078b0b",
     "normalization": "CRLF-to-LF"
@@ -57,6 +61,10 @@
   },
   "XYZ高错分部件分析.md": {
     "sha256": "5eb553e69819b188a9ddd9ab7772082b88f7b0eef2b30a24fa9c66152903463e",
+    "normalization": "CRLF-to-LF"
+  },
+  "分析主线与问题1低IoU部件.md": {
+    "sha256": "4d924995f955ba1d1770ebaa415f5c7be3032895d3976b64d33ceb0586a49ddb",
     "normalization": "CRLF-to-LF"
   },
   "物体与部件两级分析.md": {
