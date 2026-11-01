@@ -1,0 +1,30 @@
+[
+  {
+    "gt_count_range": "1-10",
+    "objects": 81,
+    "gt_points": 312,
+    "mean_iou": 9.438592517083852e-06,
+    "unpredicted": 78
+  },
+  {
+    "gt_count_range": "11-50",
+    "objects": 66,
+    "gt_points": 1671,
+    "mean_iou": 0.0,
+    "unpredicted": 65
+  },
+  {
+    "gt_count_range": "51-200",
+    "objects": 46,
+    "gt_points": 4960,
+    "mean_iou": 0.015474423067212039,
+    "unpredicted": 42
+  },
+  {
+    "gt_count_range": "201-2048",
+    "objects": 123,
+    "gt_points": 143841,
+    "mean_iou": 0.6737729527099992,
+    "unpredicted": 21
+  }
+]

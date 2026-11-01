@@ -1,4 +1,40 @@
 {
+  "bag4_audit/all_cases_1.png": {
+    "sha256": "a96dede27090ae09bbb267cbadb60d4c0aff5fce5bfb67716c1fdea2538c12ac",
+    "normalization": "binary"
+  },
+  "bag4_audit/all_cases_2.png": {
+    "sha256": "6b966087c3accf381a6055714e18f05b9b8bfa31594da69cfe83d19fc6500721",
+    "normalization": "binary"
+  },
+  "bag4_audit/all_cases_3.png": {
+    "sha256": "067456977b22b4c7052dedc556eadc5535c12310034707a07af92fbe8d29a740",
+    "normalization": "binary"
+  },
+  "bag4_audit/all_cases_4.png": {
+    "sha256": "8fdf9659d228cee926f5ff6782ae8945f08e1f3a20edd61326376987513d7356",
+    "normalization": "binary"
+  },
+  "bag4_audit/all_cases_5.png": {
+    "sha256": "6e83eeb367f009a3b5c802a9db20c1b193decf3058fdcd1dd2c7987ced7cba18",
+    "normalization": "binary"
+  },
+  "bag4_audit/per_object.csv": {
+    "sha256": "94f98fa0516afeb56fea84397da79623ec000bb7e292277d000ce11bd01ec656",
+    "normalization": "CRLF-to-LF"
+  },
+  "bag4_audit/README.md": {
+    "sha256": "41ce5c0fb29ed4eb1d83818f441815f5e58b0106cba015922533ef4d1155eac3",
+    "normalization": "CRLF-to-LF"
+  },
+  "bag4_audit/summary.json": {
+    "sha256": "18efedf0556dbb531ddbf5754d9d4072e6ff0c416d6ffb65a0e90e7254d1ced8",
+    "normalization": "CRLF-to-LF"
+  },
+  "bag4_audit/unique_strap_points.csv": {
+    "sha256": "1d1983b321794a45366a8470de75d78351eba790f872752d8b1b20feeb810e12",
+    "normalization": "CRLF-to-LF"
+  },
   "category_comparison.csv": {
     "sha256": "72d1bdbc51848036e54e8aa96a4543402b99ff03236379fedda4c3930b10225e",
     "normalization": "CRLF-to-LF"
@@ -11,13 +47,377 @@
     "sha256": "bf21da01a84f5df5b35edd5cc9055e7c22f9e0508d917a86206a550cade90502",
     "normalization": "CRLF-to-LF"
   },
-  "paired_objects.csv": {
-    "sha256": "3734a8083eaa30c02e4e84d772437d4335e0b2dfbfcde82b3c19eeacc65fe218",
+  "delivery_tests.txt": {
+    "sha256": "c5416f598f2bf63cce17b69bf66125373a67ee96fbe094151dcf41dff019fe1d",
+    "normalization": "CRLF-to-LF"
+  },
+  "delivery_validation.json": {
+    "sha256": "8c447e479c73a1ace0261d7db3db99b7d00fde1a9066ef3ff50272a5b64b9df9",
+    "normalization": "CRLF-to-LF"
+  },
+  "figures/Airplane_largest_drop.png": {
+    "sha256": "2040fe4b0f527837a6befc3d08cf7b876b0d595e28b35fe7c178fb9e3ad9dd92",
+    "normalization": "binary"
+  },
+  "figures/Airplane_largest_gain.png": {
+    "sha256": "c847bd50cbad51769c323e0b7d48add16ceabc6352d1dcdb80b3e4110f78fc7d",
+    "normalization": "binary"
+  },
+  "figures/Airplane_xyz_median.png": {
+    "sha256": "fb9338a41dceb304fc97155a5f27d20cc97c452e4c377e53d2f222999b295866",
+    "normalization": "binary"
+  },
+  "figures/Bag_largest_drop.png": {
+    "sha256": "af2ceb37c99b214924131ceb171268e80b31911dcf771e31d166e95f5a91d142",
+    "normalization": "binary"
+  },
+  "figures/Bag_largest_gain.png": {
+    "sha256": "afc485d10577b61f5a1dc4dd3beb6d2fe0a8b226db06f1f19b0d4ab396221a2c",
+    "normalization": "binary"
+  },
+  "figures/Bag_xyz_median.png": {
+    "sha256": "4ca13970b024b26a013f00933d1802752b9ddd63ec9b162a22718adefd34a983",
+    "normalization": "binary"
+  },
+  "figures/Cap_largest_drop.png": {
+    "sha256": "82a5221f2a633c40f26062309a0e598d65fb51376f1bb689b6baa55386390fde",
+    "normalization": "binary"
+  },
+  "figures/Cap_largest_gain.png": {
+    "sha256": "122ff75a5bc32e0273a9d470c011f450c8e777091b7830210f69cb8b9ff8ca7a",
+    "normalization": "binary"
+  },
+  "figures/Cap_xyz_median.png": {
+    "sha256": "ba7777d20e3ab7d02bbfb9ec11c484f3a0b2c3157c982a12938dee889e58adae",
+    "normalization": "binary"
+  },
+  "figures/Car_largest_drop.png": {
+    "sha256": "12bb8f0af4b55c8f26f010048f1b83e1d84d2b31d5a6b2f53825e52abae3382d",
+    "normalization": "binary"
+  },
+  "figures/Car_largest_gain.png": {
+    "sha256": "b8914d8c1e09dc473cdf6505db3d43a8423948f99b9bfc1f4b6a8cdfd955d28a",
+    "normalization": "binary"
+  },
+  "figures/Car_xyz_median.png": {
+    "sha256": "bbd7c81305a37766fcad460561b8df0411a6bc6d162386774f34a2e4311fb6b5",
+    "normalization": "binary"
+  },
+  "figures/Chair_largest_drop.png": {
+    "sha256": "9d95a2ffbb2da034dff2e3d61311cef8620f27c15753dd1e34ab60334292766e",
+    "normalization": "binary"
+  },
+  "figures/Chair_largest_gain.png": {
+    "sha256": "474c9ce12850968a6ff6f559ac05a8d34d2c363f0d78bde2c45c6b0c2c0b9a6a",
+    "normalization": "binary"
+  },
+  "figures/Chair_xyz_median.png": {
+    "sha256": "a0795b2da4afcaf538809806eaa7f43e94b28987e2be73dc72dbc6fef1705090",
+    "normalization": "binary"
+  },
+  "figures/Earphone_largest_drop.png": {
+    "sha256": "ffa2ac0251b723b11a4d802f57cbefec4872cf8fbedca4f2e4cbc47c73181fb4",
+    "normalization": "binary"
+  },
+  "figures/Earphone_largest_gain.png": {
+    "sha256": "8866b2850647e623580674a52506e7f7f4de3e30751fa26f89a76d63d86844a1",
+    "normalization": "binary"
+  },
+  "figures/Earphone_xyz_median.png": {
+    "sha256": "bde2d485cbc3d95241f7200b08bba744fc0e71a2669a84b7dc5a811aa956e3ee",
+    "normalization": "binary"
+  },
+  "figures/Guitar_largest_drop.png": {
+    "sha256": "154e594a35d9c7cb2182012128623e157f937a20dc25650056ce8ad6f8a1f5ed",
+    "normalization": "binary"
+  },
+  "figures/Guitar_largest_gain.png": {
+    "sha256": "f4955c51a23178942290e3e467150154665b2df32650b52c39b7c0ee8d6b4cd7",
+    "normalization": "binary"
+  },
+  "figures/Guitar_xyz_median.png": {
+    "sha256": "72484c0fbb8ca2895714ccb3721f064a157a287e0a45edc75d466fff5e884858",
+    "normalization": "binary"
+  },
+  "figures/Knife_largest_drop.png": {
+    "sha256": "8306128a013ff7819c8aa1086037805ab706a82e209c55ab4c6aea202edbe2e9",
+    "normalization": "binary"
+  },
+  "figures/Knife_largest_gain.png": {
+    "sha256": "79794780a1b11f21ea372033cb6da6cef978c2558d515c18ac4ab17d615ca34e",
+    "normalization": "binary"
+  },
+  "figures/Knife_xyz_median.png": {
+    "sha256": "33c1257d30003d04eb62f5f3450485219679baa646d191528aa6da9405bb1973",
+    "normalization": "binary"
+  },
+  "figures/Lamp_largest_drop.png": {
+    "sha256": "2ccb4d03d303819d8f96ab6e22f4ad811cfd8105ad58ce21527a689899bd7391",
+    "normalization": "binary"
+  },
+  "figures/Lamp_largest_gain.png": {
+    "sha256": "96123adfc5defbecc52b196ce4abe22fc9d2f7f4db8e1c102bcf0978641c955e",
+    "normalization": "binary"
+  },
+  "figures/Lamp_xyz_median.png": {
+    "sha256": "5b136503cb17cdbb5e1c9c4961bb596ec047d9a2686fcf9fab3f9470b08ee979",
+    "normalization": "binary"
+  },
+  "figures/Laptop_largest_drop.png": {
+    "sha256": "ce9241bdc053ba889fc26aac5d622b6700d4e0d6a5953668a337ae629ae89365",
+    "normalization": "binary"
+  },
+  "figures/Laptop_largest_gain.png": {
+    "sha256": "78f9b155ea5da7ed021c23e73ccb85bd7ddb1b802d14c7dd99a0250a22e5d106",
+    "normalization": "binary"
+  },
+  "figures/Laptop_xyz_median.png": {
+    "sha256": "22c5f1b5217aa17b6d179869f35bbc876209ad15c69e00f8ae4b8cb4b85b8f9d",
+    "normalization": "binary"
+  },
+  "figures/Motorbike_largest_drop.png": {
+    "sha256": "2ef051e002f90dd6f2d86e61d3d6f36d6404a20f070db2adfac4d7bf360b1636",
+    "normalization": "binary"
+  },
+  "figures/Motorbike_largest_gain.png": {
+    "sha256": "db55254a141f385c700c591e9f4a8f95d3fc357e461ba7fae5e27a2729674d14",
+    "normalization": "binary"
+  },
+  "figures/Motorbike_xyz_median.png": {
+    "sha256": "510996eddfedbb36c3ec7bd74d467f0e86caee140887894d2e83fcdc46ee65ce",
+    "normalization": "binary"
+  },
+  "figures/Mug_largest_drop.png": {
+    "sha256": "6485b1bb05547b40b912e520ad1e42a52e7a7a4256eefc2bc70ee2d39b26cc68",
+    "normalization": "binary"
+  },
+  "figures/Mug_largest_gain.png": {
+    "sha256": "0e8603b6a8df07a26324d48be1e398c466337a694a43f272a62f9d02afd0268d",
+    "normalization": "binary"
+  },
+  "figures/Mug_xyz_median.png": {
+    "sha256": "ba79f60fba3d1b43a66f0dc23574f56ad32659dbdd2649afa193259b16787962",
+    "normalization": "binary"
+  },
+  "figures/paired_distribution.png": {
+    "sha256": "52d5a50f7160142831d3d691bcbd6cf3ab5310644fd1d3d6e212748272c9727f",
+    "normalization": "binary"
+  },
+  "figures/part_effect.png": {
+    "sha256": "8772686c2c87fbf7000aa7d32d3fbb912acd1bb05403ea6445d98505c7bb6883",
+    "normalization": "binary"
+  },
+  "figures/Pistol_largest_drop.png": {
+    "sha256": "ee8448b69e0335cf93956f8ae448a677681f4eba11866ce4d8e92bf6268a4c7a",
+    "normalization": "binary"
+  },
+  "figures/Pistol_largest_gain.png": {
+    "sha256": "fb391c821437ab146fb78d8f73db8fc201988eb60b10077713157e064132a2aa",
+    "normalization": "binary"
+  },
+  "figures/Pistol_xyz_median.png": {
+    "sha256": "e89b5e5646aadf7d1ffc8bf4daea9abd26701a4068fec324c58eee40939094eb",
+    "normalization": "binary"
+  },
+  "figures/Rocket_largest_drop.png": {
+    "sha256": "27f83f87057e6195f041a692125dd793d070b4a35ff89865879d957cd3a9627d",
+    "normalization": "binary"
+  },
+  "figures/Rocket_largest_gain.png": {
+    "sha256": "65162598729c667cc6558f0e743ebbdf3ca528c5614f7cead73c99ceb64b78b8",
+    "normalization": "binary"
+  },
+  "figures/Rocket_xyz_median.png": {
+    "sha256": "964c9042575d8b90d3d89a6980e778e3b1a8a8f19202e71b87dd14fa408ebce8",
+    "normalization": "binary"
+  },
+  "figures/Skateboard_largest_drop.png": {
+    "sha256": "f6761177a77fc28752a937c218f0f7494e06a1a9ebae373b1ad27112c350b043",
+    "normalization": "binary"
+  },
+  "figures/Skateboard_largest_gain.png": {
+    "sha256": "50d72d5015e903efc05736971a9f8e8b1ad5f83614ad6b951c391c576156fdff",
+    "normalization": "binary"
+  },
+  "figures/Skateboard_xyz_median.png": {
+    "sha256": "0e3ff4d3dc8f8314f300cff66130687b1adca2f1fd2d41c5da958783e7459d71",
+    "normalization": "binary"
+  },
+  "figures/Table_largest_drop.png": {
+    "sha256": "3232b7c300bdfcbb78dc6e54163e9254f65c55359749fa8994e5a696aafcbb8a",
+    "normalization": "binary"
+  },
+  "figures/Table_largest_gain.png": {
+    "sha256": "19de39f5721f619f9a62a0a71aa1994783f88cf6fdbf673cb95a4bebe08f901a",
+    "normalization": "binary"
+  },
+  "figures/Table_xyz_median.png": {
+    "sha256": "fad0a49addbfc1a725963d61c93c3a62f3c8889105db3d631e74555414e57594",
+    "normalization": "binary"
+  },
+  "motorbike3031_audit/all_object_statistics.png": {
+    "sha256": "a642815327de1d27ad78badd5f9057ddf1a2f86c9da274f9b4195d0f32214679",
+    "normalization": "binary"
+  },
+  "motorbike3031_audit/cases_1.png": {
+    "sha256": "f77a343a81baa4b67e28a892515781da51522e5d1cf95053960235aca3ead49a",
+    "normalization": "binary"
+  },
+  "motorbike3031_audit/cases_2.png": {
+    "sha256": "63523d38ac83e409c38f52d1464941a4b58434666cdd19d1218080519e10777c",
+    "normalization": "binary"
+  },
+  "motorbike3031_audit/expanded_summary.json": {
+    "sha256": "2ec73b52cf245ea643234d42530c7c07b3f1c6588eab9daba0e46f70be527c24",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike3031_audit/full_confusion_30_to_35.csv": {
+    "sha256": "cab4b7e0000c18586864410df94f9397218b087a5412bbcc99472f642e961815",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike3031_audit/per_object.csv": {
+    "sha256": "24b233bd4413de010de6c7b4b7fd06558992b773d49620c7c842c57f5395e516",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike3031_audit/README.md": {
+    "sha256": "354310457171b793374d94ed4381a4a5e5ca7e8140420762570650ef69bb3827",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike34_audit/all_test_motorbikes.csv": {
+    "sha256": "25cf543a397aeab96dc222937d9fc13e8039b78840121455a55b2548c2339507",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike34_audit/case_page_1.png": {
+    "sha256": "06223445a6a5e7f183cddef95bdd2d9a7dd302861a12a628a7828408e9abbec7",
+    "normalization": "binary"
+  },
+  "motorbike34_audit/case_page_2.png": {
+    "sha256": "25c2284937e4f8c93aaf59c05b3d008d690b465c370080686ac2135b5029fd61",
+    "normalization": "binary"
+  },
+  "motorbike34_audit/case_page_3.png": {
+    "sha256": "658c16e07428174253f8485201fb148755d805509339a75bebb5e09f449db97a",
+    "normalization": "binary"
+  },
+  "motorbike34_audit/count_and_iou.png": {
+    "sha256": "7e60c8bfe0b8105b8cff634cdf79d7d549e38dba45fdd21ed0e2e524ba1db056",
+    "normalization": "binary"
+  },
+  "motorbike34_audit/multiple_gt34_cases.png": {
+    "sha256": "b0fa5bf2db421c61a6ff3e4a9c5f0b9b435cf641f1bf77b683cd5e2f680ea968",
+    "normalization": "binary"
+  },
+  "motorbike34_audit/README.md": {
+    "sha256": "dd4b37145d811b30ac8a7817173446b9f7d83f756fc2fab83bc8a75d0e48b6c7",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike34_audit/sample_size_bins.csv": {
+    "sha256": "63a519739c0710a71f64064aadd78c75d1c05a73195c16076463be68b284b1f2",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike34_audit/selected_cases.csv": {
+    "sha256": "4190c2309b42c3b0d1677c107e5e4ad4706cdec8903cf94b316620b631826a9c",
+    "normalization": "CRLF-to-LF"
+  },
+  "motorbike34_audit/summary.json": {
+    "sha256": "3a7138173f7603119ff3cd776ca0412dd821e00618656675618b9a7f88904c13",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_hypothesis_checks/bag_paired_height.png": {
+    "sha256": "136edfd496c2ab256ccd52ca551f857543eb61288e18f0f00ce625016a7c9fd3",
+    "normalization": "binary"
+  },
+  "normal_hypothesis_checks/paired_height_counts.csv": {
+    "sha256": "8cafd46f98a2f0902fa376eca08e9244de8cabc9eaca3f83da704b64c46ddf5f",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_hypothesis_checks/per_object_region_quality.csv": {
+    "sha256": "20eec40720bab3c166c6cd8cbc429723340ddfd60c4d5a396eddc4a9bf45b763",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_hypothesis_checks/README.md": {
+    "sha256": "413681d3e8954601bf518ed21cdb9c498c148958a122e685ace4276b6727e2ce",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_hypothesis_checks/summary.json": {
+    "sha256": "2da70f8f89cbd11d491e068e4056d09a765b92e532d15c81c95e7f3ea2f8d55b",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_hypothesis_checks/unique_target_points.csv": {
+    "sha256": "8614d5f1f840a1f1545352ee1a204d652014dabed44dcfcce687cb2c51ff5251",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_parts_gain_at_least_5pp.csv": {
+    "sha256": "18d0efaf00e6d2b1d1b5a6de6192d6e296bbaaa95cf17d7232d65bd6dc49b19c",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_parts_mean_iou_decreased.csv": {
+    "sha256": "f2971f5f1bdec9724f791329e3f0a56ab147dd219b2eb5827a9b34654817c89a",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/all_lamps.csv": {
+    "sha256": "4941a1920548cdf8a5672e07800b1a40e5e4fea065d7635b54a6afeee9c8adcb",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/all_large_regressions.csv": {
+    "sha256": "a14e7ff63d2bdb24bc02949062639c276922a56aafbba59be12cf51b96cd16f1",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/all_miou_drops_at_least_10pp.csv": {
+    "sha256": "a1dc4ed8b7b0358ca5abbb2333ee8a670346f0624c6956c1add695a09556023a",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/cases_1.png": {
+    "sha256": "a60cb4a4224f6530041967ff277a0f49b5d5143fb1dd5575a15eada6a6303ed4",
+    "normalization": "binary"
+  },
+  "normal_regressions/cases_2.png": {
+    "sha256": "b758e7331894a63eb480401f822c083454b28067934c3c0f1a1576f11c7c0755",
+    "normalization": "binary"
+  },
+  "normal_regressions/cases_3.png": {
+    "sha256": "3cb5a3a936b0b58bd8ab99cb36366c4ca59cdb97d8e163186363064174960c9e",
+    "normalization": "binary"
+  },
+  "normal_regressions/cases_4.png": {
+    "sha256": "751239ea78b10b539c69da9385cbdc115350e4f5d7177485cef48487cbf138f7",
+    "normalization": "binary"
+  },
+  "normal_regressions/category_summary.csv": {
+    "sha256": "66fbf051a65f99ea61d9e3314233cdfad0e52a9b3f8b8fd094e9d555150d8d5f",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/README.md": {
+    "sha256": "7c737c0872bf1ec8c396058e20043eaf4b57e3aafc54376949e8967a7907ef2e",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/selected_cases.csv": {
+    "sha256": "67b9897786e0f4b6729563bcecfcedebda6cdd302081fcbf265b075a77f00a10",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/selected_error_transitions.csv": {
+    "sha256": "0d410c9a2fc4874d8b53efa93e4db09e758d036d1360533f48a83d892531cdfb",
+    "normalization": "CRLF-to-LF"
+  },
+  "normal_regressions/全类别大幅下降_逐一查看清单.md": {
+    "sha256": "4cacdd1daec1c08bad5d0f08229beb93cfe95bca81f63cab467573b0535f3dea",
     "normalization": "CRLF-to-LF"
   },
   "paired_object_parts.csv": {
     "sha256": "64e502d631c46b5d74dab417a829024ab92c7928c5af9a283893b51d8ae7dc7a",
     "normalization": "CRLF-to-LF"
+  },
+  "paired_objects.csv": {
+    "sha256": "3734a8083eaa30c02e4e84d772437d4335e0b2dfbfcde82b3c19eeacc65fe218",
+    "normalization": "CRLF-to-LF"
+  },
+  "part34_current_case/gt34_coordinates.csv": {
+    "sha256": "cfae6b88b30fb9ed2d120eea8864656e8189e4edd5094981edc4dbf4f9ad1a7f",
+    "normalization": "CRLF-to-LF"
+  },
+  "part34_current_case/gt34_location.png": {
+    "sha256": "d768503e93f0c8d6d77e73860c93b83180f98645b79062cf7697ee86c9d05ae4",
+    "normalization": "binary"
   },
   "part_aggregation_check.json": {
     "sha256": "63459cfcfa56a02597adcc34fa9a10a7ca1ae19c36baf1d084c9706f82744359",
@@ -36,244 +436,192 @@
     "normalization": "CRLF-to-LF"
   },
   "README.md": {
-    "sha256": "ac3b408980a247e3502b2d0f7bca210b29c20ae290ccb8d2e59256e7b728267a",
+    "sha256": "97a222dd3c56a34168c8734d087250673dd04c19fa907ed9a908ee1e62679b29",
+    "normalization": "CRLF-to-LF"
+  },
+  "rocket_xyz_audit/all_cases_1.png": {
+    "sha256": "7e06c68839290d3a95b794a8cda362a0f7ba20540a3188af93e8a8c2d2278988",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/all_cases_2.png": {
+    "sha256": "b1b6d2b5afcde28a5743fe6be67ad59705c56e9da1e89487bdf095e33b9c9446",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/all_cases_3.png": {
+    "sha256": "bd280da963c07b38e0f85f22d09b3619a35409cac9bd7d7d8124ba8bcdba9147",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/all_cases_4.png": {
+    "sha256": "ad3a9d8bd50fadaed491b28585b467650a3b0a097b5e2a7bd3188539701eed7b",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/geometry/axial_radial_1.png": {
+    "sha256": "94c43c512063fb3d2b54e1ca03e1d579dfbe2e6cf4bb343841cd02313fc0c1f4",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/geometry/axial_radial_2.png": {
+    "sha256": "57a136450c0a9ac581a0f3baf4a8e79a7fd3a11fa66e5abdce8427aaadbef3c5",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/geometry/axial_radial_3.png": {
+    "sha256": "a44d6ec80b7b69256fbc7956762bd333f0683f3e9732ce38d6045365f15f7e10",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/geometry/axial_radial_4.png": {
+    "sha256": "9ff55b0b5a44bffc74e049af8ad6843e929134e2c5ea155b9015c17398df2af1",
+    "normalization": "binary"
+  },
+  "rocket_xyz_audit/geometry/per_object_geometry.csv": {
+    "sha256": "61d2f82379bd6550ec7900c897e486f3274468996489f1e0149030e601401553",
+    "normalization": "CRLF-to-LF"
+  },
+  "rocket_xyz_audit/geometry/README.md": {
+    "sha256": "f0b379ea67f757259e56e2a7ab5a07be7d66a7a7c2c4ec23f51a510d25fbed60",
+    "normalization": "CRLF-to-LF"
+  },
+  "rocket_xyz_audit/geometry/summary.json": {
+    "sha256": "10214c3e241bd49e3801d9f215974c02178ee4fb73ca48ce003f8568440198e5",
+    "normalization": "CRLF-to-LF"
+  },
+  "rocket_xyz_audit/geometry/unique_part_points.csv": {
+    "sha256": "a7930c5e306d8ccfce5038d35c2f1bc035af5d9e917a7a0d5ab0c80bff41f34d",
+    "normalization": "CRLF-to-LF"
+  },
+  "rocket_xyz_audit/per_object.csv": {
+    "sha256": "6037bb07f029e03b72289241a0d50feeba6ea2fd00a30e061b94d2b96c7e00e8",
+    "normalization": "CRLF-to-LF"
+  },
+  "rocket_xyz_audit/README.md": {
+    "sha256": "cf16619df80ae50e9dd2fefba5e52b2c32094fce8c415e3b5e1657bb62acbc0f",
+    "normalization": "CRLF-to-LF"
+  },
+  "rocket_xyz_audit/summary.json": {
+    "sha256": "88029bb2df6847f7f7130d3cf58d645888804381250255a19e96c45997f6db29",
     "normalization": "CRLF-to-LF"
   },
   "selected_cases.csv": {
     "sha256": "51ba32463e90624d0979168e24df724c8b5223f714e228bd15d82f0a2bd9a7bc",
     "normalization": "CRLF-to-LF"
   },
+  "small_part_absorption/all_present_object_parts.csv": {
+    "sha256": "67184ea0298599dc29b85c5ee9fdcf965febbc0ea000470a566ada87718dd2c6",
+    "normalization": "CRLF-to-LF"
+  },
+  "small_part_absorption/category_absorption.png": {
+    "sha256": "a203335788a6e33986bfbc896057c8b4fad63d388338b077ec10959f37877dfc",
+    "normalization": "binary"
+  },
+  "small_part_absorption/category_part_summary.csv": {
+    "sha256": "2f80f17fc9a2e094cca323914f73e6d1426e3adc2c710476e853e1bad1de5e61",
+    "normalization": "CRLF-to-LF"
+  },
+  "small_part_absorption/category_summary.csv": {
+    "sha256": "fafaf859fb354754f5ed116a6eaf56c250ad9717b6dcba2ce074bf167fc1a99d",
+    "normalization": "CRLF-to-LF"
+  },
+  "small_part_absorption/README.md": {
+    "sha256": "37deec315fb46f7d752d6970eb223f84e5d386608b01dae4c0ad3b55eb09409c",
+    "normalization": "CRLF-to-LF"
+  },
+  "small_part_absorption/small_object_parts.csv": {
+    "sha256": "4b548b911117780a38dc438b528f81a57c3f04ef2f5f258a5cc8006280caef12",
+    "normalization": "CRLF-to-LF"
+  },
+  "small_part_absorption/small_part_error_transitions.csv": {
+    "sha256": "134f269f7a6a1046c754b32e7038a2384c1c8fea8bd42f49d442064b5bf7641e",
+    "normalization": "CRLF-to-LF"
+  },
+  "small_part_absorption/summary.json": {
+    "sha256": "434626624c6bc6af78f56763ba70e07d5d29e1c58bca07beacfdbd320cb3fd4d",
+    "normalization": "CRLF-to-LF"
+  },
+  "table49_audit/cases_1.png": {
+    "sha256": "c392ab2fab427feab17d581d1c7753b3fc9d6ace92e06d04d8872462a64e0507",
+    "normalization": "binary"
+  },
+  "table49_audit/cases_2.png": {
+    "sha256": "10366a69d2ebde531da8bea481380fe15d3358d3d318e81a08aa105e7e6b9e84",
+    "normalization": "binary"
+  },
+  "table49_audit/README.md": {
+    "sha256": "1513194f19ab3c57868c19eb37a8b790615b5657442002cda5890ca09b77b45b",
+    "normalization": "CRLF-to-LF"
+  },
+  "table49_audit/selected_cases.csv": {
+    "sha256": "beaedfd271b8067e55de9223918e9aa9a9d0676d37adc8e4cf068ffd9370d5f4",
+    "normalization": "CRLF-to-LF"
+  },
+  "table49_audit/size_bins.json": {
+    "sha256": "da28e1818352414d7ef45ddc1ee7e03f312962646bb46813221180b915c23f13",
+    "normalization": "CRLF-to-LF"
+  },
+  "table49_audit/size_effect.png": {
+    "sha256": "bd3c614d2a765ec73265784c553bb5b5cc44c14ff4a450b90127924d1f6fcf00",
+    "normalization": "binary"
+  },
+  "table49_audit/size_effect_per_object.csv": {
+    "sha256": "44185dcb6839c91b6bbf4b310eaa62db4fff29095b066daf626d211898994110",
+    "normalization": "CRLF-to-LF"
+  },
+  "table49_audit/size_effect_summary.json": {
+    "sha256": "1a231deafd3b915a0ea9ecf4a9ed88f919afbe20fa0cf608b6927cc21035936f",
+    "normalization": "CRLF-to-LF"
+  },
   "validation.json": {
     "sha256": "c6a5bd0844e4744bdabe091b2a5442ea34319bf7bb47d00e1238f2377418c910",
     "normalization": "CRLF-to-LF"
   },
-  "xyz_parts_below_60.csv": {
-    "sha256": "8a5fa1d8735eaa1026068a3c81e95953b3926f2fe2c6187f161d5735f8773e6d",
+  "XYZ/analysis/aggregation_check.json": {
+    "sha256": "5f9476e12ec66eb60d8a473d6b66a27b4c4ac20bb118d4eea6e09a1dc2410dfd",
     "normalization": "CRLF-to-LF"
   },
-  "xyz_part_error_ranking.csv": {
-    "sha256": "8dd5c39813c45b0961a955898e6ff6c714b99db5e35186ffc51057e1dc078b0b",
+  "XYZ/analysis/category_summary.csv": {
+    "sha256": "398a8da220f3855e9c1bb1c192c32f0490aa37830393fcd40536d3b9f20ccb02",
     "normalization": "CRLF-to-LF"
   },
-  "xyz_training_coverage.json": {
-    "sha256": "d5909bf553b5f38be90a70ef322c60ccf06be94023718ed198d4f836f345df92",
+  "XYZ/analysis/confusion.png": {
+    "sha256": "cda02b129377f25bb3e805e66a0f9d8a3d5a774ff192bd178c471ef429d215d0",
+    "normalization": "binary"
+  },
+  "XYZ/analysis/confusion_counts.csv": {
+    "sha256": "a1bac68b58c5a0427fa551303fcbff49f4b77a0537d54d4961970cc87f185c04",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ高错分部件分析.md": {
-    "sha256": "5eb553e69819b188a9ddd9ab7772082b88f7b0eef2b30a24fa9c66152903463e",
+  "XYZ/analysis/confusion_counts.npy": {
+    "sha256": "5eee7c6bdd667147cf89cf979fdc2e5887f775d4faed9b2b95ffe6f8982d0902",
+    "normalization": "binary"
+  },
+  "XYZ/analysis/iou_distribution.png": {
+    "sha256": "5c33c19882dd7825d1a5df752f0e9844386e3c285022838df6f3bb2475c93075",
+    "normalization": "binary"
+  },
+  "XYZ/analysis/part_confusions.csv": {
+    "sha256": "8440573cc692905c1565a957affc334d0d9558b2f3ee20ac97ba796099ccf8f0",
     "normalization": "CRLF-to-LF"
   },
-  "分析主线与问题1低IoU部件.md": {
-    "sha256": "4d924995f955ba1d1770ebaa415f5c7be3032895d3976b64d33ceb0586a49ddb",
+  "XYZ/analysis/part_size_diagnostics.csv": {
+    "sha256": "bae45928502cb4f0c8c391c784abaefe7b83a485c505617d90095c36438ecf7b",
     "normalization": "CRLF-to-LF"
   },
-  "物体与部件两级分析.md": {
-    "sha256": "f61d57bd3b5e578f3cbeda4f876c75870950f1a9b1b1000fa7f01fc3629a5144",
+  "XYZ/analysis/per_part.csv": {
+    "sha256": "f07018da0328dd2fe6a0124f9670369b0a6ef313a96a0d17234055cc71e6ed4b",
     "normalization": "CRLF-to-LF"
   },
-  "研究方向初稿.md": {
-    "sha256": "bc7799cf7f093adbf837becbaf17346d7ba77a0e3653cfa70368916e133f7f9e",
+  "XYZ/analysis/per_shape_parts.csv": {
+    "sha256": "972f4abafcd58f7388721a62b4a06ac93da47587abd97a7611f99f38fb9844d7",
     "normalization": "CRLF-to-LF"
   },
-  "figures/Airplane_largest_drop.png": {
-    "sha256": "2040fe4b0f527837a6befc3d08cf7b876b0d595e28b35fe7c178fb9e3ad9dd92",
-    "normalization": "none"
+  "XYZ/analysis/ranked_shapes.csv": {
+    "sha256": "d2d6c671b34b9fad78b59edd7f68daea03d34ae2ce05146df6424a7edc609e0c",
+    "normalization": "CRLF-to-LF"
   },
-  "figures/Airplane_largest_gain.png": {
-    "sha256": "c847bd50cbad51769c323e0b7d48add16ceabc6352d1dcdb80b3e4110f78fc7d",
-    "normalization": "none"
+  "XYZ/analysis/report.md": {
+    "sha256": "2e8daffa73b7129846043d7c3ecf273c06ea202c9555da951472acf72f4810fd",
+    "normalization": "CRLF-to-LF"
   },
-  "figures/Airplane_xyz_median.png": {
-    "sha256": "fb9338a41dceb304fc97155a5f27d20cc97c452e4c377e53d2f222999b295866",
-    "normalization": "none"
-  },
-  "figures/Bag_largest_drop.png": {
-    "sha256": "af2ceb37c99b214924131ceb171268e80b31911dcf771e31d166e95f5a91d142",
-    "normalization": "none"
-  },
-  "figures/Bag_largest_gain.png": {
-    "sha256": "afc485d10577b61f5a1dc4dd3beb6d2fe0a8b226db06f1f19b0d4ab396221a2c",
-    "normalization": "none"
-  },
-  "figures/Bag_xyz_median.png": {
-    "sha256": "4ca13970b024b26a013f00933d1802752b9ddd63ec9b162a22718adefd34a983",
-    "normalization": "none"
-  },
-  "figures/Cap_largest_drop.png": {
-    "sha256": "82a5221f2a633c40f26062309a0e598d65fb51376f1bb689b6baa55386390fde",
-    "normalization": "none"
-  },
-  "figures/Cap_largest_gain.png": {
-    "sha256": "122ff75a5bc32e0273a9d470c011f450c8e777091b7830210f69cb8b9ff8ca7a",
-    "normalization": "none"
-  },
-  "figures/Cap_xyz_median.png": {
-    "sha256": "ba7777d20e3ab7d02bbfb9ec11c484f3a0b2c3157c982a12938dee889e58adae",
-    "normalization": "none"
-  },
-  "figures/Car_largest_drop.png": {
-    "sha256": "12bb8f0af4b55c8f26f010048f1b83e1d84d2b31d5a6b2f53825e52abae3382d",
-    "normalization": "none"
-  },
-  "figures/Car_largest_gain.png": {
-    "sha256": "b8914d8c1e09dc473cdf6505db3d43a8423948f99b9bfc1f4b6a8cdfd955d28a",
-    "normalization": "none"
-  },
-  "figures/Car_xyz_median.png": {
-    "sha256": "bbd7c81305a37766fcad460561b8df0411a6bc6d162386774f34a2e4311fb6b5",
-    "normalization": "none"
-  },
-  "figures/Chair_largest_drop.png": {
-    "sha256": "9d95a2ffbb2da034dff2e3d61311cef8620f27c15753dd1e34ab60334292766e",
-    "normalization": "none"
-  },
-  "figures/Chair_largest_gain.png": {
-    "sha256": "474c9ce12850968a6ff6f559ac05a8d34d2c363f0d78bde2c45c6b0c2c0b9a6a",
-    "normalization": "none"
-  },
-  "figures/Chair_xyz_median.png": {
-    "sha256": "a0795b2da4afcaf538809806eaa7f43e94b28987e2be73dc72dbc6fef1705090",
-    "normalization": "none"
-  },
-  "figures/Earphone_largest_drop.png": {
-    "sha256": "ffa2ac0251b723b11a4d802f57cbefec4872cf8fbedca4f2e4cbc47c73181fb4",
-    "normalization": "none"
-  },
-  "figures/Earphone_largest_gain.png": {
-    "sha256": "8866b2850647e623580674a52506e7f7f4de3e30751fa26f89a76d63d86844a1",
-    "normalization": "none"
-  },
-  "figures/Earphone_xyz_median.png": {
-    "sha256": "bde2d485cbc3d95241f7200b08bba744fc0e71a2669a84b7dc5a811aa956e3ee",
-    "normalization": "none"
-  },
-  "figures/Guitar_largest_drop.png": {
-    "sha256": "154e594a35d9c7cb2182012128623e157f937a20dc25650056ce8ad6f8a1f5ed",
-    "normalization": "none"
-  },
-  "figures/Guitar_largest_gain.png": {
-    "sha256": "f4955c51a23178942290e3e467150154665b2df32650b52c39b7c0ee8d6b4cd7",
-    "normalization": "none"
-  },
-  "figures/Guitar_xyz_median.png": {
-    "sha256": "72484c0fbb8ca2895714ccb3721f064a157a287e0a45edc75d466fff5e884858",
-    "normalization": "none"
-  },
-  "figures/Knife_largest_drop.png": {
-    "sha256": "8306128a013ff7819c8aa1086037805ab706a82e209c55ab4c6aea202edbe2e9",
-    "normalization": "none"
-  },
-  "figures/Knife_largest_gain.png": {
-    "sha256": "79794780a1b11f21ea372033cb6da6cef978c2558d515c18ac4ab17d615ca34e",
-    "normalization": "none"
-  },
-  "figures/Knife_xyz_median.png": {
-    "sha256": "33c1257d30003d04eb62f5f3450485219679baa646d191528aa6da9405bb1973",
-    "normalization": "none"
-  },
-  "figures/Lamp_largest_drop.png": {
-    "sha256": "2ccb4d03d303819d8f96ab6e22f4ad811cfd8105ad58ce21527a689899bd7391",
-    "normalization": "none"
-  },
-  "figures/Lamp_largest_gain.png": {
-    "sha256": "96123adfc5defbecc52b196ce4abe22fc9d2f7f4db8e1c102bcf0978641c955e",
-    "normalization": "none"
-  },
-  "figures/Lamp_xyz_median.png": {
-    "sha256": "5b136503cb17cdbb5e1c9c4961bb596ec047d9a2686fcf9fab3f9470b08ee979",
-    "normalization": "none"
-  },
-  "figures/Laptop_largest_drop.png": {
-    "sha256": "ce9241bdc053ba889fc26aac5d622b6700d4e0d6a5953668a337ae629ae89365",
-    "normalization": "none"
-  },
-  "figures/Laptop_largest_gain.png": {
-    "sha256": "78f9b155ea5da7ed021c23e73ccb85bd7ddb1b802d14c7dd99a0250a22e5d106",
-    "normalization": "none"
-  },
-  "figures/Laptop_xyz_median.png": {
-    "sha256": "22c5f1b5217aa17b6d179869f35bbc876209ad15c69e00f8ae4b8cb4b85b8f9d",
-    "normalization": "none"
-  },
-  "figures/Motorbike_largest_drop.png": {
-    "sha256": "2ef051e002f90dd6f2d86e61d3d6f36d6404a20f070db2adfac4d7bf360b1636",
-    "normalization": "none"
-  },
-  "figures/Motorbike_largest_gain.png": {
-    "sha256": "db55254a141f385c700c591e9f4a8f95d3fc357e461ba7fae5e27a2729674d14",
-    "normalization": "none"
-  },
-  "figures/Motorbike_xyz_median.png": {
-    "sha256": "510996eddfedbb36c3ec7bd74d467f0e86caee140887894d2e83fcdc46ee65ce",
-    "normalization": "none"
-  },
-  "figures/Mug_largest_drop.png": {
-    "sha256": "6485b1bb05547b40b912e520ad1e42a52e7a7a4256eefc2bc70ee2d39b26cc68",
-    "normalization": "none"
-  },
-  "figures/Mug_largest_gain.png": {
-    "sha256": "0e8603b6a8df07a26324d48be1e398c466337a694a43f272a62f9d02afd0268d",
-    "normalization": "none"
-  },
-  "figures/Mug_xyz_median.png": {
-    "sha256": "ba79f60fba3d1b43a66f0dc23574f56ad32659dbdd2649afa193259b16787962",
-    "normalization": "none"
-  },
-  "figures/paired_distribution.png": {
-    "sha256": "52d5a50f7160142831d3d691bcbd6cf3ab5310644fd1d3d6e212748272c9727f",
-    "normalization": "none"
-  },
-  "figures/part_effect.png": {
-    "sha256": "8772686c2c87fbf7000aa7d32d3fbb912acd1bb05403ea6445d98505c7bb6883",
-    "normalization": "none"
-  },
-  "figures/Pistol_largest_drop.png": {
-    "sha256": "ee8448b69e0335cf93956f8ae448a677681f4eba11866ce4d8e92bf6268a4c7a",
-    "normalization": "none"
-  },
-  "figures/Pistol_largest_gain.png": {
-    "sha256": "fb391c821437ab146fb78d8f73db8fc201988eb60b10077713157e064132a2aa",
-    "normalization": "none"
-  },
-  "figures/Pistol_xyz_median.png": {
-    "sha256": "e89b5e5646aadf7d1ffc8bf4daea9abd26701a4068fec324c58eee40939094eb",
-    "normalization": "none"
-  },
-  "figures/Rocket_largest_drop.png": {
-    "sha256": "27f83f87057e6195f041a692125dd793d070b4a35ff89865879d957cd3a9627d",
-    "normalization": "none"
-  },
-  "figures/Rocket_largest_gain.png": {
-    "sha256": "65162598729c667cc6558f0e743ebbdf3ca528c5614f7cead73c99ceb64b78b8",
-    "normalization": "none"
-  },
-  "figures/Rocket_xyz_median.png": {
-    "sha256": "964c9042575d8b90d3d89a6980e778e3b1a8a8f19202e71b87dd14fa408ebce8",
-    "normalization": "none"
-  },
-  "figures/Skateboard_largest_drop.png": {
-    "sha256": "f6761177a77fc28752a937c218f0f7494e06a1a9ebae373b1ad27112c350b043",
-    "normalization": "none"
-  },
-  "figures/Skateboard_largest_gain.png": {
-    "sha256": "50d72d5015e903efc05736971a9f8e8b1ad5f83614ad6b951c391c576156fdff",
-    "normalization": "none"
-  },
-  "figures/Skateboard_xyz_median.png": {
-    "sha256": "0e3ff4d3dc8f8314f300cff66130687b1adca2f1fd2d41c5da958783e7459d71",
-    "normalization": "none"
-  },
-  "figures/Table_largest_drop.png": {
-    "sha256": "3232b7c300bdfcbb78dc6e54163e9254f65c55359749fa8994e5a696aafcbb8a",
-    "normalization": "none"
-  },
-  "figures/Table_largest_gain.png": {
-    "sha256": "19de39f5721f619f9a62a0a71aa1994783f88cf6fdbf673cb95a4bebe08f901a",
-    "normalization": "none"
-  },
-  "figures/Table_xyz_median.png": {
-    "sha256": "fad0a49addbfc1a725963d61c93c3a62f3c8889105db3d631e74555414e57594",
-    "normalization": "none"
+  "XYZ/analysis/selected_shapes.csv": {
+    "sha256": "d685016b99b3deea10fe1640a8cbb88070fc1cbc2feadb2c3d681785ad26e62c",
+    "normalization": "CRLF-to-LF"
   },
   "XYZ/metrics.json": {
     "sha256": "2e1eabe8f1e914d5251197f7b64a0bd31b19d4f951b7c18f88797c0b9cb5cc44",
@@ -291,22 +639,6 @@
     "sha256": "c24013f0a8573f4eceba2096baad78ca157f5b63be87404c5976f479c161a180",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ_normals/metrics.json": {
-    "sha256": "e1fb6393af3bae0fa71db4de75839155a1c4845cb4435c00ce1845fdb5eea631",
-    "normalization": "CRLF-to-LF"
-  },
-  "XYZ_normals/per_category.csv": {
-    "sha256": "7766163fb18ae22e81a24c7ffc231bc25e7da9fe5bc38fb45bd1b5480729d44b",
-    "normalization": "CRLF-to-LF"
-  },
-  "XYZ_normals/per_shape.csv": {
-    "sha256": "439e3bbe5c6ad405be0f80725ddd5ff38796d1688938a7f7d837257c19947ece",
-    "normalization": "CRLF-to-LF"
-  },
-  "XYZ_normals/provenance.json": {
-    "sha256": "a4f85d8b5b98cc064b5fcfc611c6b019693579f2538a1e750b4702789b682394",
-    "normalization": "CRLF-to-LF"
-  },
   "XYZ_normals/analysis/aggregation_check.json": {
     "sha256": "cca7ab02369339a283c17e8e50a36db0232ebc54e4e39196fcdaeaa91ef3f190",
     "normalization": "CRLF-to-LF"
@@ -317,7 +649,7 @@
   },
   "XYZ_normals/analysis/confusion.png": {
     "sha256": "6a99657ce03ae9542878ec154c1ceaea75b5f24798577ab604b59b6bb5d82f45",
-    "normalization": "none"
+    "normalization": "binary"
   },
   "XYZ_normals/analysis/confusion_counts.csv": {
     "sha256": "4f72b1be4bf9c7c7b6b25b1c34601b9634da70dcae5c5e0731a97a2607511f28",
@@ -325,11 +657,11 @@
   },
   "XYZ_normals/analysis/confusion_counts.npy": {
     "sha256": "bf7424fc6d8a68828ff70c637e82c8befb92287f8c0ecbf62bee84f17bf90a10",
-    "normalization": "none"
+    "normalization": "binary"
   },
   "XYZ_normals/analysis/iou_distribution.png": {
     "sha256": "6e7531211635e4c978aa85fe8c1d517560b8fac5a8c22d6385998f0096acbdc5",
-    "normalization": "none"
+    "normalization": "binary"
   },
   "XYZ_normals/analysis/part_confusions.csv": {
     "sha256": "d0f5174cd3044808f78a5f65b370bc0559bcace143a3636b2e7aeec33000990f",
@@ -359,56 +691,52 @@
     "sha256": "2d3731add0ce4080c5e67b9016a59749d3922f256ea552077b164bd458aa3b08",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/aggregation_check.json": {
-    "sha256": "5f9476e12ec66eb60d8a473d6b66a27b4c4ac20bb118d4eea6e09a1dc2410dfd",
+  "XYZ_normals/metrics.json": {
+    "sha256": "e1fb6393af3bae0fa71db4de75839155a1c4845cb4435c00ce1845fdb5eea631",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/category_summary.csv": {
-    "sha256": "398a8da220f3855e9c1bb1c192c32f0490aa37830393fcd40536d3b9f20ccb02",
+  "XYZ_normals/per_category.csv": {
+    "sha256": "7766163fb18ae22e81a24c7ffc231bc25e7da9fe5bc38fb45bd1b5480729d44b",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/confusion.png": {
-    "sha256": "cda02b129377f25bb3e805e66a0f9d8a3d5a774ff192bd178c471ef429d215d0",
-    "normalization": "none"
-  },
-  "XYZ/analysis/confusion_counts.csv": {
-    "sha256": "a1bac68b58c5a0427fa551303fcbff49f4b77a0537d54d4961970cc87f185c04",
+  "XYZ_normals/per_shape.csv": {
+    "sha256": "439e3bbe5c6ad405be0f80725ddd5ff38796d1688938a7f7d837257c19947ece",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/confusion_counts.npy": {
-    "sha256": "5eee7c6bdd667147cf89cf979fdc2e5887f775d4faed9b2b95ffe6f8982d0902",
-    "normalization": "none"
-  },
-  "XYZ/analysis/iou_distribution.png": {
-    "sha256": "5c33c19882dd7825d1a5df752f0e9844386e3c285022838df6f3bb2475c93075",
-    "normalization": "none"
-  },
-  "XYZ/analysis/part_confusions.csv": {
-    "sha256": "8440573cc692905c1565a957affc334d0d9558b2f3ee20ac97ba796099ccf8f0",
+  "XYZ_normals/provenance.json": {
+    "sha256": "a4f85d8b5b98cc064b5fcfc611c6b019693579f2538a1e750b4702789b682394",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/part_size_diagnostics.csv": {
-    "sha256": "bae45928502cb4f0c8c391c784abaefe7b83a485c505617d90095c36438ecf7b",
+  "xyz_part_error_ranking.csv": {
+    "sha256": "8dd5c39813c45b0961a955898e6ff6c714b99db5e35186ffc51057e1dc078b0b",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/per_part.csv": {
-    "sha256": "f07018da0328dd2fe6a0124f9670369b0a6ef313a96a0d17234055cc71e6ed4b",
+  "xyz_parts_below_60.csv": {
+    "sha256": "8a5fa1d8735eaa1026068a3c81e95953b3926f2fe2c6187f161d5735f8773e6d",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/per_shape_parts.csv": {
-    "sha256": "972f4abafcd58f7388721a62b4a06ac93da47587abd97a7611f99f38fb9844d7",
+  "xyz_training_coverage.json": {
+    "sha256": "d5909bf553b5f38be90a70ef322c60ccf06be94023718ed198d4f836f345df92",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/ranked_shapes.csv": {
-    "sha256": "d2d6c671b34b9fad78b59edd7f68daea03d34ae2ce05146df6424a7edc609e0c",
+  "XYZ高错分部件分析.md": {
+    "sha256": "5eb553e69819b188a9ddd9ab7772082b88f7b0eef2b30a24fa9c66152903463e",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/report.md": {
-    "sha256": "2e8daffa73b7129846043d7c3ecf273c06ea202c9555da951472acf72f4810fd",
+  "分析主线与问题1低IoU部件.md": {
+    "sha256": "4d924995f955ba1d1770ebaa415f5c7be3032895d3976b64d33ceb0586a49ddb",
     "normalization": "CRLF-to-LF"
   },
-  "XYZ/analysis/selected_shapes.csv": {
-    "sha256": "d685016b99b3deea10fe1640a8cbb88070fc1cbc2feadb2c3d681785ad26e62c",
+  "物体与部件两级分析.md": {
+    "sha256": "f61d57bd3b5e578f3cbeda4f876c75870950f1a9b1b1000fa7f01fc3629a5144",
+    "normalization": "CRLF-to-LF"
+  },
+  "研究方向初稿.md": {
+    "sha256": "bc7799cf7f093adbf837becbaf17346d7ba77a0e3653cfa70368916e133f7f9e",
+    "normalization": "CRLF-to-LF"
+  },
+  "问题2_法向量明显提升部件.md": {
+    "sha256": "113bceb848e3690b64f62755841980a6f11b5e836c6e8bc6ac60cc4487e5ebe4",
     "normalization": "CRLF-to-LF"
   }
 }

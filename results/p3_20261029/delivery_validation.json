@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-01",
+  "passed": true,
+  "checks": [
+    "2874 paired objects, 16 categories, 50 parts, individual IoUs and both global aggregations",
+    "four point-transition states and accuracy changes",
+    "small-part census, Table49 omission, and normal-hypothesis paired counts",
+    "59 widespread regressions, 96 mIoU drops and viewer filter options",
+    "23 Markdown files and 155 local document/image links"
+  ],
+  "javascript_syntax": "passed",
+  "validation_environment": {
+    "python": "3.13.3",
+    "numpy": "2.4.4"
+  },
+  "local_predictions": {
+    "XYZ": {
+      "verified_local_npz": 2874,
+      "included_in_git": false
+    },
+    "XYZ_normals": {
+      "verified_local_npz": 2874,
+      "included_in_git": false
+    }
+  },
+  "test_suite": {
+    "tests": 24,
+    "passed": 24,
+    "skipped": 0,
+    "log_file": "delivery_tests.txt",
+    "log_sha256": "c5416f598f2bf63cce17b69bf66125373a67ee96fbe094151dcf41dff019fe1d",
+    "normalization": "CRLF-to-LF",
+    "command": "python -m unittest discover -s tests -v",
+    "environment": "local CUDA-enabled Python; real GPU resume tests included"
+  }
+}

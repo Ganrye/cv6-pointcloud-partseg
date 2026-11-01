@@ -1,0 +1,17 @@
+﻿category,objects,large_regressions,miou_degraded,miou_drop_at_least_10pp
+Airplane,341,4,118,8
+Bag,14,0,0,0
+Cap,11,1,1,1
+Car,158,0,67,2
+Chair,704,4,227,9
+Earphone,14,0,3,1
+Guitar,159,0,56,0
+Knife,80,3,33,7
+Lamp,286,23,111,20
+Laptop,83,1,42,0
+Motorbike,51,1,25,4
+Mug,38,0,11,0
+Pistol,44,0,20,3
+Rocket,12,1,3,1
+Skateboard,31,0,11,1
+Table,848,21,376,39

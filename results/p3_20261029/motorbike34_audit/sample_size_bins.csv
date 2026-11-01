@@ -1,0 +1,6 @@
+sampled_gt34_points,objects,completely_unpredicted,zero_overlap,mean_part_iou
+1-10,2,2,2,0.0
+11-20,6,4,4,0.11507936507936507
+21-32,16,3,3,0.24685506028398718
+33-64,12,3,3,0.20127849080880875
+65+,0,0,0,
