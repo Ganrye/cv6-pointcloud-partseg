@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-18",
+  "study": "Part-balanced supervision on a frozen normal backbone, last classifier only",
+  "backbone": "F:\\cv lab\\github-review\\cv6-pointcloud-partseg\\log\\part_seg\\P3_XYZ_normals\\checkpoints\\best_model.pth",
+  "backbone_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+  "parameters": 6450,
+  "features": "original normal backbone post-ReLU128 feature cache, FP16->FP32, same sampled points as prior study",
+  "train_objects": 12105,
+  "development_objects": 1499,
+  "audit_objects": 368,
+  "test_objects": 2874,
+  "seed42_coefficients": [
+    0.0,
+    0.1,
+    0.3
+  ],
+  "coefficients": [
+    0.0,
+    0.1,
+    0.3
+  ],
+  "additional_seeds": [
+    7,
+    123
+  ],
+  "epochs": 24,
+  "batch_objects": 32,
+  "optimizer": "AdamW lr1e-4 wd1e-4 cosine to1e-5 clip5 FP32",
+  "checkpoint_rule": "fixed final epoch24 for all; no epoch selection",
+  "sampling": "existing deterministic seed42 sample, N2048 replacement; no augmentation or resampling",
+  "training_seed": "all start from identical pretrained final classifier; seed changes object order RandomState(seed*1000+epoch) only",
+  "loss": "original unweighted pointwise 50-class CE plus lambda*object-average GT-present legal-part-average soft Dice; epsilon1e-6; probabilities normalized over legal category parts for Dice only",
+  "transform_regularizer": "omitted constant: feature-transform network is frozen, so its regularizer has no gradient w.r.t. the trained final classifier; omission is identical in CE and Dice groups",
+  "absent_parts": "excluded from Dice average, still penalized by full50 CE; GT used for training loss and offline evaluation only",
+  "prediction": "all2048 points, category legal argmax, no candidate filtering or B head",
+  "replication_rule": "seed42 development small IoU >= matched CE +1.0pp, Instance >=CE-0.2pp, Class >=CE-0.5pp, small precision >=CE-2.0pp; maximize small IoU then Instance then smaller lambda; if none qualify, no extra seeds",
+  "test_rule": "only after coefficient decision and any paired replication heads all locked; original test previously inspected",
+  "implementation": {
+    "study.py": "ee6b21865e168fe9dbec73399b7ccd2f6bf11ddb4030ff3160fe560f4bce0d4e",
+    "run_experiment.py": "96998d7983582db14e507653e42a65cf7f4bf7350cfeaba8941e4951a5a7adde"
+  },
+  "source_protocol_sha256": "afacad79f81c6829b598105a12604386cf459eed185d9785ddd54ce2d1a96057",
+  "source_implementation_sha256": "f35bb62f5e93ef0f84ce46fae4f6fef23d6779a21868ffb4db529c1eeacd5e95",
+  "cache_manifests": {
+    "train": "35320b0c8b8893f35bf644229ed41520c1c77d76b567c1d31c80ed2efbcbf1b1",
+    "val": "aabda6df1fddf2114b14bfc7ae375a0e990c6a09741af11a239ece43fc289e38",
+    "test": "a867a9713e97ae86a725592e5e6a64019d87571dc79dab4d6eb71111e3ef1ed2"
+  },
+  "limitations": [
+    "classifier-only study, not full backbone retraining",
+    "fixed pretrained initialization, only shuffle varies across seeds",
+    "FP16 feature reconstruction checked and separately reported",
+    "one fixed sampled training set",
+    "old audit/test previously inspected",
+    "no automatic deployment or replacement"
+  ]
+}

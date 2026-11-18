@@ -1,0 +1,25 @@
+{
+  "all_passed": true,
+  "parameters": 6450,
+  "dice_matches_independent_numpy": true,
+  "GT_absent_label_penalized_by_CE": true,
+  "GT_not_model_input": true,
+  "finite_gradients": true,
+  "small_batch_loss_decreases": true,
+  "losses": [
+    0.15097510814666748,
+    0.15052899718284607,
+    0.15008866786956787,
+    0.14965422451496124,
+    0.14922577142715454,
+    0.14880332350730896,
+    0.14838694036006927,
+    0.14797674119472504
+  ],
+  "validation_reconstruction_changed_points": 25,
+  "validation_points": 3823616,
+  "validation_reconstruction_changed_fraction": 6.538313470808784e-06,
+  "max_legal_probability_difference": 0.0005051493644714355,
+  "cache_initial_is_reported_separately": true,
+  "protocol_sha256": "9e45bbcfd1a53aa5be1b11d2a3d0f9e04d098100632daba8d05876a332d07e45"
+}

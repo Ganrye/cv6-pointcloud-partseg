@@ -1,0 +1,95 @@
+[
+  {
+    "object_id": "03636649/5580b95ab8e7806c6c5b8009db95f66f",
+    "category": "Lamp",
+    "part": 27,
+    "GT": 12,
+    "reason": "小部件 IoU 改善例",
+    "file": "cases/01_Lamp_Part27.png",
+    "coefficient": 0.1,
+    "posthoc_selection": true,
+    "stats": [
+      {
+        "name": "original",
+        "tp": 3,
+        "fp": 0
+      },
+      {
+        "name": "lambda_0_seed_42",
+        "tp": 3,
+        "fp": 0
+      },
+      {
+        "name": "lambda_0.1_seed_42",
+        "tp": 8,
+        "fp": 0
+      }
+    ],
+    "ce_iou": 0.25,
+    "dice_iou": 0.6666666666666666,
+    "delta_tp": 5,
+    "delta_fp": 0
+  },
+  {
+    "object_id": "03790512/4a2f0b20ef680347395d58407f193ba",
+    "category": "Motorbike",
+    "part": 31,
+    "GT": 33,
+    "reason": "小部件 IoU 退化例",
+    "file": "cases/02_Motorbike_Part31.png",
+    "coefficient": 0.1,
+    "posthoc_selection": true,
+    "stats": [
+      {
+        "name": "original",
+        "tp": 19,
+        "fp": 0
+      },
+      {
+        "name": "lambda_0_seed_42",
+        "tp": 24,
+        "fp": 1
+      },
+      {
+        "name": "lambda_0.1_seed_42",
+        "tp": 24,
+        "fp": 4
+      }
+    ],
+    "ce_iou": 0.7058823529411765,
+    "dice_iou": 0.6486486486486487,
+    "delta_tp": 0,
+    "delta_fp": 3
+  },
+  {
+    "object_id": "04379243/51c6a7298408c3f19730cb37c9a5f63b",
+    "category": "Table",
+    "part": 48,
+    "GT": 0,
+    "reason": "GT 缺失部件误报增加例",
+    "file": "cases/03_Table_Part48.png",
+    "coefficient": 0.1,
+    "posthoc_selection": true,
+    "stats": [
+      {
+        "name": "original",
+        "tp": 0,
+        "fp": 523
+      },
+      {
+        "name": "lambda_0_seed_42",
+        "tp": 0,
+        "fp": 781
+      },
+      {
+        "name": "lambda_0.1_seed_42",
+        "tp": 0,
+        "fp": 796
+      }
+    ],
+    "ce_iou": 0.0,
+    "dice_iou": 0.0,
+    "delta_tp": 0,
+    "delta_fp": 15
+  }
+]
