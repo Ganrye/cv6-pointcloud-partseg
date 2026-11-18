@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "checkpoint": "models\\seed_42\\final_epoch.pth",
+  "checkpoint_sha256": "c070c51fc33c75c95ab00b1c3208c8440daa9fc1b171981586fdeae24a54459c",
+  "protocol_sha256": "afacad79f81c6829b598105a12604386cf459eed185d9785ddd54ce2d1a96057",
+  "parameters": 25490,
+  "epochs": 24,
+  "elapsed": 433.5042955000026,
+  "peak_gpu_gb": 0.351577088,
+  "reused": false
+}

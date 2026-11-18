@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "variant": "B",
+  "parameters": 25490,
+  "identity_initialization": true,
+  "GT_not_forward_input": true,
+  "legal_masks": true,
+  "finite_gradients": true,
+  "local_geometry_gradients": true,
+  "losses": [
+    0.6901863813400269,
+    0.6891854405403137,
+    0.6878840327262878,
+    0.6861947774887085,
+    0.6840494275093079
+  ]
+}
