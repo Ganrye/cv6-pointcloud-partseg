@@ -1,0 +1,53 @@
+{
+  "locked_before_test": true,
+  "protocol_sha256": "588f9b5c6a2a9ca280444a6f9ee6e950cbbdeba878e3e6f05d10d61b78ec35ee",
+  "models": [
+    {
+      "variant": "A",
+      "checkpoint": "models\\A\\best.pth",
+      "sha256": "b8c1c3bf5465f985cd79954b2efbec232d5c67a31407478f13d7d26793462834",
+      "selected_epoch": 0
+    },
+    {
+      "variant": "B",
+      "checkpoint": "models\\B\\best.pth",
+      "sha256": "f039afbf838ed971903fe4441d36faa68d8f0afc5279a1a9b8b2e5e07efb771b",
+      "selected_epoch": 0
+    },
+    {
+      "variant": "C",
+      "checkpoint": "models\\C\\best.pth",
+      "sha256": "c1ca41ab27340d57bd7f2cd798df18de54233db500331b8a20bdb3cde3086bdd",
+      "selected_epoch": 0
+    }
+  ],
+  "selected_variant": "A",
+  "selection_data": "1499 development objects only",
+  "all_completed": true,
+  "audit_used_for_selection": false,
+  "test_used_for_selection": false,
+  "diagnostic_models": [
+    {
+      "variant": "A_final",
+      "base_variant": "A",
+      "checkpoint": "models\\A\\final_epoch.pth",
+      "sha256": "84d09ce2d7402680ddd6ab80c4ee09bdde271c91084d1dd6bf35a21dd0cddb13",
+      "selected_epoch": 24
+    },
+    {
+      "variant": "B_final",
+      "base_variant": "B",
+      "checkpoint": "models\\B\\final_epoch.pth",
+      "sha256": "4d9cc0d5839f19918bbfec0657be7a27b313ab6705ba613a42533076b25b94d6",
+      "selected_epoch": 24
+    },
+    {
+      "variant": "C_final",
+      "base_variant": "C",
+      "checkpoint": "models\\C\\final_epoch.pth",
+      "sha256": "713936ef01f1de3bc422a36da31d804ec415bb0a52cf201f98372d70d9286c40",
+      "selected_epoch": 24
+    }
+  ],
+  "diagnostic_addendum_sha256": "c1f54fc31e09f957a7f16d7c2c18445e03cf2669ba6e7b1ea3d48e3a3d23a422"
+}

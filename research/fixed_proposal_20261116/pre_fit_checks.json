@@ -1,0 +1,13 @@
+{
+  "scope": "pre-fit arithmetic and data checks; no gate performance evaluation",
+  "gradient_checked": true,
+  "threshold_curve_matches_brute_force": true,
+  "split_objects": {
+    "fit": 1131,
+    "tune": 368,
+    "audit": 368
+  },
+  "category_count": 16,
+  "objects": 1867,
+  "all_passed": true
+}

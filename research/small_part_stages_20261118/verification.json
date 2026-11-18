@@ -1,0 +1,12 @@
+{
+  "all_passed": true,
+  "synthetic_stage_cases": true,
+  "raw_array_part_rows_checked": 13158,
+  "point_arrays_checked": 3734,
+  "old_tune_and_audit_metrics_matched": true,
+  "category_and_part_aggregation_conserved": true,
+  "sensitivity_checks_passed": true,
+  "frozen_inputs_unchanged": true,
+  "no_new_model_training": true,
+  "no_test_data_used": true
+}

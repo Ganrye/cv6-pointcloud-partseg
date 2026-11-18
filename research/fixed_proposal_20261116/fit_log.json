@@ -1,0 +1,20 @@
+{
+  "fit_objects": 1131,
+  "fit_eligible_points": 63602,
+  "feature_dim": 133,
+  "parameters_per_objective": 268,
+  "positive_target_counts": [
+    36903,
+    26699,
+    34899,
+    26699
+  ],
+  "optimizer": "SciPy L-BFGS-B",
+  "success": true,
+  "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 103,
+  "loss": 0.6160228596907951,
+  "initial_loss": 0.6931471805599453,
+  "max_abs_gradient": 7.851634113408419e-07,
+  "seconds": 3.2064171000019996
+}

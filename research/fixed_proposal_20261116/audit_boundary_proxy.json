@@ -1,0 +1,30 @@
+{
+  "scope": "posthoc diagnostic only; not a true geometric boundary",
+  "definition": "16 nearest unique XYZ input positions contain different GT parts; pooled counts retain original sampled point weights",
+  "totals": {
+    "first_wrong": 42954,
+    "fixed": 10637,
+    "harmed": 6921,
+    "first_wrong_mixed": 30004,
+    "fixed_mixed": 7444,
+    "harmed_mixed": 5017
+  },
+  "first_wrong_mixed_fraction": 0.6985146901336313,
+  "fixed_mixed_fraction": 0.6998213782081414,
+  "harmed_mixed_fraction": 0.7248952463516832,
+  "case": {
+    "object_id": "02691156/5face359ff1d4b4f8e8131a047a07ce1",
+    "category": "Airplane",
+    "first_wrong": 229,
+    "fixed": 99,
+    "harmed": 31,
+    "first_wrong_mixed": 215,
+    "fixed_mixed": 88,
+    "harmed_mixed": 26,
+    "fixed_mixed_fraction": 0.8888888888888888,
+    "harmed_mixed_fraction": 0.8387096774193549,
+    "has_initial_whole_part_omission": false,
+    "new_absent_label": false
+  },
+  "limitations": "GT-mixed neighborhoods may bridge separate surfaces or sparse regions; this is not proof of error cause"
+}

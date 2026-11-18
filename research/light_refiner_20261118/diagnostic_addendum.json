@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-18",
+  "timing": "Added after inspecting A development epochs, before any new-head audit or test evaluation and before test feature export",
+  "reason": "The guarded checkpoint rule may select identity epoch0; retain real trained proposals for transparent capability/harm diagnosis rather than presenting identity as a trained correction result",
+  "primary_protocol_changed": false,
+  "secondary_checkpoint": "fixed final epoch24 for A/B/C, not selected by best audit/test or development outcome",
+  "secondary_policies": ["raw candidate replacement", "fixed confidence-gain rule", "GT beneficial-only oracle, offline only"],
+  "interpretation": "Final-epoch results are diagnostic only and cannot replace the predeclared guarded primary result; no threshold or checkpoint reselection after test"
+}

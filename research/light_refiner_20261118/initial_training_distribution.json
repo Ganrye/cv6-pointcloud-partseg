@@ -1,0 +1,28 @@
+[
+  {
+    "split": "train",
+    "objects": 12105,
+    "points": 24791040,
+    "initial_errors": 1239096,
+    "error_rate": 0.04998160625774473,
+    "candidate_initial_errors": 973474,
+    "candidate_error_rate": 0.19662387685583257,
+    "small_gt_points": 117031,
+    "small_initial_errors": 42462,
+    "small_error_rate": 0.3628269432885304,
+    "small_errors_selected": 34307
+  },
+  {
+    "split": "val",
+    "objects": 1867,
+    "points": 3823616,
+    "initial_errors": 216329,
+    "error_rate": 0.056577072593063736,
+    "candidate_initial_errors": 153920,
+    "candidate_error_rate": 0.20157071148227548,
+    "small_gt_points": 17558,
+    "small_initial_errors": 6375,
+    "small_error_rate": 0.3630823556213692,
+    "small_errors_selected": 4679
+  }
+]

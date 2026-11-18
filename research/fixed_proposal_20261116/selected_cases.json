@@ -1,0 +1,101 @@
+[
+  {
+    "object_id": "03261776/5fbad7dea0243acd464e3094da7d844a",
+    "category": "Earphone",
+    "selection_reason": "缺失部件被误激活",
+    "posthoc_selection": true,
+    "target_part": null,
+    "file": "cases/01_Earphone.png",
+    "first_instance_iou": 0.6676078531899815,
+    "gain_instance_iou": 0.33026779874444506,
+    "changed": 56,
+    "wrong_to_right": 9,
+    "right_to_wrong": 27,
+    "cleared_absent_parts": []
+  },
+  {
+    "object_id": "04099429/b7e7c5a838c33f19be4274edc10c1c8e",
+    "category": "Rocket",
+    "selection_reason": "缺失部件被误激活",
+    "posthoc_selection": true,
+    "target_part": null,
+    "file": "cases/02_Rocket.png",
+    "first_instance_iou": 0.7528625399593142,
+    "gain_instance_iou": 0.38666087072020666,
+    "changed": 85,
+    "wrong_to_right": 0,
+    "right_to_wrong": 85,
+    "cleared_absent_parts": []
+  },
+  {
+    "object_id": "04379243/8f7d16c0303d8cf4593ebeeedbff73b",
+    "category": "Table",
+    "selection_reason": "物体IoU改善案例",
+    "posthoc_selection": true,
+    "target_part": null,
+    "file": "cases/03_Table.png",
+    "first_instance_iou": 0.6020707129483873,
+    "gain_instance_iou": 0.9707043182873482,
+    "changed": 16,
+    "wrong_to_right": 11,
+    "right_to_wrong": 2,
+    "cleared_absent_parts": [
+      {
+        "part": 49,
+        "old_false_positive": 14
+      }
+    ]
+  },
+  {
+    "object_id": "03790512/89aa8433ae3b9a197395d58407f193ba",
+    "category": "Motorbike",
+    "selection_reason": "小部件整块遗漏仍未恢复",
+    "posthoc_selection": true,
+    "target_part": 34,
+    "file": "cases/04_Motorbike.png",
+    "first_instance_iou": 0.5621099119467582,
+    "gain_instance_iou": 0.6018234391751354,
+    "changed": 132,
+    "wrong_to_right": 72,
+    "right_to_wrong": 46,
+    "cleared_absent_parts": [],
+    "gt_target_points": 26,
+    "target_points_in_candidates": 0,
+    "first_target_correct": 0,
+    "fixed_proposal_target_correct": 0,
+    "gain_target_correct": 0
+  },
+  {
+    "object_id": "04379243/7853c9da0f57af87e649091ae21aee74",
+    "category": "Table",
+    "selection_reason": "候选完全覆盖但固定建议未给出正确答案",
+    "posthoc_selection": true,
+    "target_part": 49,
+    "file": "cases/05_Table.png",
+    "first_instance_iou": 0.6278551721325958,
+    "gain_instance_iou": 0.625175991698899,
+    "changed": 7,
+    "wrong_to_right": 1,
+    "right_to_wrong": 4,
+    "cleared_absent_parts": [],
+    "gt_target_points": 99,
+    "target_points_in_candidates": 99,
+    "first_target_correct": 0,
+    "fixed_proposal_target_correct": 0,
+    "gain_target_correct": 0
+  },
+  {
+    "object_id": "02691156/5face359ff1d4b4f8e8131a047a07ce1",
+    "category": "Airplane",
+    "selection_reason": "GT邻域混合区域的局部修正案例",
+    "posthoc_selection": true,
+    "target_part": null,
+    "file": "cases/06_Airplane.png",
+    "first_instance_iou": 0.7714100724245001,
+    "gain_instance_iou": 0.8365236177136766,
+    "changed": 130,
+    "wrong_to_right": 99,
+    "right_to_wrong": 31,
+    "cleared_absent_parts": []
+  }
+]
