@@ -1,0 +1,92 @@
+[
+  {
+    "object_id": "03001627/2a8554af80cfa5e719fb4103277a6b93",
+    "category": "Chair",
+    "part": 14,
+    "GT": 10,
+    "file": "cases/01_Chair_Part14.png",
+    "reason": "小部件改善例",
+    "coefficient": 0.1,
+    "posthoc_selection": true,
+    "stats": [
+      {
+        "name": "original",
+        "tp": 0,
+        "fp": 0
+      },
+      {
+        "name": "lambda_0_seed_42",
+        "tp": 1,
+        "fp": 5
+      },
+      {
+        "name": "lambda_0.1_seed_42",
+        "tp": 8,
+        "fp": 7
+      }
+    ],
+    "delta_iou": 0.403921568627451,
+    "delta_tp": 7,
+    "delta_fp": 2
+  },
+  {
+    "object_id": "03790512/54f016b47a5864cd5dde04c96fd8146",
+    "category": "Motorbike",
+    "part": 31,
+    "GT": 40,
+    "file": "cases/02_Motorbike_Part31.png",
+    "reason": "小部件退化例",
+    "coefficient": 0.1,
+    "posthoc_selection": true,
+    "stats": [
+      {
+        "name": "original",
+        "tp": 38,
+        "fp": 4
+      },
+      {
+        "name": "lambda_0_seed_42",
+        "tp": 40,
+        "fp": 4
+      },
+      {
+        "name": "lambda_0.1_seed_42",
+        "tp": 40,
+        "fp": 12
+      }
+    ],
+    "delta_iou": -0.1398601398601398,
+    "delta_tp": 0,
+    "delta_fp": 8
+  },
+  {
+    "object_id": "03636649/3deedc86a83bbf23f647dc544bb0ab61",
+    "category": "Lamp",
+    "part": 24,
+    "GT": 0,
+    "file": "cases/03_Lamp_Part24.png",
+    "reason": "GT 缺失部件误报增加例",
+    "coefficient": 0.1,
+    "posthoc_selection": true,
+    "stats": [
+      {
+        "name": "original",
+        "tp": 0,
+        "fp": 246
+      },
+      {
+        "name": "lambda_0_seed_42",
+        "tp": 0,
+        "fp": 228
+      },
+      {
+        "name": "lambda_0.1_seed_42",
+        "tp": 0,
+        "fp": 253
+      }
+    ],
+    "delta_iou": 0.0,
+    "delta_tp": 0,
+    "delta_fp": 25
+  }
+]

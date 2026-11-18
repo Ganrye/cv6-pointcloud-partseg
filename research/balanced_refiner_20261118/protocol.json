@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-18",
+  "variant": "B",
+  "parameters": 25490,
+  "coefficients": [
+    0.0,
+    0.1,
+    0.3
+  ],
+  "initial_seed": 42,
+  "additional_seeds": [
+    7,
+    123
+  ],
+  "epochs": 24,
+  "batch_objects": 32,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "cosine_min_lr": 0.0001,
+  "clip_norm": 5.0,
+  "checkpoint_rule": "fixed epoch 24; no epoch selection",
+  "candidate_rule": "unchanged lowest legal confidence 409/2048",
+  "primary_policy": "confidence",
+  "confidence_rule": "new legal max probability >= initial legal max probability",
+  "loss": "existing weighted CE (1+2*first_wrong+GTsmall) + lambda * full-object GT-present part-macro soft Dice",
+  "dice": {
+    "epsilon": 1e-06,
+    "average": "mean over GT-present legal parts, then over objects",
+    "construction": "replace only candidate legal probabilities in detached full first probabilities; no hard confidence gate in loss"
+  },
+  "reuse": "existing matched final B heads for lambda=0; lambda-zero loss and gradient checked before training",
+  "shuffle": "RandomState(seed*1000+epoch)",
+  "replication": {
+    "small_gain_min": 0.01,
+    "instance_gain_min": -0.002,
+    "class_gain_min": -0.005,
+    "small_precision_gain_min": -0.02,
+    "rank": "small IoU, Instance mIoU, smaller coefficient; development confidence only"
+  },
+  "backbone": "F:/cv lab/github-review/cv6-pointcloud-partseg/log/part_seg/P3_XYZ/checkpoints/best_model.pth",
+  "backbone_sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+  "source_protocol_sha256": "588f9b5c6a2a9ca280444a6f9ee6e950cbbdeba878e3e6f05d10d61b78ec35ee",
+  "multiseed_protocol_sha256": "7dde70f3a0c7213aeb6b0bc3a0b0bdbb21ff9e0659950b814dbd78b81c6b9eb8",
+  "source_implementation": {
+    "study_common.py": "6c750ad548ed1d1ff062efbf4d6ae92bca0184e2b16132da22a761a32a3797d7",
+    "refiner_models.py": "36f295b196fc51e2889c1b500c9e9a892d40d68755712f6f8ad1c9b7585c94ad"
+  },
+  "implementation": {
+    "study.py": "1a1d40b78f5064266799c4020cfeb4d6f6d95b5f0e075d551e77fbd51ad71070",
+    "run_experiment.py": "2de0667af6894b959b526c9fd91fc16091f042c9ae31b43852ca4abf8bb903ad",
+    "preflight.py": "cf904b4992284fcbe9af87e9517d8a64a6edee72dab27da3d03e95b2b178550a"
+  },
+  "cache_manifests": {
+    "train": "0bd33e28c5d966506836caaded16f2450c2b5fa6e4e750df1c50f5fbf8a12bf9",
+    "val": "5691053965514ed6449797538523320fd91a12050dfddb4a66beb6e65ab0d670",
+    "test": "59c99105a34c98f11b2e9cddc78c9267bea5ba5014b31b483fdeebd45ab9410c"
+  },
+  "limitations": [
+    "previously viewed test; not blind holdout",
+    "fixed backbone and sampled data; head seeds only",
+    "old B confidence recipe was secondary in original study; now explicitly fixed for this follow-up",
+    "no corrections outside candidates; absent GT parts excluded from Dice but penalized by CE"
+  ]
+}

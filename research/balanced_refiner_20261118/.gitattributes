@@ -1,0 +1,2 @@
+# Keep report artifact digests valid across Git newline settings.
+*.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

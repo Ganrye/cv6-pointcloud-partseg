@@ -1,0 +1,33 @@
+{
+  "all_passed": true,
+  "report_images": [
+    "01_二判均衡监督对照.png",
+    "02_训练曲线.png",
+    "03_点数分组.png",
+    "cases/01_Chair_Part14.png",
+    "cases/02_Motorbike_Part31.png",
+    "cases/03_Lamp_Part24.png"
+  ],
+  "visually_inspected": true,
+  "all_case_counts_match_verified_csv": true,
+  "report_sha256": "7f0a9b064a8b1d040c611db416e3befaed6aef78abe76cc93dc929e50506ce4b",
+  "image_hashes": {
+    "01_二判均衡监督对照.png": "50b71c394acc386db5ab4c2839043f4b3e46582237879d17a612ca5a9213d7f9",
+    "02_训练曲线.png": "4232dda3415d391b188095b48c32c4df4da6870cfa5b9e784d64a363a10ecc6b",
+    "03_点数分组.png": "aaaebec264856401628cbd2640c179a610022794832a124f1ce8fc5b9f20be91",
+    "cases/01_Chair_Part14.png": "2686c9c3f571d0ebaf60a76e3b5a22e5b68bf153a95b31da27663f0a46fb4259",
+    "cases/02_Motorbike_Part31.png": "0f49a6aa191252eb27667d3fd5b373da276510beba7d5852494a9c030b680984",
+    "cases/03_Lamp_Part24.png": "8c353c7d1fd141ab7071406141f18fbeed450eee163ef2261a6e0815e51a3860"
+  },
+  "compressed_csv_byte_identical": true,
+  "original_large_csv_sha256": "a63e241b6ac1fddfee6737f3288c07dd69775c40ec61d69fe771625fdb9a6927",
+  "protocol_sha256": "6c1febb626300c000ecab95ee5779de5d3e180f8c3e0030cd200ba1dfc001058",
+  "verification_sha256": "df6c8ea509c67b8e7c60bd6caadc1f80df063b4ad00c9f187f130b56a44092d8",
+  "archive_excludes": [
+    "feature_cache",
+    "predictions",
+    "last.pth"
+  ],
+  "primary_model_remains": "original B confidence",
+  "compressed_csv_reader_verified_rows": 116319
+}
