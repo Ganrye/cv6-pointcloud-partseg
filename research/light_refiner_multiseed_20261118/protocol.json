@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-18",
+  "variant": "B",
+  "seeds": [
+    42,
+    7,
+    123,
+    2026,
+    3407
+  ],
+  "existing_seed": 42,
+  "new_seeds": [
+    7,
+    123,
+    2026,
+    3407
+  ],
+  "epochs": 24,
+  "batch_objects": 32,
+  "checkpoint_rule": "fixed final epoch 24, no epoch/seed selection on dev, audit or test",
+  "policies": [
+    "raw",
+    "confidence"
+  ],
+  "confidence_rule": "new legal max probability >= initial legal max probability",
+  "scope": "head initialization and train object order only; frozen backbone, data membership, sampled points, candidate selection, loss and architecture unchanged",
+  "shuffle": "RandomState(training_seed * 1000 + epoch); seed42 identical to original 42000+epoch",
+  "reuse": "seed42 final checkpoint reused from previous experiment, verified by SHA256 and repeated metrics",
+  "source_protocol_sha256": "588f9b5c6a2a9ca280444a6f9ee6e950cbbdeba878e3e6f05d10d61b78ec35ee",
+  "source_checkpoint_sha256": "4d9cc0d5839f19918bbfec0657be7a27b313ab6705ba613a42533076b25b94d6",
+  "implementation": {
+    "study_common.py": "6c750ad548ed1d1ff062efbf4d6ae92bca0184e2b16132da22a761a32a3797d7",
+    "refiner_models.py": "36f295b196fc51e2889c1b500c9e9a892d40d68755712f6f8ad1c9b7585c94ad"
+  },
+  "cache_manifests": {
+    "train": "0bd33e28c5d966506836caaded16f2450c2b5fa6e4e750df1c50f5fbf8a12bf9",
+    "val": "5691053965514ed6449797538523320fd91a12050dfddb4a66beb6e65ab0d670",
+    "test": "59c99105a34c98f11b2e9cddc78c9267bea5ba5014b31b483fdeebd45ab9410c"
+  },
+  "runner_sha256": "bd3771007924281ba56c28108bc83cb2133203f7427bf9bfae4fa94a0b6ad23d",
+  "limitations": [
+    "same fixed backbone and fixed sampled data, not full pipeline retraining",
+    "seed42 and original test results previously examined; this is a follow-up replication",
+    "5 seeds include 1 previous run and 4 new runs; no best-seed reporting",
+    "confidence filter is the positive secondary configuration from the first study, not its original primary checkpoint-selection success"
+  ]
+}

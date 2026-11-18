@@ -1,0 +1,16 @@
+{
+  "all_passed": true,
+  "summary_rows": 33,
+  "category_rows": 528,
+  "object_policy_rows": 52151,
+  "prediction_files": 15,
+  "source_backbone_unchanged": true,
+  "split_ids_disjoint": true,
+  "candidate_rule_unchanged": true,
+  "no_changes_outside_candidates": true,
+  "all_predictions_legal": true,
+  "seed42_matches_previous_audit_and_test": true,
+  "checkpoint_hashes_match": true,
+  "all_seeds_reported": true,
+  "independent_confusion_matrix_recomputation": true
+}
