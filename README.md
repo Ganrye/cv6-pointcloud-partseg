@@ -1,3 +1,19 @@
+# P2 训练与实验交接
+
+新增统一训练种子、检查点恢复及批次级暂停续训。两组 PointNet 基线均完成 200 轮训练；测试 Instance mIoU：XYZ 82.80%，XYZ＋法向量 83.87%。
+
+- [运行环境与入口](docs/P2_LOCAL.md)
+- [训练设置](docs/P2_RUN_PLAN.md)
+- [暂停与续训](docs/P2_PAUSE_RESUME.md)
+- [实验结果与分析](docs/P2_RESULTS.md)
+- [模型结构与损失](docs/P2_MODEL.md)
+
+权重、200 轮指标和完整测试明细通过 `P2_交接包_20261028.zip` 单独共享。数据集和 Python 环境另行准备；本仓库保留代码、结果表和精选图表。
+
+以下保留项目原有的数据准备、训练、测试和日志说明。
+
+---
+
 # cv6-pointcloud-partseg
 
 《计算机视觉》课程项目：在 ShapeNetPart 数据集上进行三维点云物体部件分割，为每个点预测部件标签。支持 PointNet、PointNet++ SSG / MSG，输入为 XYZ 坐标与物体类别，可选加入法向量；评测输出点准确率、Class mIoU、Instance mIoU 和各物体类别的 mIoU。
