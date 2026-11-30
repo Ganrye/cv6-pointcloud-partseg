@@ -1,0 +1,21 @@
+{
+  "args": {
+    "batch_size": 16,
+    "gpu": "0",
+    "num_point": 2048,
+    "log_dir": "B_normal_seed42_20261026",
+    "normal": true,
+    "num_votes": 1,
+    "eval_seed": 42,
+    "num_workers": 0,
+    "vis_samples": 16
+  },
+  "model": "pointnet_part_seg",
+  "eval_sampling": {
+    "method": "sha256-mt19937-choice-replacement-v1",
+    "seed": 42,
+    "npoints": 2048,
+    "replace": true
+  },
+  "checkpoint_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5"
+}

@@ -1,0 +1,65 @@
+{
+  "objects": 2874,
+  "points": 5885952,
+  "wrong_to_right": 139511,
+  "right_to_wrong": 107883,
+  "both_right": 5367320,
+  "both_wrong": 271238,
+  "net_corrected_points": 31628,
+  "improved_objects": 1739,
+  "degraded_objects": 1104,
+  "tied_objects": 31,
+  "exact_points_and_gt_alignment": true,
+  "reference_checks": {
+    "XYZ": {
+      "reference_run_id": "20261028T103118285095Z_8aeede",
+      "metric_delta": {
+        "accuracy": 5.266777574730597e-06,
+        "class_miou": 3.2756384656384974e-05,
+        "instance_miou": 9.109407090757138e-06
+      },
+      "max_abs_shape_iou_delta": 0.006065962868414765,
+      "max_abs_shape_accuracy_delta": 0.00244140625
+    },
+    "XYZ_normals": {
+      "reference_run_id": "20261028T103249925183Z_ce9ea2",
+      "metric_delta": {
+        "accuracy": 1.1892723555950724e-06,
+        "class_miou": -1.445287103984949e-05,
+        "instance_miou": 4.991061664960661e-06
+      },
+      "max_abs_shape_iou_delta": 0.014178304403525743,
+      "max_abs_shape_accuracy_delta": 0.001953125
+    }
+  },
+  "evaluations": {
+    "XYZ": {
+      "directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853",
+      "run_id": "20261031T112504209332Z_73c853",
+      "checkpoint_sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+      "eval_sampling": {
+        "method": "sha256-mt19937-choice-replacement-v1",
+        "seed": 42,
+        "npoints": 2048,
+        "replace": true
+      },
+      "class_miou": 0.775829795594531,
+      "instance_miou": 0.8280239574047523,
+      "accuracy": 0.9302153670298364
+    },
+    "XYZ_normals": {
+      "directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8",
+      "run_id": "20261031T112643836024Z_0509c8",
+      "checkpoint_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+      "eval_sampling": {
+        "method": "sha256-mt19937-choice-replacement-v1",
+        "seed": 42,
+        "npoints": 2048,
+        "replace": true
+      },
+      "class_miou": 0.7967337562524085,
+      "instance_miou": 0.8386827374522288,
+      "accuracy": 0.9355888393245476
+    }
+  }
+}

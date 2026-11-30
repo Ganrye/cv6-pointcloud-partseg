@@ -1,0 +1,739 @@
+{
+  "format_version": 1,
+  "renderer_sha256": "bafea6222c28608314d0e63b84f007212f897e07773989a85d049f5d2a434dcf",
+  "selection_csv": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\results\\p4_20261030\\reproduction\\frozen_case_selection.csv",
+  "selection_csv_sha256": "8913576dcb6964e4b48d585f4bb478a3a96f21be2904109ccdaebc7fced6945c",
+  "evaluations": {
+    "xyz": {
+      "directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853",
+      "run_id": "20261031T112504209332Z_73c853",
+      "checkpoint_sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+      "sampling": {
+        "method": "sha256-mt19937-choice-replacement-v1",
+        "seed": 42,
+        "npoints": 2048,
+        "replace": true
+      },
+      "test_split_sha256": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244",
+      "file_sha256": {
+        "config.json": "3eec4c02079b73039ff3b62168cbe4c4d4735d5a953c874def4a231be884ff2c",
+        "metrics.json": "0faae46877c2afde54e8a2e8b1c96b7d3facea85f032eaaa0299995ca27231bb",
+        "per_shape.csv": "941cc9f5c35288d0cd6818d14fa6263409fffe25e4b8940e7725e9f9dbae5d35",
+        "all_predictions/manifest.csv": "e8b9e47542febcb22d6e90d105644659763c467a3b82fc6e05de6300bae18c61"
+      }
+    },
+    "normals": {
+      "directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8",
+      "run_id": "20261031T112643836024Z_0509c8",
+      "checkpoint_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+      "sampling": {
+        "method": "sha256-mt19937-choice-replacement-v1",
+        "seed": 42,
+        "npoints": 2048,
+        "replace": true
+      },
+      "test_split_sha256": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244",
+      "file_sha256": {
+        "config.json": "4933fde93affea5a2d9e7947e9c430e05c33879dd62490579cc5314fdb1ee9a0",
+        "metrics.json": "768cb6675868d99c6839bccb5dc39fb174f86a25bdfdd3bbb31c9dc878934687",
+        "per_shape.csv": "a99358f1320f18300dcb684d3b444707c19459a4766cd150666085529e00bc91",
+        "all_predictions/manifest.csv": "e8b9e47542febcb22d6e90d105644659763c467a3b82fc6e05de6300bae18c61"
+      }
+    }
+  },
+  "checks": {
+    "exact_point_and_gt_alignment": true,
+    "legal_labels": true,
+    "per_shape_metrics_recomputed": true,
+    "same_sampling_and_test_split": true
+  },
+  "render_environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2",
+    "device": "cpu"
+  },
+  "cases": [
+    {
+      "case_id": "C01",
+      "object_id": "03001627/fdac1f9c0b030841c8687ff9b0b4e4ac",
+      "category": "Chair",
+      "frozen_selection_role": "xyz_median",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "xyz_metrics": {
+        "accuracy": 0.95703125,
+        "shape_iou": 0.9308233290192053,
+        "error_points": 88,
+        "parts": [
+          {
+            "part": 12,
+            "intersection": 898,
+            "union": 924,
+            "gt_points": 908,
+            "pred_points": 914,
+            "iou": 0.9718614718614719
+          },
+          {
+            "part": 13,
+            "intersection": 502,
+            "union": 582,
+            "gt_points": 529,
+            "pred_points": 555,
+            "iou": 0.8625429553264605
+          },
+          {
+            "part": 14,
+            "intersection": 560,
+            "union": 630,
+            "gt_points": 611,
+            "pred_points": 579,
+            "iou": 0.8888888888888888
+          },
+          {
+            "part": 15,
+            "intersection": 0,
+            "union": 0,
+            "gt_points": 0,
+            "pred_points": 0,
+            "iou": 1.0
+          }
+        ]
+      },
+      "normal_metrics": {
+        "accuracy": 0.96484375,
+        "shape_iou": 0.9426532480378332,
+        "error_points": 72,
+        "parts": [
+          {
+            "part": 12,
+            "intersection": 895,
+            "union": 911,
+            "gt_points": 908,
+            "pred_points": 898,
+            "iou": 0.9824368825466521
+          },
+          {
+            "part": 13,
+            "intersection": 511,
+            "union": 572,
+            "gt_points": 529,
+            "pred_points": 554,
+            "iou": 0.8933566433566433
+          },
+          {
+            "part": 14,
+            "intersection": 570,
+            "union": 637,
+            "gt_points": 611,
+            "pred_points": 596,
+            "iou": 0.8948194662480377
+          },
+          {
+            "part": 15,
+            "intersection": 0,
+            "union": 0,
+            "gt_points": 0,
+            "pred_points": 0,
+            "iou": 1.0
+          }
+        ]
+      },
+      "delta_iou_pp": 1.1829919018627955,
+      "changes": {
+        "wrong_to_right": 27,
+        "right_to_wrong": 11,
+        "both_right": 1949,
+        "both_wrong": 61
+      },
+      "sources": {
+        "xyz": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853\\all_predictions\\001217.npz",
+          "sha256": "46718c4637993991cd593a39d3ab7583375ccd83b3308c37ee11f360a6dde0e6"
+        },
+        "normals": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8\\all_predictions\\001217.npz",
+          "sha256": "dcd1235551f42ebfc0306627c6ed56a2ebe254b41f638a973cf62ee6c34a5ac6"
+        }
+      },
+      "image": "C01_Chair_comparison.png",
+      "image_sha256": "c0e7566c8b3b3670573c2e06e6758dc2bb5238c29eaa69b0955933bfb8e76747",
+      "drawing": {
+        "views": [
+          {
+            "elevation": 20,
+            "azimuth": -60,
+            "vertical_axis": "y"
+          },
+          {
+            "elevation": 20,
+            "azimuth": 30,
+            "vertical_axis": "y"
+          }
+        ],
+        "projection": "orthographic",
+        "point_size": 4.0,
+        "dpi": 220,
+        "figure_inches": [
+          17,
+          8.5
+        ],
+        "center": [
+          0.1291833221912384,
+          0.07675820589065552,
+          0.00564044713973999
+        ],
+        "radius": 0.936018934249878,
+        "palette": {
+          "12": "#2563eb",
+          "13": "#f97316",
+          "14": "#16a34a",
+          "15": "#a855f7"
+        },
+        "correct_color": "#cbd5e1",
+        "error_color": "#ef4444",
+        "depthshade": false,
+        "compact": false,
+        "caption_in_image": true,
+        "caption_requirement": null
+      }
+    },
+    {
+      "case_id": "C02",
+      "object_id": "04379243/e3cc0b06be2c972cab610b0c94236463",
+      "category": "Table",
+      "frozen_selection_role": "largest_drop",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "xyz_metrics": {
+        "accuracy": 0.95361328125,
+        "shape_iou": 0.9396211989100172,
+        "error_points": 95,
+        "parts": [
+          {
+            "part": 47,
+            "intersection": 821,
+            "union": 916,
+            "gt_points": 821,
+            "pred_points": 916,
+            "iou": 0.8962882096069869
+          },
+          {
+            "part": 48,
+            "intersection": 0,
+            "union": 0,
+            "gt_points": 0,
+            "pred_points": 0,
+            "iou": 1.0
+          },
+          {
+            "part": 49,
+            "intersection": 1132,
+            "union": 1227,
+            "gt_points": 1227,
+            "pred_points": 1132,
+            "iou": 0.9225753871230644
+          }
+        ]
+      },
+      "normal_metrics": {
+        "accuracy": 0.353515625,
+        "shape_iou": 0.2869599682917162,
+        "error_points": 1324,
+        "parts": [
+          {
+            "part": 47,
+            "intersection": 724,
+            "union": 841,
+            "gt_points": 821,
+            "pred_points": 744,
+            "iou": 0.8608799048751486
+          },
+          {
+            "part": 48,
+            "intersection": 0,
+            "union": 1304,
+            "gt_points": 0,
+            "pred_points": 1304,
+            "iou": 0.0
+          },
+          {
+            "part": 49,
+            "intersection": 0,
+            "union": 1227,
+            "gt_points": 1227,
+            "pred_points": 0,
+            "iou": 0.0
+          }
+        ]
+      },
+      "delta_iou_pp": -65.2661230618301,
+      "changes": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 1229,
+        "both_right": 724,
+        "both_wrong": 95
+      },
+      "sources": {
+        "xyz": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853\\all_predictions\\002778.npz",
+          "sha256": "f5deca54f53b0894083e86656fcb9881d10f036ce736d2437ce4b26aab55cc20"
+        },
+        "normals": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8\\all_predictions\\002778.npz",
+          "sha256": "4d506b0b9f1252575af7ff7f3971ae38d703c6119e5873d3bacb3f789dab7cbe"
+        }
+      },
+      "image": "C02_Table_comparison.png",
+      "image_sha256": "14e9a23f9c51982cf691df87e0ae00ffdbf17b6ea7703a9037c66eff0c54a020",
+      "drawing": {
+        "views": [
+          {
+            "elevation": 20,
+            "azimuth": -60,
+            "vertical_axis": "y"
+          },
+          {
+            "elevation": 20,
+            "azimuth": 30,
+            "vertical_axis": "y"
+          }
+        ],
+        "projection": "orthographic",
+        "point_size": 4.0,
+        "dpi": 220,
+        "figure_inches": [
+          17,
+          8.5
+        ],
+        "center": [
+          7.355213165283203e-05,
+          -0.08807483315467834,
+          -0.29078245162963867
+        ],
+        "radius": 0.7285087823867799,
+        "palette": {
+          "47": "#2563eb",
+          "48": "#f97316",
+          "49": "#16a34a"
+        },
+        "correct_color": "#cbd5e1",
+        "error_color": "#ef4444",
+        "depthshade": false,
+        "compact": false,
+        "caption_in_image": true,
+        "caption_requirement": null
+      }
+    },
+    {
+      "case_id": "C03",
+      "object_id": "03636649/b4af7e9a7338a9a3225afab722d9fd2",
+      "category": "Lamp",
+      "frozen_selection_role": "largest_gain",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "xyz_metrics": {
+        "accuracy": 0.07421875,
+        "shape_iou": 0.06563039723661486,
+        "error_points": 1896,
+        "parts": [
+          {
+            "part": 24,
+            "intersection": 0,
+            "union": 658,
+            "gt_points": 0,
+            "pred_points": 658,
+            "iou": 0.0
+          },
+          {
+            "part": 25,
+            "intersection": 0,
+            "union": 1820,
+            "gt_points": 933,
+            "pred_points": 887,
+            "iou": 0.0
+          },
+          {
+            "part": 26,
+            "intersection": 0,
+            "union": 887,
+            "gt_points": 887,
+            "pred_points": 0,
+            "iou": 0.0
+          },
+          {
+            "part": 27,
+            "intersection": 152,
+            "union": 579,
+            "gt_points": 228,
+            "pred_points": 503,
+            "iou": 0.26252158894645944
+          }
+        ]
+      },
+      "normal_metrics": {
+        "accuracy": 0.90576171875,
+        "shape_iou": 0.7449563903108836,
+        "error_points": 193,
+        "parts": [
+          {
+            "part": 24,
+            "intersection": 0,
+            "union": 0,
+            "gt_points": 0,
+            "pred_points": 0,
+            "iou": 1.0
+          },
+          {
+            "part": 25,
+            "intersection": 933,
+            "union": 1120,
+            "gt_points": 933,
+            "pred_points": 1120,
+            "iou": 0.8330357142857143
+          },
+          {
+            "part": 26,
+            "intersection": 887,
+            "union": 893,
+            "gt_points": 887,
+            "pred_points": 893,
+            "iou": 0.9932810750279956
+          },
+          {
+            "part": 27,
+            "intersection": 35,
+            "union": 228,
+            "gt_points": 228,
+            "pred_points": 35,
+            "iou": 0.15350877192982457
+          }
+        ]
+      },
+      "delta_iou_pp": 67.93259930742687,
+      "changes": {
+        "wrong_to_right": 1823,
+        "right_to_wrong": 120,
+        "both_right": 32,
+        "both_wrong": 73
+      },
+      "sources": {
+        "xyz": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853\\all_predictions\\001672.npz",
+          "sha256": "bc7d0afa4418ce3538588b0c7bd9b8360306ffbedc775f060747f2e9f38fde8c"
+        },
+        "normals": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8\\all_predictions\\001672.npz",
+          "sha256": "1c36c4ea190a145ad0f5a8f234bc2ac6fb47a9d16f7ebd8ff3aa3afbb9d2cc6c"
+        }
+      },
+      "image": "C03_Lamp_comparison.png",
+      "image_sha256": "0d768436c49ed70763bfdec7d9f1a466422564c2e3941e1721d6bc3d0e8fbb61",
+      "drawing": {
+        "views": [
+          {
+            "elevation": 20,
+            "azimuth": -60,
+            "vertical_axis": "y"
+          },
+          {
+            "elevation": 20,
+            "azimuth": 30,
+            "vertical_axis": "y"
+          }
+        ],
+        "projection": "orthographic",
+        "point_size": 4.0,
+        "dpi": 220,
+        "figure_inches": [
+          17,
+          8.5
+        ],
+        "center": [
+          -0.0010518133640289307,
+          -0.07096108794212341,
+          -0.0071576982736587524
+        ],
+        "radius": 0.8850115585327148,
+        "palette": {
+          "24": "#2563eb",
+          "25": "#f97316",
+          "26": "#16a34a",
+          "27": "#a855f7"
+        },
+        "correct_color": "#cbd5e1",
+        "error_color": "#ef4444",
+        "depthshade": false,
+        "compact": false,
+        "caption_in_image": true,
+        "caption_requirement": null
+      }
+    },
+    {
+      "case_id": "C04",
+      "object_id": "04099429/9b75297c580ff937b61ce5beb9f92726",
+      "category": "Rocket",
+      "frozen_selection_role": "xyz_median",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "xyz_metrics": {
+        "accuracy": 0.8984375,
+        "shape_iou": 0.48587344622723977,
+        "error_points": 208,
+        "parts": [
+          {
+            "part": 41,
+            "intersection": 1580,
+            "union": 1788,
+            "gt_points": 1580,
+            "pred_points": 1788,
+            "iou": 0.883668903803132
+          },
+          {
+            "part": 42,
+            "intersection": 0,
+            "union": 15,
+            "gt_points": 15,
+            "pred_points": 0,
+            "iou": 0.0
+          },
+          {
+            "part": 43,
+            "intersection": 260,
+            "union": 453,
+            "gt_points": 453,
+            "pred_points": 260,
+            "iou": 0.5739514348785872
+          }
+        ]
+      },
+      "normal_metrics": {
+        "accuracy": 0.9892578125,
+        "shape_iou": 0.6569551282051282,
+        "error_points": 22,
+        "parts": [
+          {
+            "part": 41,
+            "intersection": 1578,
+            "union": 1600,
+            "gt_points": 1580,
+            "pred_points": 1598,
+            "iou": 0.98625
+          },
+          {
+            "part": 42,
+            "intersection": 0,
+            "union": 15,
+            "gt_points": 15,
+            "pred_points": 0,
+            "iou": 0.0
+          },
+          {
+            "part": 43,
+            "intersection": 448,
+            "union": 455,
+            "gt_points": 453,
+            "pred_points": 450,
+            "iou": 0.9846153846153847
+          }
+        ]
+      },
+      "delta_iou_pp": 17.10816819778885,
+      "changes": {
+        "wrong_to_right": 188,
+        "right_to_wrong": 2,
+        "both_right": 1838,
+        "both_wrong": 20
+      },
+      "sources": {
+        "xyz": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853\\all_predictions\\001990.npz",
+          "sha256": "9e39b7f024416a8cded53807de701292dc2a470beb448132caa9f7421287382e"
+        },
+        "normals": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8\\all_predictions\\001990.npz",
+          "sha256": "847ec90e225a16fa6386a0e655af32b15222ec0047d4b7b5cfac12e12545d7dc"
+        }
+      },
+      "image": "C04_Rocket_comparison.png",
+      "image_sha256": "4d0113a5026697695c3b92e481fad4bcb3f9753930abed7b78a17f80f4d823ca",
+      "drawing": {
+        "views": [
+          {
+            "elevation": 20,
+            "azimuth": -60,
+            "vertical_axis": "y"
+          },
+          {
+            "elevation": 20,
+            "azimuth": 30,
+            "vertical_axis": "y"
+          }
+        ],
+        "projection": "orthographic",
+        "point_size": 4.0,
+        "dpi": 220,
+        "figure_inches": [
+          17,
+          8.5
+        ],
+        "center": [
+          0.05646511912345886,
+          0.0012436434626579285,
+          0.00046731531620025635
+        ],
+        "radius": 1.0186565065383912,
+        "palette": {
+          "41": "#2563eb",
+          "42": "#f97316",
+          "43": "#16a34a"
+        },
+        "correct_color": "#cbd5e1",
+        "error_color": "#ef4444",
+        "depthshade": false,
+        "compact": false,
+        "caption_in_image": true,
+        "caption_requirement": null
+      }
+    },
+    {
+      "case_id": "C05",
+      "object_id": "03001627/11506b96d41f7d3dd7c4a943f33e0384",
+      "category": "Chair",
+      "frozen_selection_role": "preselected_file_order",
+      "selection_basis": "Preselected by category and file order before inference; Chair display selected by category",
+      "xyz_metrics": {
+        "accuracy": 0.96435546875,
+        "shape_iou": 0.9461851159713968,
+        "error_points": 73,
+        "parts": [
+          {
+            "part": 12,
+            "intersection": 926,
+            "union": 973,
+            "gt_points": 962,
+            "pred_points": 937,
+            "iou": 0.9516957862281603
+          },
+          {
+            "part": 13,
+            "intersection": 602,
+            "union": 669,
+            "gt_points": 635,
+            "pred_points": 636,
+            "iou": 0.8998505231689088
+          },
+          {
+            "part": 14,
+            "intersection": 447,
+            "union": 479,
+            "gt_points": 451,
+            "pred_points": 475,
+            "iou": 0.9331941544885177
+          },
+          {
+            "part": 15,
+            "intersection": 0,
+            "union": 0,
+            "gt_points": 0,
+            "pred_points": 0,
+            "iou": 1.0
+          }
+        ]
+      },
+      "normal_metrics": {
+        "accuracy": 0.95751953125,
+        "shape_iou": 0.9395365931516992,
+        "error_points": 87,
+        "parts": [
+          {
+            "part": 12,
+            "intersection": 903,
+            "union": 972,
+            "gt_points": 962,
+            "pred_points": 913,
+            "iou": 0.9290123456790124
+          },
+          {
+            "part": 13,
+            "intersection": 611,
+            "union": 688,
+            "gt_points": 635,
+            "pred_points": 664,
+            "iou": 0.8880813953488372
+          },
+          {
+            "part": 14,
+            "intersection": 447,
+            "union": 475,
+            "gt_points": 451,
+            "pred_points": 471,
+            "iou": 0.9410526315789474
+          },
+          {
+            "part": 15,
+            "intersection": 0,
+            "union": 0,
+            "gt_points": 0,
+            "pred_points": 0,
+            "iou": 1.0
+          }
+        ]
+      },
+      "delta_iou_pp": -0.6648522819697522,
+      "changes": {
+        "wrong_to_right": 13,
+        "right_to_wrong": 27,
+        "both_right": 1948,
+        "both_wrong": 60
+      },
+      "sources": {
+        "xyz": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853\\all_predictions\\000524.npz",
+          "sha256": "e8df5b35120e67bdf367cf4fa0da55fb82637665afa719b49bd62be0b08619b0"
+        },
+        "normals": {
+          "path": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8\\all_predictions\\000524.npz",
+          "sha256": "e8bc238d4a6531cc8e2ed0269f9c212261fc925951112e6430449b3079938758"
+        }
+      },
+      "image": "C05_Chair_comparison.png",
+      "image_sha256": "8a0f26acff048aafe7a471f50e4ee6088bc33eacd65ddd97e219ffbe838fabd5",
+      "drawing": {
+        "views": [
+          {
+            "elevation": 20,
+            "azimuth": -60,
+            "vertical_axis": "y"
+          },
+          {
+            "elevation": 20,
+            "azimuth": 30,
+            "vertical_axis": "y"
+          }
+        ],
+        "projection": "orthographic",
+        "point_size": 4.0,
+        "dpi": 220,
+        "figure_inches": [
+          17,
+          8.5
+        ],
+        "center": [
+          0.15351466834545135,
+          0.055934518575668335,
+          -0.0017542392015457153
+        ],
+        "radius": 0.858848819732666,
+        "palette": {
+          "12": "#2563eb",
+          "13": "#f97316",
+          "14": "#16a34a",
+          "15": "#a855f7"
+        },
+        "correct_color": "#cbd5e1",
+        "error_color": "#ef4444",
+        "depthshade": false,
+        "compact": false,
+        "caption_in_image": true,
+        "caption_requirement": null
+      }
+    }
+  ]
+}

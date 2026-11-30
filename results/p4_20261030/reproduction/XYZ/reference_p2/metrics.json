@@ -1,0 +1,88 @@
+{
+  "run_id": "20261028T103118285095Z_8aeede",
+  "accuracy": 0.9302101002522617,
+  "class_accuracy": 0.8154937534598184,
+  "class_miou": 0.7757970392098746,
+  "instance_miou": 0.8280148479976616,
+  "objects": 2874,
+  "points": 5885952,
+  "loss": 0.19707968703515844,
+  "nll_loss": 0.19707322183921258,
+  "seconds": 75.93478929999401,
+  "num_votes": 1,
+  "independent_protocol": true,
+  "checkpoint_sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+  "checkpoint_epoch": 133,
+  "eval_sampling": {
+    "method": "sha256-mt19937-choice-replacement-v1",
+    "seed": 42,
+    "npoints": 2048,
+    "replace": true
+  },
+  "categories": {
+    "Earphone": {
+      "count": 14,
+      "iou": 0.6977281651334553
+    },
+    "Motorbike": {
+      "count": 51,
+      "iou": 0.6021732247242598
+    },
+    "Rocket": {
+      "count": 12,
+      "iou": 0.48963497017573987
+    },
+    "Car": {
+      "count": 158,
+      "iou": 0.7119060635948412
+    },
+    "Laptop": {
+      "count": 83,
+      "iou": 0.9488819424656442
+    },
+    "Cap": {
+      "count": 11,
+      "iou": 0.782499701922816
+    },
+    "Skateboard": {
+      "count": 31,
+      "iou": 0.731902395178452
+    },
+    "Mug": {
+      "count": 38,
+      "iou": 0.9278152723960438
+    },
+    "Guitar": {
+      "count": 159,
+      "iou": 0.9012660877740866
+    },
+    "Bag": {
+      "count": 14,
+      "iou": 0.6858513899547425
+    },
+    "Lamp": {
+      "count": 286,
+      "iou": 0.7757494659784305
+    },
+    "Table": {
+      "count": 848,
+      "iou": 0.8215672600381088
+    },
+    "Airplane": {
+      "count": 341,
+      "iou": 0.8114431693863001
+    },
+    "Pistol": {
+      "count": 44,
+      "iou": 0.7986807024896193
+    },
+    "Chair": {
+      "count": 704,
+      "iou": 0.8881655544479127
+    },
+    "Knife": {
+      "count": 80,
+      "iou": 0.837487261697542
+    }
+  }
+}

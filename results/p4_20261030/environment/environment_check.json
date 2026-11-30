@@ -1,0 +1,47 @@
+{
+  "checked_at_utc": "2026-10-30T23:11:32.907494+00:00",
+  "python": "3.11.9",
+  "executable": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "torch": "2.7.1+cu128",
+  "cuda_runtime": "12.8",
+  "numpy": "2.4.6",
+  "matplotlib": "3.11.2",
+  "tqdm": "4.70.1",
+  "pillow": "13.0.0",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_memory_bytes": 8585216000,
+  "git_commit": "6e4724a360e1ce64c710c98045efc8c85d1b8f6f",
+  "cuda_available": true,
+  "cuda_tensor_check": [
+    2.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "project_imports": "passed",
+  "pointnet_random_eval_forward": [
+    {
+      "channels": 3,
+      "output_shape": [
+        1,
+        128,
+        50
+      ],
+      "finite": true,
+      "normalized_log_probabilities": true
+    },
+    {
+      "channels": 6,
+      "output_shape": [
+        1,
+        128,
+        50
+      ],
+      "finite": true,
+      "normalized_log_probabilities": true
+    }
+  ],
+  "scope": "Environment sanity checks only; no training, dataset, weights, or reproduction test used.",
+  "p2_environment_difference": "Python 3.11.9 here versus 3.11.17 in the P2 handoff."
+}

@@ -25,6 +25,8 @@
 
 以下保留项目原有的数据准备、训练、测试和日志说明。
 
+P4 中期交付：已在 RTX 4060 Laptop 上完成两组完整测试，提供五组 GT/预测/错误点对比图、案例说明和 P2 复核记录，入口见 [P4 结果](results/p4_20261030/README.md)与 [P4 报告](docs/P4_RESULTS.md)。两页 PPT 保留在本机、单独共享。本机实际依赖记录见 [P4 环境](results/p4_20261030/environment/README.md)。
+
 ---
 
 # cv6-pointcloud-partseg

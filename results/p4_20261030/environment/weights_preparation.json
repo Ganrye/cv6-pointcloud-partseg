@@ -1,0 +1,28 @@
+{
+  "prepared_at_utc": "2026-10-31T11:07:06.989945+00:00",
+  "package_name": "P2_training&testing.zip",
+  "checkpoints": [
+    {
+      "source_group": "XYZ",
+      "local_experiment": "P4_XYZ",
+      "checkpoint": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\checkpoints\\best_model.pth",
+      "sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+      "reference_directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\reference_p2",
+      "integrity_check": "passed",
+      "model_load_check": "passed; complete 2874-object test",
+      "evaluation_run_id": "20261031T112504209332Z_73c853"
+    },
+    {
+      "source_group": "XYZ_normals",
+      "local_experiment": "P4_normals",
+      "checkpoint": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\checkpoints\\best_model.pth",
+      "sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+      "reference_directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\reference_p2",
+      "integrity_check": "passed",
+      "model_load_check": "passed; complete 2874-object test",
+      "evaluation_run_id": "20261031T112643836024Z_0509c8"
+    }
+  ],
+  "scope": "Checkpoint integrity, model loading and full second-machine test completed; no training.",
+  "updated_at_utc": "2026-10-31T11:39:28.035780+00:00"
+}

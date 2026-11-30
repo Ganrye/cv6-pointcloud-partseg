@@ -1,0 +1,11 @@
+{
+  "download_source": "https://hf-mirror.com/datasets/cminst/ShapeNet/resolve/main/shapenetcore_partanno_segmentation_benchmark_v0_normal.zip?download=true",
+  "course_original_source": "https://huggingface.co/datasets/cminst/ShapeNet/blob/main/shapenetcore_partanno_segmentation_benchmark_v0_normal.zip",
+  "original_connection": "timed out; same public dataset retrieved through HF-Mirror",
+  "archive_bytes": 706988960,
+  "archive_sha256": "0e26411700bae2da38ee8ecc719ba4db2e6e0133486e258665952ad5dfced0fe",
+  "zip_crc_check": "passed",
+  "archive_members": 16868,
+  "dataset_root": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\data\\shapenetcore_partanno_segmentation_benchmark_v0_normal",
+  "publisher_checksum": "not independently obtained; P2 split fingerprints checked separately"
+}

@@ -1,0 +1,365 @@
+{
+  "prepared_utc": "2026-10-31T11:39:27.953286+00:00",
+  "scope": "P4 second-machine test only; no training",
+  "objects_per_experiment": 2874,
+  "sampled_points_per_object": 2048,
+  "metric_units": "ratios; percentage-point deltas multiply ratios by 100",
+  "protocol": {
+    "eval_seed": 42,
+    "num_votes": 1,
+    "batch_size": 4,
+    "p2_batch_size": 16,
+    "num_workers": 0,
+    "sampling": "sha256-mt19937-choice-replacement-v1",
+    "same_point_coordinates_and_gt_for_ab": true,
+    "all_prediction_metrics_recomputed": true
+  },
+  "experiments": {
+    "XYZ": {
+      "evaluation_directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853",
+      "run_id": "20261031T112504209332Z_73c853",
+      "checkpoint_sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+      "checkpoint_epoch": 133,
+      "p4_metrics": {
+        "accuracy": 0.9302153670298364,
+        "class_miou": 0.775829795594531,
+        "instance_miou": 0.8280239574047523
+      },
+      "p2_metrics": {
+        "accuracy": 0.9302101002522617,
+        "class_miou": 0.7757970392098746,
+        "instance_miou": 0.8280148479976616
+      },
+      "p4_seconds_including_io": 40.67264060000889,
+      "environment": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.22621-SP0",
+        "torch": "2.7.1+cu128",
+        "torch_num_threads": 8,
+        "numpy": "2.4.6",
+        "matplotlib": "3.11.2",
+        "cuda_runtime": "12.8",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "source_code": {
+        "git_commit": "6e4724a360e1ce64c710c98045efc8c85d1b8f6f",
+        "git_dirty": true,
+        "sha256": {
+          "train_partseg.py": "e6e5e212088782177a8c24cf0b8ad5651423aabf66206702bd92d8672c31c4cf",
+          "test_partseg.py": "159a0002b9250a2f0d73e39850915ada7fc5ebe3ffc9fd22e7ecb9b72750ea06",
+          "experiment_utils.py": "449114089ceadc175fe2c16b35084b014fa67c2045e3004d83d4d8f9684646ce",
+          "partseg_engine.py": "4c2e9eefa1cb31e2912e85e3cf6083f4d981179576ee5380787bb1b73631f3fb",
+          "provider.py": "cd04c96a66a780aaaa327e900d273d9fc0ad67a26a0b300ab26261dfa4149b2e",
+          "training_state.py": "b37c98ff53e5f83829adbe4067d75c5886ab72daa031df85d7b7e117371f877c",
+          "data_utils/ShapeNetDataLoader.py": "1ef0f69fd5e32bad1e20ce7c16b7e84a8b03b3f92589db2a769fd310d7a65d74",
+          "requirements.txt": "a640412cca945c43e7f3b26c98277ae1271b365fec44d0d868b8e3b4f1daa08d",
+          "assets/pointcloud_report.html": "e24d03d22385e41d6bee44c35ad20e2bafab8671f8c9242df67df4bf812b296d",
+          "analyze_results.py": "3b094b7a51e95e3bd027bccb2755d4cfc758c29f9529730f819d3a1ffc2979e1",
+          "compare_evaluations.py": "57f8e1772bbc96212af58111a5dbaf1b212c3e081253d4b90bc448fad79225c2",
+          "models/pointnet2_cls_msg.py": "fbda51b2f64138d413353c5893d0569b320ed950ed1df61f8a0892ce8f4fe5d3",
+          "models/pointnet2_cls_ssg.py": "27556e8f68092e9ef2357bbc83f907ced13fa5750bb6cf4d590c2770fd8029f2",
+          "models/pointnet2_part_seg_msg.py": "f6da4915bfac6267ae604ecd4edef4c4a85e5712faa0cd28152c0d7cf1ffe10e",
+          "models/pointnet2_part_seg_ssg.py": "3ec7b5188835d69688a56dd1040eb9266f8d042147bfd9fab76c2051bef8729d",
+          "models/pointnet2_sem_seg.py": "d88c9fbacd5c6c50a04e5f16fecd8211a63dcd34b7025bf64a3b562405453e56",
+          "models/pointnet2_sem_seg_msg.py": "9235d457396dd17f3ccdb8787e318a35ec7eac2a0187a240ce8a36723474cdfc",
+          "models/pointnet2_utils.py": "760ffef3ff5c63d504c5fd6509490473fa544bbeb6e0942b60c849d5d13096ab",
+          "models/pointnet_cls.py": "1078b2f2436c968b3c2bfd082f0c85753b0bc97a6a93c48132a09223249f67ad",
+          "models/pointnet_part_seg.py": "1ec264016f82036dcf7f3679851d2a20dc4ef3976d338ce0be722c2a18877b32",
+          "models/pointnet_sem_seg.py": "6eaddf0064cf4dbbfdb8e3776808f6f01918498ad169a70c382aaecf68f8a5d8",
+          "models/pointnet_utils.py": "f720a0570a90b220d471983366a777d8b043bcb1cb12d442cf93bfe48ff087a2"
+        }
+      }
+    },
+    "XYZ_normals": {
+      "evaluation_directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8",
+      "run_id": "20261031T112643836024Z_0509c8",
+      "checkpoint_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+      "checkpoint_epoch": 123,
+      "p4_metrics": {
+        "accuracy": 0.9355888393245476,
+        "class_miou": 0.7967337562524085,
+        "instance_miou": 0.8386827374522288
+      },
+      "p2_metrics": {
+        "accuracy": 0.935587650052192,
+        "class_miou": 0.7967482091234483,
+        "instance_miou": 0.8386777463905638
+      },
+      "p4_seconds_including_io": 39.812490300042555,
+      "environment": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.22621-SP0",
+        "torch": "2.7.1+cu128",
+        "torch_num_threads": 8,
+        "numpy": "2.4.6",
+        "matplotlib": "3.11.2",
+        "cuda_runtime": "12.8",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "source_code": {
+        "git_commit": "6e4724a360e1ce64c710c98045efc8c85d1b8f6f",
+        "git_dirty": true,
+        "sha256": {
+          "train_partseg.py": "e6e5e212088782177a8c24cf0b8ad5651423aabf66206702bd92d8672c31c4cf",
+          "test_partseg.py": "159a0002b9250a2f0d73e39850915ada7fc5ebe3ffc9fd22e7ecb9b72750ea06",
+          "experiment_utils.py": "449114089ceadc175fe2c16b35084b014fa67c2045e3004d83d4d8f9684646ce",
+          "partseg_engine.py": "4c2e9eefa1cb31e2912e85e3cf6083f4d981179576ee5380787bb1b73631f3fb",
+          "provider.py": "cd04c96a66a780aaaa327e900d273d9fc0ad67a26a0b300ab26261dfa4149b2e",
+          "training_state.py": "b37c98ff53e5f83829adbe4067d75c5886ab72daa031df85d7b7e117371f877c",
+          "data_utils/ShapeNetDataLoader.py": "1ef0f69fd5e32bad1e20ce7c16b7e84a8b03b3f92589db2a769fd310d7a65d74",
+          "requirements.txt": "a640412cca945c43e7f3b26c98277ae1271b365fec44d0d868b8e3b4f1daa08d",
+          "assets/pointcloud_report.html": "e24d03d22385e41d6bee44c35ad20e2bafab8671f8c9242df67df4bf812b296d",
+          "analyze_results.py": "3b094b7a51e95e3bd027bccb2755d4cfc758c29f9529730f819d3a1ffc2979e1",
+          "compare_evaluations.py": "57f8e1772bbc96212af58111a5dbaf1b212c3e081253d4b90bc448fad79225c2",
+          "models/pointnet2_cls_msg.py": "fbda51b2f64138d413353c5893d0569b320ed950ed1df61f8a0892ce8f4fe5d3",
+          "models/pointnet2_cls_ssg.py": "27556e8f68092e9ef2357bbc83f907ced13fa5750bb6cf4d590c2770fd8029f2",
+          "models/pointnet2_part_seg_msg.py": "f6da4915bfac6267ae604ecd4edef4c4a85e5712faa0cd28152c0d7cf1ffe10e",
+          "models/pointnet2_part_seg_ssg.py": "3ec7b5188835d69688a56dd1040eb9266f8d042147bfd9fab76c2051bef8729d",
+          "models/pointnet2_sem_seg.py": "d88c9fbacd5c6c50a04e5f16fecd8211a63dcd34b7025bf64a3b562405453e56",
+          "models/pointnet2_sem_seg_msg.py": "9235d457396dd17f3ccdb8787e318a35ec7eac2a0187a240ce8a36723474cdfc",
+          "models/pointnet2_utils.py": "760ffef3ff5c63d504c5fd6509490473fa544bbeb6e0942b60c849d5d13096ab",
+          "models/pointnet_cls.py": "1078b2f2436c968b3c2bfd082f0c85753b0bc97a6a93c48132a09223249f67ad",
+          "models/pointnet_part_seg.py": "1ec264016f82036dcf7f3679851d2a20dc4ef3976d338ce0be722c2a18877b32",
+          "models/pointnet_sem_seg.py": "6eaddf0064cf4dbbfdb8e3776808f6f01918498ad169a70c382aaecf68f8a5d8",
+          "models/pointnet_utils.py": "f720a0570a90b220d471983366a777d8b043bcb1cb12d442cf93bfe48ff087a2"
+        }
+      }
+    }
+  },
+  "comparison": {
+    "objects": 2874,
+    "points": 5885952,
+    "wrong_to_right": 139511,
+    "right_to_wrong": 107883,
+    "both_right": 5367320,
+    "both_wrong": 271238,
+    "net_corrected_points": 31628,
+    "improved_objects": 1739,
+    "degraded_objects": 1104,
+    "tied_objects": 31,
+    "exact_points_and_gt_alignment": true,
+    "reference_checks": {
+      "XYZ": {
+        "reference_run_id": "20261028T103118285095Z_8aeede",
+        "metric_delta": {
+          "accuracy": 5.266777574730597e-06,
+          "class_miou": 3.2756384656384974e-05,
+          "instance_miou": 9.109407090757138e-06
+        },
+        "max_abs_shape_iou_delta": 0.006065962868414765,
+        "max_abs_shape_accuracy_delta": 0.00244140625
+      },
+      "XYZ_normals": {
+        "reference_run_id": "20261028T103249925183Z_ce9ea2",
+        "metric_delta": {
+          "accuracy": 1.1892723555950724e-06,
+          "class_miou": -1.445287103984949e-05,
+          "instance_miou": 4.991061664960661e-06
+        },
+        "max_abs_shape_iou_delta": 0.014178304403525743,
+        "max_abs_shape_accuracy_delta": 0.001953125
+      }
+    },
+    "evaluations": {
+      "XYZ": {
+        "directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_XYZ\\evaluations\\20261031T112504209332Z_73c853",
+        "run_id": "20261031T112504209332Z_73c853",
+        "checkpoint_sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+        "eval_sampling": {
+          "method": "sha256-mt19937-choice-replacement-v1",
+          "seed": 42,
+          "npoints": 2048,
+          "replace": true
+        },
+        "class_miou": 0.775829795594531,
+        "instance_miou": 0.8280239574047523,
+        "accuracy": 0.9302153670298364
+      },
+      "XYZ_normals": {
+        "directory": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\log\\part_seg\\P4_normals\\evaluations\\20261031T112643836024Z_0509c8",
+        "run_id": "20261031T112643836024Z_0509c8",
+        "checkpoint_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+        "eval_sampling": {
+          "method": "sha256-mt19937-choice-replacement-v1",
+          "seed": 42,
+          "npoints": 2048,
+          "replace": true
+        },
+        "class_miou": 0.7967337562524085,
+        "instance_miou": 0.8386827374522288,
+        "accuracy": 0.9355888393245476
+      }
+    }
+  },
+  "environment": {
+    "checked_at_utc": "2026-10-30T23:11:32.907494+00:00",
+    "python": "3.11.9",
+    "executable": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "torch": "2.7.1+cu128",
+    "cuda_runtime": "12.8",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2",
+    "tqdm": "4.70.1",
+    "pillow": "13.0.0",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_memory_bytes": 8585216000,
+    "git_commit": "6e4724a360e1ce64c710c98045efc8c85d1b8f6f",
+    "cuda_available": true,
+    "cuda_tensor_check": [
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "project_imports": "passed",
+    "pointnet_random_eval_forward": [
+      {
+        "channels": 3,
+        "output_shape": [
+          1,
+          128,
+          50
+        ],
+        "finite": true,
+        "normalized_log_probabilities": true
+      },
+      {
+        "channels": 6,
+        "output_shape": [
+          1,
+          128,
+          50
+        ],
+        "finite": true,
+        "normalized_log_probabilities": true
+      }
+    ],
+    "scope": "Environment sanity checks only; no training, dataset, weights, or reproduction test used.",
+    "p2_environment_difference": "Python 3.11.9 here versus 3.11.17 in the P2 handoff."
+  },
+  "dataset": {
+    "download_source": "https://hf-mirror.com/datasets/cminst/ShapeNet/resolve/main/shapenetcore_partanno_segmentation_benchmark_v0_normal.zip?download=true",
+    "course_original_source": "https://huggingface.co/datasets/cminst/ShapeNet/blob/main/shapenetcore_partanno_segmentation_benchmark_v0_normal.zip",
+    "original_connection": "timed out; same public dataset retrieved through HF-Mirror",
+    "archive_bytes": 706988960,
+    "archive_sha256": "0e26411700bae2da38ee8ecc719ba4db2e6e0133486e258665952ad5dfced0fe",
+    "zip_crc_check": "passed",
+    "archive_members": 16868,
+    "dataset_root": "C:\\Users\\HP\\Desktop\\cv6\\cv6-team\\data\\shapenetcore_partanno_segmentation_benchmark_v0_normal",
+    "publisher_checksum": "not independently obtained; P2 split fingerprints checked separately"
+  },
+  "case_selection": {
+    "diagnostic_frozen_from_p3": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "preselected_by_category_and_file_order": [
+      "C05"
+    ],
+    "not_reselected_for_p4_extremes": true,
+    "not_random_or_unbiased_population_sample": true
+  },
+  "limitations": [
+    "Single training seed; not a significance study",
+    "Python patch version, GPU and batch differ from P2",
+    "Small aggregate differences exist; not bitwise reproduction",
+    "Logged test seconds include input/output and cache work; not pure GPU latency",
+    "Publisher archive checksum not independently obtained"
+  ],
+  "max_absolute_overall_metric_delta_pp": 0.0032756384656384974,
+  "case_metrics": [
+    {
+      "case_id": "C01",
+      "object_id": "03001627/fdac1f9c0b030841c8687ff9b0b4e4ac",
+      "category": "Chair",
+      "points": "2048",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "frozen_selection_role": "xyz_median",
+      "xyz_iou": "0.9308233290192053",
+      "normal_iou": "0.9426532480378332",
+      "delta_iou_pp": "1.1829919018627955",
+      "xyz_accuracy": "0.95703125",
+      "normal_accuracy": "0.96484375",
+      "wrong_to_right": "27",
+      "right_to_wrong": "11",
+      "both_right": "1949",
+      "both_wrong": "61",
+      "image": "C01_Chair_comparison.png"
+    },
+    {
+      "case_id": "C02",
+      "object_id": "04379243/e3cc0b06be2c972cab610b0c94236463",
+      "category": "Table",
+      "points": "2048",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "frozen_selection_role": "largest_drop",
+      "xyz_iou": "0.9396211989100172",
+      "normal_iou": "0.2869599682917162",
+      "delta_iou_pp": "-65.2661230618301",
+      "xyz_accuracy": "0.95361328125",
+      "normal_accuracy": "0.353515625",
+      "wrong_to_right": "0",
+      "right_to_wrong": "1229",
+      "both_right": "724",
+      "both_wrong": "95",
+      "image": "C02_Table_comparison.png"
+    },
+    {
+      "case_id": "C03",
+      "object_id": "03636649/b4af7e9a7338a9a3225afab722d9fd2",
+      "category": "Lamp",
+      "points": "2048",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "frozen_selection_role": "largest_gain",
+      "xyz_iou": "0.06563039723661486",
+      "normal_iou": "0.7449563903108836",
+      "delta_iou_pp": "67.93259930742687",
+      "xyz_accuracy": "0.07421875",
+      "normal_accuracy": "0.90576171875",
+      "wrong_to_right": "1823",
+      "right_to_wrong": "120",
+      "both_right": "32",
+      "both_wrong": "73",
+      "image": "C03_Lamp_comparison.png"
+    },
+    {
+      "case_id": "C04",
+      "object_id": "04099429/9b75297c580ff937b61ce5beb9f92726",
+      "category": "Rocket",
+      "points": "2048",
+      "selection_basis": "Frozen diagnostic ID selected from P3 results; not reranked on P4",
+      "frozen_selection_role": "xyz_median",
+      "xyz_iou": "0.48587344622723977",
+      "normal_iou": "0.6569551282051282",
+      "delta_iou_pp": "17.10816819778885",
+      "xyz_accuracy": "0.8984375",
+      "normal_accuracy": "0.9892578125",
+      "wrong_to_right": "188",
+      "right_to_wrong": "2",
+      "both_right": "1838",
+      "both_wrong": "20",
+      "image": "C04_Rocket_comparison.png"
+    },
+    {
+      "case_id": "C05",
+      "object_id": "03001627/11506b96d41f7d3dd7c4a943f33e0384",
+      "category": "Chair",
+      "points": "2048",
+      "selection_basis": "Preselected by category and file order before inference; Chair display selected by category",
+      "frozen_selection_role": "preselected_file_order",
+      "xyz_iou": "0.9461851159713968",
+      "normal_iou": "0.9395365931516992",
+      "delta_iou_pp": "-0.6648522819697522",
+      "xyz_accuracy": "0.96435546875",
+      "normal_accuracy": "0.95751953125",
+      "wrong_to_right": "13",
+      "right_to_wrong": "27",
+      "both_right": "1948",
+      "both_wrong": "60",
+      "image": "C05_Chair_comparison.png"
+    }
+  ]
+}
