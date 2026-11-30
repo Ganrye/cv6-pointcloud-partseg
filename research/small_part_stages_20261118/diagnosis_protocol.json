@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-18",
+  "kind": "post-hoc descriptive failure-stage audit",
+  "source": "F:\\cv lab\\research\\fixed_proposal_20261116",
+  "objects": 1867,
+  "scopes": [
+    "all",
+    "fit",
+    "tune",
+    "audit"
+  ],
+  "small_definition": "0 < GT sampled points / 2048 <= 0.05",
+  "wholly_missed_definition": "GT present and zero correctly predicted GT points initially; false positives elsewhere do not count as recognition",
+  "stage_codes": {
+    "0": "initially correct",
+    "1": "not_selected",
+    "2": "proposal_wrong",
+    "3": "correct_proposal_rejected",
+    "4": "recovered"
+  },
+  "thresholds": {
+    "error": -0.1,
+    "gain": -0.24
+  },
+  "no_training": true,
+  "no_threshold_tuning": true,
+  "interpretation": "all = descriptive only, fit/tune/audit reported separately; audit already inspected in previous study; no new independent test",
+  "replacement_sampling": {
+    "method": "sha256-mt19937-choice-replacement-v1",
+    "seed": 42,
+    "npoints": 2048,
+    "replace": true
+  },
+  "source_input_hashes": {
+    "cache\\manifest.json": "fba4dd75a5da9709057d4226ebfbf0d694e9635d01495308c9c53b56607eddb4",
+    "fitted_gates.npz": "5c1494c8c0236ce902375988b235a05fd4752d87b240f78f81e596523884075c",
+    "chosen_thresholds.json": "5c6f77bf92cbb85d26b605328ea6638b8a8ad0fce02aa7a5540e86aec8dbd437",
+    "protocol.json": "afcff3534661efab1b0bf8182cd0483d2f87caece2e7eec78615a45a2ad0432a"
+  }
+}

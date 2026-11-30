@@ -1,0 +1,217 @@
+{
+  "30": {
+    "sampled_points": {
+      "min": 47.0,
+      "q25": 99.5,
+      "median": 131.0,
+      "q75": 165.5,
+      "max": 303.0
+    },
+    "unique_sampled_positions": {
+      "min": 37.0,
+      "q25": 71.0,
+      "median": 90.0,
+      "q75": 116.0,
+      "max": 216.0
+    },
+    "raw_points": {
+      "min": 65.0,
+      "q25": 136.0,
+      "median": 165.0,
+      "q75": 218.0,
+      "max": 401.0
+    },
+    "iou": {
+      "min": 0.0,
+      "q25": 0.43644678093043354,
+      "median": 0.6351351351351351,
+      "q75": 0.7101010101010101,
+      "max": 0.8838028169014085
+    },
+    "point_recall_per_object": {
+      "min": 0.0,
+      "q25": 0.5287566489361701,
+      "median": 0.7373737373737373,
+      "q75": 0.8086039567002613,
+      "max": 0.9767441860465116
+    },
+    "point_precision_per_object_predicted_only": {
+      "min": 0.3870967741935484,
+      "q25": 0.7142857142857143,
+      "median": 0.8543046357615894,
+      "q75": 0.9240506329113924,
+      "max": 1.0
+    },
+    "completely_unpredicted": 2,
+    "iou_below_60": 21,
+    "fp_greater_than_fn_objects": 13,
+    "pooled_fn": 2213,
+    "pooled_fp": 1124,
+    "fraction_lost_to_body": {
+      "min": 0.0,
+      "q25": 0.17568058076225046,
+      "median": 0.26262626262626265,
+      "q75": 0.45870535714285715,
+      "max": 1.0
+    },
+    "lost_to_body_thresholds": {
+      "0.1": 43,
+      "0.25": 27,
+      "0.5": 11,
+      "0.75": 3,
+      "1.0": 2
+    },
+    "body_iou_at_least_80_while_part_iou_below_60": 6,
+    "body_fp_share_of_part_predictions": 0.1567703952901598,
+    "body_share_of_part_false_positives": 0.8291814946619217,
+    "body_fp_exceeds_part_to_body_objects": 13,
+    "sample_size_groups": [
+      {
+        "group": "at_or_below_median",
+        "cutoff": 131.0,
+        "objects": 26,
+        "mean_iou": 0.531533968771687,
+        "mean_fraction_to_body": 0.33263473905392577
+      },
+      {
+        "group": "above_median",
+        "cutoff": 131.0,
+        "objects": 25,
+        "mean_iou": 0.6104593677868888,
+        "mean_fraction_to_body": 0.29101452306008124
+      }
+    ]
+  },
+  "31": {
+    "sampled_points": {
+      "min": 15.0,
+      "q25": 29.5,
+      "median": 39.0,
+      "q75": 53.5,
+      "max": 173.0
+    },
+    "unique_sampled_positions": {
+      "min": 11.0,
+      "q25": 20.0,
+      "median": 27.0,
+      "q75": 37.0,
+      "max": 122.0
+    },
+    "raw_points": {
+      "min": 16.0,
+      "q25": 40.5,
+      "median": 52.0,
+      "q75": 70.0,
+      "max": 234.0
+    },
+    "iou": {
+      "min": 0.0,
+      "q25": 0.358128078817734,
+      "median": 0.5957446808510638,
+      "q75": 0.7475490196078431,
+      "max": 0.8974358974358975
+    },
+    "point_recall_per_object": {
+      "min": 0.0,
+      "q25": 0.716267942583732,
+      "median": 0.9122807017543859,
+      "q75": 1.0,
+      "max": 1.0
+    },
+    "point_precision_per_object_predicted_only": {
+      "min": 0.0,
+      "q25": 0.5714285714285714,
+      "median": 0.7523404255319148,
+      "q75": 0.8837209302325582,
+      "max": 1.0
+    },
+    "completely_unpredicted": 3,
+    "iou_below_60": 26,
+    "fp_greater_than_fn_objects": 34,
+    "pooled_fn": 623,
+    "pooled_fp": 897,
+    "fraction_lost_to_body": {
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.03571428571428571,
+      "q75": 0.2727272727272727,
+      "max": 1.0
+    },
+    "lost_to_body_thresholds": {
+      "0.1": 21,
+      "0.25": 16,
+      "0.5": 8,
+      "0.75": 5,
+      "1.0": 3
+    },
+    "body_iou_at_least_80_while_part_iou_below_60": 10,
+    "body_fp_share_of_part_predictions": 0.29135993800852383,
+    "body_share_of_part_false_positives": 0.8383500557413601,
+    "body_fp_exceeds_part_to_body_objects": 34,
+    "sample_size_groups": [
+      {
+        "group": "at_or_below_median",
+        "cutoff": 39.0,
+        "objects": 26,
+        "mean_iou": 0.522558120505536,
+        "mean_fraction_to_body": 0.17742882547259203
+      },
+      {
+        "group": "above_median",
+        "cutoff": 39.0,
+        "objects": 25,
+        "mean_iou": 0.593813398717348,
+        "mean_fraction_to_body": 0.22033063169487704
+      }
+    ]
+  },
+  "35": {
+    "sampled_points": {
+      "min": 975.0,
+      "q25": 1241.5,
+      "median": 1373.0,
+      "q75": 1542.5,
+      "max": 1820.0
+    },
+    "unique_sampled_positions": {
+      "min": 669.0,
+      "q25": 888.5,
+      "median": 963.0,
+      "q75": 1089.5,
+      "max": 1288.0
+    },
+    "raw_points": {
+      "min": 1295.0,
+      "q25": 1686.0,
+      "median": 1846.0,
+      "q75": 2046.5,
+      "max": 2489.0
+    },
+    "iou": {
+      "min": 0.6294117647058823,
+      "q25": 0.7648109282617787,
+      "median": 0.8098939929328622,
+      "q75": 0.8365738480803107,
+      "max": 0.9121920404295641
+    },
+    "point_recall_per_object": {
+      "min": 0.6941715782580222,
+      "q25": 0.8546187498025837,
+      "median": 0.8860103626943006,
+      "q75": 0.9260603224150991,
+      "max": 0.9755700325732899
+    },
+    "point_precision_per_object_predicted_only": {
+      "min": 0.7921225382932167,
+      "q25": 0.8691338618552944,
+      "median": 0.9089108910891089,
+      "q75": 0.9385975811795891,
+      "max": 0.9797449362340586
+    },
+    "completely_unpredicted": 0,
+    "iou_below_60": 0,
+    "fp_greater_than_fn_objects": 20,
+    "pooled_fn": 9009,
+    "pooled_fp": 6737
+  }
+}

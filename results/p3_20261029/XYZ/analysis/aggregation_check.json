@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "objects": 2874,
+  "points": 5885952,
+  "instance_miou": 0.8280259070291304,
+  "class_miou": 0.7758317871319547,
+  "accuracy": 0.9302160466140397
+}

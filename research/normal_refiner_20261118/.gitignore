@@ -1,0 +1,6 @@
+feature_cache/
+pilot_cache/
+predictions/
+__pycache__/
+models/*/last.pth
+*.log

@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "independent_confusion_matrix_summary_rows": 38,
+  "independent_object_policy_rows_checked": 58356,
+  "development_checkpoint_selection_verified": true,
+  "source_backbone_unchanged": true,
+  "head_checkpoints_match_pretest_lock": true,
+  "old_and_new_proposal_complementarity_conserved": true,
+  "candidate_masks_unchanged": true,
+  "no_changes_outside_candidates": true,
+  "all_predictions_legal": true,
+  "known_XYZ_audit_reproduced": true
+}

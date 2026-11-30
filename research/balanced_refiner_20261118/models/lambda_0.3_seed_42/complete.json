@@ -1,0 +1,13 @@
+{
+  "name": "lambda_0.3_seed_42",
+  "coefficient": 0.3,
+  "seed": 42,
+  "reused": false,
+  "checkpoint": "models\\lambda_0.3_seed_42\\final_epoch.pth",
+  "sha256": "2c9384fec03b8d6b2c1d9cf650ae70d7038e1b29eedfbb737ebe99f7d84f4438",
+  "protocol_sha256": "6c1febb626300c000ecab95ee5779de5d3e180f8c3e0030cd200ba1dfc001058",
+  "parameters": 25490,
+  "epoch": 24,
+  "elapsed": 512.6145266000021,
+  "peak_gpu_gb": 0.354018304
+}

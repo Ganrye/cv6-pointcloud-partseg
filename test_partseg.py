@@ -26,6 +26,8 @@ def parse_args(argv=None):
     parser.add_argument('--eval_seed', type=int, default=None, help='explicit value > checkpoint seed > 42')
     parser.add_argument('--num_workers', type=int, default=4, help='DataLoader workers; 0 disables multiprocessing')
     parser.add_argument('--vis_samples', type=int, default=16, help='number of preselected real objects to visualize; 0 disables pointcloud exports')
+    parser.add_argument('--save_all_predictions', action='store_true',
+                        help='save every sampled cloud/GT/prediction for paired P3 analysis; independent of --vis_samples')
     return parser.parse_args(argv)
 
 
@@ -61,7 +63,7 @@ def main(args):
                    'epoch_zero_based': checkpoint.get('epoch'), 'selection_split': checkpoint.get('selection_split'),
                    'logging_run_id': checkpoint.get('logging_run_id')},
                    legacy_checkpoint=legacy, data=dataset.split_summary, eval_sampling=dataset.eval_sampling,
-                   visual_selection='file-order round robin by object category, selected before inference')
+                   visual_selection='preselected file-order round robin, plus post-evaluation worst/lower-median shape IoU per category when vis_samples > 0')
         log('PARAMETER %s', json.dumps(vars(args)))
         log('TEST_SAMPLING %s', json.dumps(dataset.eval_sampling))
         module = importlib.import_module(model_name)
@@ -70,7 +72,9 @@ def main(args):
         model.load_state_dict(checkpoint['model_state_dict'])
         criterion = module.get_loss().to(device)
         loader = torch.utils.data.DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers)
-        summary, categories, shapes, samples = evaluate(model, criterion, loader, device, args.eval_seed, args.num_votes, args.vis_samples)
+        summary, categories, shapes, samples = evaluate(
+            model, criterion, loader, device, args.eval_seed, args.num_votes, args.vis_samples, analysis=True,
+            prediction_dir=run.directory / 'all_predictions' if args.save_all_predictions else None)
         summary.update(independent_protocol=not legacy, checkpoint_sha256=run.config['checkpoint']['sha256'],
                        checkpoint_epoch=(checkpoint['epoch'] + 1) if 'epoch' in checkpoint else None,
                        eval_sampling=dataset.eval_sampling)

@@ -1,0 +1,16 @@
+{
+  "all_passed": true,
+  "source_objects": 1867,
+  "audit_policy_traces_exactly_matched": 736,
+  "part_rows": 13158,
+  "object_rows": 3734,
+  "point_stage_conservation": true,
+  "correction_harm_conservation": true,
+  "false_positive_conservation": true,
+  "frozen_source_inputs": {
+    "cache\\manifest.json": "fba4dd75a5da9709057d4226ebfbf0d694e9635d01495308c9c53b56607eddb4",
+    "fitted_gates.npz": "5c1494c8c0236ce902375988b235a05fd4752d87b240f78f81e596523884075c",
+    "chosen_thresholds.json": "5c6f77bf92cbb85d26b605328ea6638b8a8ad0fce02aa7a5540e86aec8dbd437",
+    "protocol.json": "afcff3534661efab1b0bf8182cd0483d2f87caece2e7eec78615a45a2ad0432a"
+  }
+}

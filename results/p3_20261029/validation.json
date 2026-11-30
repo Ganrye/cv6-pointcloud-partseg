@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-29",
+  "tests": 20,
+  "passed": 20,
+  "skipped": 0,
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "test_log_sha256": "471152a49453267781f1e80d4d4c3dd63fb400e6810d63448fbe5b6477aa60b1",
+  "checks": [
+    "all prediction points and GT exactly aligned",
+    "per-object IoU recomputed from arrays",
+    "per-object and per-category aggregation",
+    "confusion matrix totals and accuracy",
+    "point-transition totals and accuracy difference",
+    "P2 reference checkpoint hashes and sampling",
+    "GPU pause/resume behavior"
+  ]
+}

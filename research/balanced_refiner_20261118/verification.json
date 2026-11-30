@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "summary_rows": 21,
+  "category_rows": 336,
+  "object_rows_checked": 33187,
+  "part_rows_checked": 116319,
+  "independent_confusion_matrix_metrics": true,
+  "source_backbone_unchanged": true,
+  "all_model_and_code_hashes_match": true,
+  "development_only_coefficient_selection": true,
+  "replication_rule_verified": true,
+  "split_ids_disjoint": true,
+  "all_predictions_legal": true,
+  "candidate_selection_and_confidence_rule_verified": true,
+  "no_changes_outside_candidates": true,
+  "all_reused_B_baselines_reproduced": true
+}

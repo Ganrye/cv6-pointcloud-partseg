@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-16",
+  "scope": "surviving historical test aggregates and present source; no new inference",
+  "inputs": {
+    "STATUS.md": {
+      "sha256": "268853000911dbf59b396d20d37f0bfb4e02f6795cbdd0e7abf9ae4231157539",
+      "bytes": 9095
+    },
+    "xhb/train_partseg_unc.py": {
+      "sha256": "e4b6118351a21a655bf3cfd932265f3a29be04f4127c10a40986d9c8ce3f2575",
+      "bytes": 24627
+    },
+    "xhb/refine_head.py": {
+      "sha256": "b8afaf33ce4c7e85929e510f9f81fd562bb2547d35b078903e0b6d71ee6e3715",
+      "bytes": 6763
+    },
+    "xhb/analyze_refine_changes.py": {
+      "sha256": "fa489f0d4b2ab722bb6764caad7c6aabcc3a2447763bae9a851ca43ce1db7ab9",
+      "bytes": 8744
+    },
+    "xhb/eval_refine_test.py": {
+      "sha256": "a1d87566b4cad5e1b75445d2326cee21ce1c41eece190a2c420af596357dd8e9",
+      "bytes": 8951
+    },
+    "xhb/patch_refine.py": {
+      "sha256": "864acd6bfeb1dd98881869b736b2585adbc58c177c4934914377eef455a30f2c",
+      "bytes": 3316
+    },
+    "viz_msg_baseline/analyze_refine_changes.out": {
+      "sha256": "809f699df9b6761039c683deac79c090f98acd3ba7857b4df914cb6619a85ea2",
+      "bytes": 13824
+    },
+    "viz_msg_baseline/s_bands_outside_topk.out": {
+      "sha256": "be1fa4ee50969b079174698eb5d5b0bec6eeb08d8373e8a9dc90a2fe942f0329",
+      "bytes": 5238
+    },
+    "viz_msg_baseline/test_first_vs_refine.tsv": {
+      "sha256": "450148393f8f6bb209a7ebfe89ee16715da0b6e32bbd6aba0f143502069433d1",
+      "bytes": 620
+    },
+    "viz_msg_baseline/uncertainty_quality_msg_unc_bce.tsv": {
+      "sha256": "99e1e1a1148e7ae4cefc84202f4d461e6a5b2702422ebf307705afd4372c6633",
+      "bytes": 1714
+    },
+    "viz_msg_baseline/lambda_sweep.tsv": {
+      "sha256": "43208896845c706c32db8449dc0ce774dd3d02b8dcf651547bd9cf16fe4ee8cf",
+      "bytes": 2018
+    }
+  },
+  "checks": [
+    "global transition partition",
+    "changed = w2r + r2w + changed w2w",
+    "16 category sums match global",
+    "separate selection log denominators",
+    "all source anchors located"
+  ],
+  "runs": [
+    {
+      "run": "old_top_s_refine",
+      "split": "historical_test",
+      "evaluation": "forced_overwrite_top10",
+      "all_points": 5885952,
+      "first_wrong": 332935,
+      "selected": 586296,
+      "selected_wrong": 167155,
+      "selected_correct": 419141,
+      "changed": 61561,
+      "wrong_to_right": 31692,
+      "right_to_wrong": 27501,
+      "wrong_to_wrong_changed": 2368,
+      "wrong_to_wrong_all": 135463,
+      "right_to_right": 391640,
+      "net_fixed": 4191,
+      "selected_error_pct": 28.51034289846767,
+      "error_coverage_pct": 50.20649676363254,
+      "selected_wrong_repaired_pct": 18.959648230684095,
+      "selected_correct_harmed_pct": 6.561276515540117,
+      "beneficial_share_of_changes_pct": 51.48064521369049,
+      "harm_cancels_fix_pct": 86.77584248390761,
+      "net_point_accuracy_pp": 0.07120343489039666,
+      "gt_oracle_gate_point_accuracy_upper_bound_pp": 0.5384345641962421,
+      "actual_gate_metrics_available": false
+    },
+    {
+      "run": "union_wrong_s_refine",
+      "split": "historical_test",
+      "evaluation": "forced_overwrite_top10",
+      "all_points": 5885952,
+      "first_wrong": 330087,
+      "selected": 586296,
+      "selected_wrong": 167961,
+      "selected_correct": 418335,
+      "changed": 248791,
+      "wrong_to_right": 79491,
+      "right_to_wrong": 161205,
+      "wrong_to_wrong_changed": 8095,
+      "wrong_to_wrong_all": 88470,
+      "right_to_right": 257130,
+      "net_fixed": -81714,
+      "selected_error_pct": 28.647816120185027,
+      "error_coverage_pct": 50.88385789201029,
+      "selected_wrong_repaired_pct": 47.32705806705128,
+      "selected_correct_harmed_pct": 38.534906235433326,
+      "beneficial_share_of_changes_pct": 31.950914623117395,
+      "harm_cancels_fix_pct": 202.79654300486848,
+      "net_point_accuracy_pp": -1.3882885895093946,
+      "gt_oracle_gate_point_accuracy_upper_bound_pp": 1.3505206974164927,
+      "actual_gate_metrics_available": false
+    }
+  ]
+}

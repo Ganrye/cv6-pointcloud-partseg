@@ -1,0 +1,85 @@
+{
+  "objects": 14,
+  "unique_strap_points": 2106,
+  "comparable_objects": 12,
+  "correct_points_higher_objects": 11,
+  "wrong_points_closer_to_body_objects": 12,
+  "correct_strap_height_median": 0.7848894000053406,
+  "wrong_strap_height_median": 0.32731011509895325,
+  "lower_half": {
+    "points": 1006,
+    "correct": 157,
+    "recall": 0.15606361829025844
+  },
+  "upper_half": {
+    "points": 1100,
+    "correct": 672,
+    "recall": 0.610909090909091
+  },
+  "below_body_top95": {
+    "points": 645,
+    "correct": 93,
+    "recall": 0.14418604651162792
+  },
+  "above_body_top95": {
+    "points": 1461,
+    "correct": 736,
+    "recall": 0.5037645448323066
+  },
+  "upper_recall_greater_objects": 11,
+  "upper_recall_equal_objects": 2,
+  "visual_pose_exception": "02773838/5161d9adede671d6edc32c5c9ec9f827",
+  "upright_only_sensitivity": {
+    "objects": 13,
+    "lower_half": {
+      "points": 853,
+      "correct": 64,
+      "recall": 0.07502930832356389
+    },
+    "upper_half": {
+      "points": 1039,
+      "correct": 672,
+      "recall": 0.6467757459095284
+    },
+    "below_body_top95": {
+      "points": 431,
+      "correct": 0,
+      "recall": 0.0
+    },
+    "above_body_top95": {
+      "points": 1461,
+      "correct": 736,
+      "recall": 0.5037645448323066
+    }
+  },
+  "height_quarters": [
+    {
+      "lower": 0,
+      "upper": 0.25,
+      "points": 634,
+      "correct": 99,
+      "recall": 0.15615141955835962
+    },
+    {
+      "lower": 0.25,
+      "upper": 0.5,
+      "points": 372,
+      "correct": 58,
+      "recall": 0.15591397849462366
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.75,
+      "points": 428,
+      "correct": 200,
+      "recall": 0.4672897196261682
+    },
+    {
+      "lower": 0.75,
+      "upper": 1,
+      "points": 672,
+      "correct": 472,
+      "recall": 0.7023809523809523
+    }
+  ]
+}

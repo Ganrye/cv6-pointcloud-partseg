@@ -1,0 +1,282 @@
+[
+  {
+    "object_id": "03636649/4c5a9be10106d239b0957d845ac33749",
+    "category": "Lamp",
+    "part": 26,
+    "reason": "C末轮相对XYZ的小部件改善例",
+    "file": "cases/raw_01_Lamp_Part26.png",
+    "policy": "raw",
+    "posthoc_selection": true,
+    "gt": 101,
+    "first_tp": 25,
+    "first_fp": 0,
+    "variants": {
+      "A": {
+        "tp": "62",
+        "fp": "0",
+        "iou": "0.6138613861386139",
+        "recovered": "37",
+        "harm": "0"
+      },
+      "B": {
+        "tp": "81",
+        "fp": "0",
+        "iou": "0.801980198019802",
+        "recovered": "56",
+        "harm": "0"
+      },
+      "C": {
+        "tp": "91",
+        "fp": "0",
+        "iou": "0.900990099009901",
+        "recovered": "66",
+        "harm": "0"
+      }
+    }
+  },
+  {
+    "object_id": "03636649/fa9a37d95fa8c6542beec56b24479ed1",
+    "category": "Lamp",
+    "part": 27,
+    "reason": "加入局部几何后更好的例子（B对A）",
+    "file": "cases/raw_02_Lamp_Part27.png",
+    "policy": "raw",
+    "posthoc_selection": true,
+    "gt": 29,
+    "first_tp": 29,
+    "first_fp": 0,
+    "variants": {
+      "A": {
+        "tp": "22",
+        "fp": "0",
+        "iou": "0.7586206896551724",
+        "recovered": "0",
+        "harm": "7"
+      },
+      "B": {
+        "tp": "29",
+        "fp": "0",
+        "iou": "1.0",
+        "recovered": "0",
+        "harm": "0"
+      },
+      "C": {
+        "tp": "29",
+        "fp": "0",
+        "iou": "1.0",
+        "recovered": "0",
+        "harm": "0"
+      }
+    }
+  },
+  {
+    "object_id": "03790512/89aa8433ae3b9a197395d58407f193ba",
+    "category": "Motorbike",
+    "part": 30,
+    "reason": "加入部件查询后更好的例子（C对B）",
+    "file": "cases/raw_03_Motorbike_Part30.png",
+    "policy": "raw",
+    "posthoc_selection": true,
+    "gt": 78,
+    "first_tp": 28,
+    "first_fp": 14,
+    "variants": {
+      "A": {
+        "tp": "36",
+        "fp": "16",
+        "iou": "0.3829787234042553",
+        "recovered": "15",
+        "harm": "7"
+      },
+      "B": {
+        "tp": "35",
+        "fp": "19",
+        "iou": "0.36082474226804123",
+        "recovered": "13",
+        "harm": "6"
+      },
+      "C": {
+        "tp": "46",
+        "fp": "21",
+        "iou": "0.46464646464646464",
+        "recovered": "25",
+        "harm": "7"
+      }
+    }
+  },
+  {
+    "object_id": "03790512/81e1a6c5a4de9f8f7a1f4451e23d8e4d",
+    "category": "Motorbike",
+    "part": 31,
+    "reason": "原本整块漏检的小部件：实际恢复多少",
+    "file": "cases/raw_04_Motorbike_Part31.png",
+    "policy": "raw",
+    "posthoc_selection": true,
+    "gt": 50,
+    "first_tp": 0,
+    "first_fp": 0,
+    "variants": {
+      "A": {
+        "tp": "13",
+        "fp": "0",
+        "iou": "0.26",
+        "recovered": "13",
+        "harm": "0"
+      },
+      "B": {
+        "tp": "13",
+        "fp": "3",
+        "iou": "0.24528301886792453",
+        "recovered": "13",
+        "harm": "0"
+      },
+      "C": {
+        "tp": "13",
+        "fp": "5",
+        "iou": "0.23636363636363636",
+        "recovered": "13",
+        "harm": "0"
+      }
+    }
+  },
+  {
+    "object_id": "04379243/2892423e515ee379530176ce07cad21b",
+    "category": "Table",
+    "part": 48,
+    "reason": "小部件标签扩大：假阳性代价",
+    "file": "cases/raw_05_Table_Part48.png",
+    "policy": "raw",
+    "posthoc_selection": true,
+    "gt": 99,
+    "first_tp": 29,
+    "first_fp": 10,
+    "variants": {
+      "A": {
+        "tp": "68",
+        "fp": "113",
+        "iou": "0.32075471698113206",
+        "recovered": "39",
+        "harm": "0"
+      },
+      "B": {
+        "tp": "68",
+        "fp": "138",
+        "iou": "0.2869198312236287",
+        "recovered": "39",
+        "harm": "0"
+      },
+      "C": {
+        "tp": "68",
+        "fp": "119",
+        "iou": "0.3119266055045872",
+        "recovered": "39",
+        "harm": "0"
+      }
+    }
+  },
+  {
+    "object_id": "03261776/5fbad7dea0243acd464e3094da7d844a",
+    "category": "Earphone",
+    "part": 18,
+    "reason": "GT缺失部件标签被新增预测",
+    "file": "cases/raw_06_Earphone_Part18.png",
+    "policy": "raw",
+    "posthoc_selection": true,
+    "gt": 0,
+    "first_tp": 0,
+    "first_fp": 0,
+    "variants": {
+      "A": {
+        "tp": "0",
+        "fp": "133",
+        "iou": "0.0",
+        "recovered": "0",
+        "harm": "0"
+      },
+      "B": {
+        "tp": "0",
+        "fp": "99",
+        "iou": "0.0",
+        "recovered": "0",
+        "harm": "0"
+      },
+      "C": {
+        "tp": "0",
+        "fp": "172",
+        "iou": "0.0",
+        "recovered": "0",
+        "harm": "0"
+      }
+    }
+  },
+  {
+    "object_id": "03790512/68e8c73ec51aeaaeab548456bc75847f",
+    "category": "Motorbike",
+    "part": 34,
+    "reason": "C末轮相对XYZ的小部件改善例",
+    "file": "cases/confidence_01_Motorbike_Part34.png",
+    "policy": "confidence",
+    "posthoc_selection": true,
+    "gt": 34,
+    "first_tp": 4,
+    "first_fp": 0,
+    "variants": {
+      "A": {
+        "tp": "30",
+        "fp": "9",
+        "iou": "0.6976744186046512",
+        "recovered": "26",
+        "harm": "0"
+      },
+      "B": {
+        "tp": "29",
+        "fp": "9",
+        "iou": "0.6744186046511628",
+        "recovered": "25",
+        "harm": "0"
+      },
+      "C": {
+        "tp": "30",
+        "fp": "13",
+        "iou": "0.6382978723404256",
+        "recovered": "26",
+        "harm": "0"
+      }
+    }
+  },
+  {
+    "object_id": "03261776/5fbad7dea0243acd464e3094da7d844a",
+    "category": "Earphone",
+    "part": 18,
+    "reason": "GT缺失部件标签被新增预测",
+    "file": "cases/confidence_02_Earphone_Part18.png",
+    "policy": "confidence",
+    "posthoc_selection": true,
+    "gt": 0,
+    "first_tp": 0,
+    "first_fp": 0,
+    "variants": {
+      "A": {
+        "tp": "0",
+        "fp": "20",
+        "iou": "0.0",
+        "recovered": "0",
+        "harm": "0"
+      },
+      "B": {
+        "tp": "0",
+        "fp": "26",
+        "iou": "0.0",
+        "recovered": "0",
+        "harm": "0"
+      },
+      "C": {
+        "tp": "0",
+        "fp": "30",
+        "iou": "0.0",
+        "recovered": "0",
+        "harm": "0"
+      }
+    }
+  }
+]

@@ -1,0 +1,4 @@
+﻿source,split,top_pct,total_points,total_wrong,selected_points,selected_wrong,selected_correct,error_recall_pct,selected_error_pct,selected_correct_pct
+s_bands_outside_topk.out,historical_test,10,5885952,329151,589170,167858,421312,50.997262654526345,28.490588454945094,71.5094115450549
+s_bands_outside_topk.out,historical_test,20,5885952,329151,1178340,237451,940889,72.14044617819785,20.151314561162312,79.84868543883769
+s_bands_outside_topk.out,historical_test,30,5885952,329151,1767510,274012,1493498,83.2481140874553,15.50271285593858,84.49728714406142

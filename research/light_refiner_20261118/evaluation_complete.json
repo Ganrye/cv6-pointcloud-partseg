@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "head_selection_locked": true,
+  "protocol_sha256": "588f9b5c6a2a9ca280444a6f9ee6e950cbbdeba878e3e6f05d10d61b78ec35ee",
+  "locked_models_sha256": "21e7bafd38648a71e03cc42db8afb88d8a4f285d1d93afc34257838295d525a6",
+  "source_backbone_unchanged": true,
+  "split_ids_disjoint": true,
+  "summary_rows": 38,
+  "object_rows": 61598,
+  "part_rows": 215403,
+  "selected_variant": "A",
+  "fit_on_audit": false,
+  "fit_on_test": false
+}

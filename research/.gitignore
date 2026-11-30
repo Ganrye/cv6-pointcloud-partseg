@@ -1,0 +1,9 @@
+**/feature_cache/
+**/pilot_cache/
+**/cache/
+**/traces/
+**/diagnostic_traces/
+**/__pycache__/
+**/last.pth
+**/audit_traces/
+**/trace_audit/

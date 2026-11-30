@@ -1,0 +1,298 @@
+test_sampler_keeps_the_previous_epoch_order_and_generator_state (test_batch_resume.BatchOrderTests.test_sampler_keeps_the_previous_epoch_order_and_generator_state) ... ok
+RUN 20261101T054718926438Z_9d2755 (train) -> C:\Users\dx\AppData\Local\Temp\tmpe9drot7s\continuous\runs\20261101T054718926438Z_9d2755
+PARAMETER {"model": "pointnet_part_seg", "batch_size": 4, "epoch": 2, "learning_rate": 0.001, "gpu": "0", "optimizer": "Adam", "log_dir": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpe9drot7s\\continuous", "decay_rate": 0.0001, "npoint": 128, "normal": false, "step_size": 20, "lr_decay": 0.5, "eval_seed": 42, "seed": 17, "resume": false, "deterministic": true, "num_workers": 0, "checkpoint_steps": 1, "pause_file": null, "deadline_utc": null}
+SPLIT_PROTOCOL {"effective_counts": {"test": 2874, "train": 12105, "trainval": 13972, "val": 1867}, "membership_sha256": {"test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244", "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841", "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23"}, "policy": "test-val-train-priority-v1", "raw_counts": {"test": 2874, "train": 12137, "val": 1870}, "raw_overlaps": {"train/test": 23, "train/val": 9, "val/test": 3}, "removed_counts": {"test": 0, "train": 32, "val": 3}}
+VAL_SAMPLING {"method": "sha256-mt19937-choice-replacement-v1", "npoints": 128, "replace": true, "seed": 42}
+No existing model, starting training from scratch
+test_pause_after_first_batch_matches_uninterrupted_second_epoch (test_batch_resume.GPUBatchResumeTests.test_pause_after_first_batch_matches_uninterrupted_second_epoch) ...
+train:   0%|          | 0/3 [00:00<?, ?it/s]
+train:  33%|███▎      | 1/3 [00:01<00:02,  1.32s/it]
+train:  67%|██████▋   | 2/3 [00:01<00:00,  3.39it/s]
+train: 100%|██████████| 3/3 [00:01<00:00,  4.93it/s]
+train: 100%|██████████| 3/3 [00:01<00:00,  1.76it/s]
+
+val:   0%|          | 0/3 [00:00<?, ?it/s]
+val:  67%|██████▋   | 2/3 [00:00<00:00, 16.83it/s]
+val: 100%|██████████| 3/3 [00:00<00:00, 16.99it/s]
+Epoch 1/2 | train loss 3.854472 acc 0.09115 | val loss 3.858150 acc 0.29753 class mIoU 0.07438 instance mIoU 0.07438 | train 1.7s val 0.2s | best=True
+val category Airplane: IoU=0.07438151041666667 objects=12
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+
+train:   0%|          | 0/3 [00:00<?, ?it/s]
+train:  33%|███▎      | 1/3 [00:00<00:00,  7.62it/s]
+train:  67%|██████▋   | 2/3 [00:00<00:00,  7.89it/s]
+train: 100%|██████████| 3/3 [00:00<00:00,  7.41it/s]
+train: 100%|██████████| 3/3 [00:00<00:00,  7.62it/s]
+
+val:   0%|          | 0/3 [00:00<?, ?it/s]
+val: 100%|██████████| 3/3 [00:00<00:00, 129.45it/s]
+Epoch 2/2 | train loss 3.379637 acc 0.36003 | val loss 3.780881 acc 0.29753 class mIoU 0.07438 instance mIoU 0.07438 | train 0.4s val 0.0s | best=False
+val category Airplane: IoU=0.07438151041666667 objects=12
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+Best val Instance mIoU 0.074382 at epoch 1; figures: C:\Users\dx\AppData\Local\Temp\tmpe9drot7s\continuous\figures
+RUN 20261101T054724034376Z_32c836 (train) -> C:\Users\dx\AppData\Local\Temp\tmpe9drot7s\interrupted\runs\20261101T054724034376Z_32c836
+PARAMETER {"model": "pointnet_part_seg", "batch_size": 4, "epoch": 2, "learning_rate": 0.001, "gpu": "0", "optimizer": "Adam", "log_dir": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpe9drot7s\\interrupted", "decay_rate": 0.0001, "npoint": 128, "normal": false, "step_size": 20, "lr_decay": 0.5, "eval_seed": 42, "seed": 17, "resume": false, "deterministic": true, "num_workers": 0, "checkpoint_steps": 1, "pause_file": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpe9drot7s\\PAUSE", "deadline_utc": null}
+SPLIT_PROTOCOL {"effective_counts": {"test": 2874, "train": 12105, "trainval": 13972, "val": 1867}, "membership_sha256": {"test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244", "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841", "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23"}, "policy": "test-val-train-priority-v1", "raw_counts": {"test": 2874, "train": 12137, "val": 1870}, "raw_overlaps": {"train/test": 23, "train/val": 9, "val/test": 3}, "removed_counts": {"test": 0, "train": 32, "val": 3}}
+VAL_SAMPLING {"method": "sha256-mt19937-choice-replacement-v1", "npoints": 128, "replace": true, "seed": 42}
+No existing model, starting training from scratch
+
+PAUSED after epoch 1 batch 1/3; resume continues at the next batch
+train:   0%|          | 0/3 [00:00<?, ?it/s]
+train:   0%|          | 0/3 [00:00<?, ?it/s]
+RUN 20261101T054724817697Z_6e8b3b (train) -> C:\Users\dx\AppData\Local\Temp\tmpe9drot7s\interrupted\runs\20261101T054724817697Z_6e8b3b
+PARAMETER {"model": "pointnet_part_seg", "batch_size": 4, "epoch": 2, "learning_rate": 0.001, "gpu": "0", "optimizer": "Adam", "log_dir": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpe9drot7s\\interrupted", "decay_rate": 0.0001, "npoint": 128, "normal": false, "step_size": 20, "lr_decay": 0.5, "eval_seed": 42, "seed": 17, "resume": true, "deterministic": true, "num_workers": 0, "checkpoint_steps": 1, "pause_file": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpe9drot7s\\PAUSE", "deadline_utc": null}
+SPLIT_PROTOCOL {"effective_counts": {"test": 2874, "train": 12105, "trainval": 13972, "val": 1867}, "membership_sha256": {"test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244", "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841", "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23"}, "policy": "test-val-train-priority-v1", "raw_counts": {"test": 2874, "train": 12137, "val": 1870}, "raw_overlaps": {"train/test": 23, "train/val": 9, "val/test": 3}, "removed_counts": {"test": 0, "train": 32, "val": 3}}
+VAL_SAMPLING {"method": "sha256-mt19937-choice-replacement-v1", "npoints": 128, "replace": true, "seed": 42}
+Resume after 0 completed epochs; saved phase=train_batch
+
+train:  33%|███▎      | 1/3 [00:00<?, ?it/s]
+train:  67%|██████▋   | 2/3 [00:00<00:00,  7.32it/s]
+train: 100%|██████████| 3/3 [00:00<00:00,  7.53it/s]
+train: 100%|██████████| 3/3 [00:00<00:00,  7.43it/s]
+
+val:   0%|          | 0/3 [00:00<?, ?it/s]
+val: 100%|██████████| 3/3 [00:00<00:00, 68.69it/s]
+Epoch 1/2 | train loss 3.854472 acc 0.09115 | val loss 3.858150 acc 0.29753 class mIoU 0.07438 instance mIoU 0.07438 | train 0.3s val 0.0s | best=True
+val category Airplane: IoU=0.07438151041666667 objects=12
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+
+train:   0%|          | 0/3 [00:00<?, ?it/s]
+train:  33%|███▎      | 1/3 [00:00<00:00,  6.99it/s]
+train:  67%|██████▋   | 2/3 [00:00<00:00,  6.68it/s]
+train: 100%|██████████| 3/3 [00:00<00:00,  7.31it/s]
+train: 100%|██████████| 3/3 [00:00<00:00,  6.99it/s]
+
+val:   0%|          | 0/3 [00:00<?, ?it/s]
+val: 100%|██████████| 3/3 [00:00<00:00, 106.77it/s]
+Epoch 2/2 | train loss 3.379637 acc 0.36003 | val loss 3.780881 acc 0.29753 class mIoU 0.07438 instance mIoU 0.07438 | train 0.4s val 0.0s | best=False
+val category Airplane: IoU=0.07438151041666667 objects=12
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+Best val Instance mIoU 0.074382 at epoch 1; figures: C:\Users\dx\AppData\Local\Temp\tmpe9drot7s\interrupted\figures
+ok
+test_disjoint_membership_and_fixed_xyz_normal_samples (test_data_protocol.DataProtocolTests.test_disjoint_membership_and_fixed_xyz_normal_samples) ... ok
+test_csv_schema_mismatch_does_not_corrupt_existing_records (test_experiment_records.ExperimentRecordsTests.test_csv_schema_mismatch_does_not_corrupt_existing_records) ... ok
+RUN 20261101T054727731583Z_c208a6 (train) -> C:\Users\dx\AppData\Local\Temp\tmppciiz7t2\runs\20261101T054727731583Z_c208a6
+test_epoch_records_and_session_curves_are_written (test_experiment_records.ExperimentRecordsTests.test_epoch_records_and_session_curves_are_written) ... ok
+test_evaluation_is_repeatable_and_restores_training_rng (test_experiment_records.ExperimentRecordsTests.test_evaluation_is_repeatable_and_restores_training_rng) ...
+test:   0%|          | 0/2 [00:00<?, ?it/s]
+test: 100%|██████████| 2/2 [00:00<00:00, 159.63it/s]
+
+test:   0%|          | 0/2 [00:00<?, ?it/s]
+test: 100%|██████████| 2/2 [00:00<00:00, 1681.42it/s]
+ok
+test_exports_contain_actual_predictions_and_valid_json (test_experiment_records.ExperimentRecordsTests.test_exports_contain_actual_predictions_and_valid_json) ...
+test:   0%|          | 0/1 [00:00<?, ?it/s]
+test: 100%|██████████| 1/1 [00:00<00:00, 39.70it/s]
+RUN 20261101T054728753150Z_66cf39 (test) -> C:\Users\dx\AppData\Local\Temp\tmp1lqoz2g0\evaluations\20261101T054728753150Z_66cf39
+ok
+test_metrics_follow_object_category_and_handle_absent_parts (test_experiment_records.ExperimentRecordsTests.test_metrics_follow_object_category_and_handle_absent_parts) ... ok
+RUN 20261101T054729297887Z_07073e (train) -> C:\Users\dx\AppData\Local\Temp\tmpr7lri54g\runs\20261101T054729297887Z_07073e
+RUN 20261101T054729382231Z_3ad683 (train) -> C:\Users\dx\AppData\Local\Temp\tmpr7lri54g\runs\20261101T054729382231Z_3ad683
+Run failed
+Traceback (most recent call last):
+  File "F:\cv lab\github-review\cv6-pointcloud-partseg\tests\test_experiment_records.py", line 82, in test_sessions_do_not_overwrite_configs_and_failures_are_recorded
+    raise RuntimeError('probe failure')
+RuntimeError: probe failure
+test_sessions_do_not_overwrite_configs_and_failures_are_recorded (test_experiment_records.ExperimentRecordsTests.test_sessions_do_not_overwrite_configs_and_failures_are_recorded) ... ok
+test_local_routes (test_gallery.GalleryTests.test_local_routes) ... ok
+RUN 20261101T054730059207Z_07de8e (train) -> C:\Users\dx\AppData\Local\Temp\tmpz7hynjzp\continuous\runs\20261101T054730059207Z_07de8e
+PARAMETER {"model": "pointnet_part_seg", "batch_size": 4, "epoch": 2, "learning_rate": 0.001, "gpu": "0", "optimizer": "Adam", "log_dir": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpz7hynjzp\\continuous", "decay_rate": 0.0001, "npoint": 128, "normal": false, "step_size": 20, "lr_decay": 0.5, "eval_seed": 42, "seed": 17, "resume": false, "deterministic": true, "num_workers": 0, "checkpoint_steps": 0, "pause_file": null, "deadline_utc": null}
+SPLIT_PROTOCOL {"effective_counts": {"test": 2874, "train": 12105, "trainval": 13972, "val": 1867}, "membership_sha256": {"test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244", "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841", "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23"}, "policy": "test-val-train-priority-v1", "raw_counts": {"test": 2874, "train": 12137, "val": 1870}, "raw_overlaps": {"train/test": 23, "train/val": 9, "val/test": 3}, "removed_counts": {"test": 0, "train": 32, "val": 3}}
+VAL_SAMPLING {"method": "sha256-mt19937-choice-replacement-v1", "npoints": 128, "replace": true, "seed": 42}
+No existing model, starting training from scratch
+test_real_pointnet_continuous_and_resumed_next_epoch_match (test_gpu_resume.GPUResumeTests.test_real_pointnet_continuous_and_resumed_next_epoch_match) ...
+train:   0%|          | 0/2 [00:00<?, ?it/s]
+train: 100%|██████████| 2/2 [00:00<00:00, 28.25it/s]
+
+val:   0%|          | 0/2 [00:00<?, ?it/s]
+val: 100%|██████████| 2/2 [00:00<00:00, 57.91it/s]
+Epoch 1/2 | train loss 3.976251 acc 0.04395 | val loss 3.895557 acc 0.09082 class mIoU 0.02271 instance mIoU 0.02271 | train 0.1s val 0.0s | best=True
+val category Airplane: IoU=0.022705078125 objects=8
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+
+train:   0%|          | 0/2 [00:00<?, ?it/s]
+train: 100%|██████████| 2/2 [00:00<00:00, 51.82it/s]
+
+val:   0%|          | 0/2 [00:00<?, ?it/s]
+val: 100%|██████████| 2/2 [00:00<00:00, 159.35it/s]
+Epoch 2/2 | train loss 3.684090 acc 0.16504 | val loss 3.895147 acc 0.09082 class mIoU 0.02271 instance mIoU 0.02271 | train 0.0s val 0.0s | best=False
+val category Airplane: IoU=0.022705078125 objects=8
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+Best val Instance mIoU 0.022705 at epoch 1; figures: C:\Users\dx\AppData\Local\Temp\tmpz7hynjzp\continuous\figures
+RUN 20261101T054732005413Z_257045 (train) -> C:\Users\dx\AppData\Local\Temp\tmpz7hynjzp\interrupted\runs\20261101T054732005413Z_257045
+PARAMETER {"model": "pointnet_part_seg", "batch_size": 4, "epoch": 1, "learning_rate": 0.001, "gpu": "0", "optimizer": "Adam", "log_dir": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpz7hynjzp\\interrupted", "decay_rate": 0.0001, "npoint": 128, "normal": false, "step_size": 20, "lr_decay": 0.5, "eval_seed": 42, "seed": 17, "resume": false, "deterministic": true, "num_workers": 0, "checkpoint_steps": 0, "pause_file": null, "deadline_utc": null}
+SPLIT_PROTOCOL {"effective_counts": {"test": 2874, "train": 12105, "trainval": 13972, "val": 1867}, "membership_sha256": {"test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244", "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841", "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23"}, "policy": "test-val-train-priority-v1", "raw_counts": {"test": 2874, "train": 12137, "val": 1870}, "raw_overlaps": {"train/test": 23, "train/val": 9, "val/test": 3}, "removed_counts": {"test": 0, "train": 32, "val": 3}}
+VAL_SAMPLING {"method": "sha256-mt19937-choice-replacement-v1", "npoints": 128, "replace": true, "seed": 42}
+No existing model, starting training from scratch
+
+train:   0%|          | 0/2 [00:00<?, ?it/s]
+train: 100%|██████████| 2/2 [00:00<00:00, 33.71it/s]
+
+val:   0%|          | 0/2 [00:00<?, ?it/s]
+val: 100%|██████████| 2/2 [00:00<00:00, 63.78it/s]
+Epoch 1/1 | train loss 3.976251 acc 0.04395 | val loss 3.895557 acc 0.09082 class mIoU 0.02271 instance mIoU 0.02271 | train 0.1s val 0.0s | best=True
+val category Airplane: IoU=0.022705078125 objects=8
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+Best val Instance mIoU 0.022705 at epoch 1; figures: C:\Users\dx\AppData\Local\Temp\tmpz7hynjzp\interrupted\figures
+RUN 20261101T054733425556Z_d74ce0 (train) -> C:\Users\dx\AppData\Local\Temp\tmpz7hynjzp\interrupted\runs\20261101T054733425556Z_d74ce0
+PARAMETER {"model": "pointnet_part_seg", "batch_size": 4, "epoch": 2, "learning_rate": 0.001, "gpu": "0", "optimizer": "Adam", "log_dir": "C:\\Users\\dx\\AppData\\Local\\Temp\\tmpz7hynjzp\\interrupted", "decay_rate": 0.0001, "npoint": 128, "normal": false, "step_size": 20, "lr_decay": 0.5, "eval_seed": 42, "seed": 17, "resume": true, "deterministic": true, "num_workers": 0, "checkpoint_steps": 0, "pause_file": null, "deadline_utc": null}
+SPLIT_PROTOCOL {"effective_counts": {"test": 2874, "train": 12105, "trainval": 13972, "val": 1867}, "membership_sha256": {"test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244", "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841", "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23"}, "policy": "test-val-train-priority-v1", "raw_counts": {"test": 2874, "train": 12137, "val": 1870}, "raw_overlaps": {"train/test": 23, "train/val": 9, "val/test": 3}, "removed_counts": {"test": 0, "train": 32, "val": 3}}
+VAL_SAMPLING {"method": "sha256-mt19937-choice-replacement-v1", "npoints": 128, "replace": true, "seed": 42}
+Resume after 1 completed epochs; saved phase=epoch_end
+
+train:   0%|          | 0/2 [00:00<?, ?it/s]
+train: 100%|██████████| 2/2 [00:00<00:00, 32.56it/s]
+
+val:   0%|          | 0/2 [00:00<?, ?it/s]
+val: 100%|██████████| 2/2 [00:00<00:00, 60.31it/s]
+Epoch 2/2 | train loss 3.684090 acc 0.16504 | val loss 3.895147 acc 0.09082 class mIoU 0.02271 instance mIoU 0.02271 | train 0.1s val 0.0s | best=False
+val category Airplane: IoU=0.022705078125 objects=8
+val category Bag: IoU=None objects=0
+val category Cap: IoU=None objects=0
+val category Car: IoU=None objects=0
+val category Chair: IoU=None objects=0
+val category Earphone: IoU=None objects=0
+val category Guitar: IoU=None objects=0
+val category Knife: IoU=None objects=0
+val category Lamp: IoU=None objects=0
+val category Laptop: IoU=None objects=0
+val category Motorbike: IoU=None objects=0
+val category Mug: IoU=None objects=0
+val category Pistol: IoU=None objects=0
+val category Rocket: IoU=None objects=0
+val category Skateboard: IoU=None objects=0
+val category Table: IoU=None objects=0
+Best val Instance mIoU 0.022705 at epoch 1; figures: C:\Users\dx\AppData\Local\Temp\tmpz7hynjzp\interrupted\figures
+ok
+test_class_and_instance_have_different_weights (test_p3_analysis.P3Tests.test_class_and_instance_have_different_weights) ... ok
+test_full_analysis_exports_and_aggregation_guard (test_p3_analysis.P3Tests.test_full_analysis_exports_and_aggregation_guard) ...
+test:   0%|          | 0/1 [00:00<?, ?it/s]
+test: 100%|██████████| 1/1 [00:00<00:00, 377.59it/s]
+RUN 20261101T054734941155Z_9c6d72 (test) -> C:\Users\dx\AppData\Local\Temp\tmp6uv89c7e\evaluations\20261101T054734941155Z_9c6d72
+ok
+test_hand_calculation_and_absent_parts (test_p3_analysis.P3Tests.test_hand_calculation_and_absent_parts) ... ok
+test_no_visualization_still_exports_statistics (test_p3_analysis.P3Tests.test_no_visualization_still_exports_statistics) ...
+test:   0%|          | 0/2 [00:00<?, ?it/s]
+test: 100%|██████████| 2/2 [00:00<00:00, 1302.17it/s]
+ok
+test_part_size_diagnostics_excludes_absent_gt (test_p3_analysis.P3Tests.test_part_size_diagnostics_excludes_absent_gt) ... ok
+test_four_disjoint_point_transitions (test_paired_evaluation.PairedTests.test_four_disjoint_point_transitions) ... ok
+RUN 20261101T054736158106Z_05801e (test) -> C:\Users\dx\AppData\Local\Temp\tmpbc1n2k1c\evaluations\20261101T054736158106Z_05801e
+test_prediction_export_and_alignment_guard (test_paired_evaluation.PairedTests.test_prediction_export_and_alignment_guard) ...
+test:   0%|          | 0/1 [00:00<?, ?it/s]
+test: 100%|██████████| 1/1 [00:00<00:00, 43.50it/s]
+RUN 20261101T054736620284Z_b23664 (test) -> C:\Users\dx\AppData\Local\Temp\tmpbc1n2k1c\evaluations\20261101T054736620284Z_b23664
+
+test:   0%|          | 0/1 [00:00<?, ?it/s]
+test: 100%|██████████| 1/1 [00:00<00:00, 218.18it/s]
+ok
+test_duplicates_are_rejected (test_part_levels.PartLevelTests.test_duplicates_are_rejected) ... ok
+test_present_and_all_object_means_can_move_in_opposite_directions (test_part_levels.PartLevelTests.test_present_and_all_object_means_can_move_in_opposite_directions) ... ok
+test_unobserved_parts_stay_missing_and_gt_mismatch_is_rejected (test_part_levels.PartLevelTests.test_unobserved_parts_stay_missing_and_gt_mismatch_is_rejected) ... ok
+test_existing_experiment_requires_explicit_resume (test_training_state.TrainingStateTests.test_existing_experiment_requires_explicit_resume) ... ok
+test_interrupted_adam_training_matches_continuous_training (test_training_state.TrainingStateTests.test_interrupted_adam_training_matches_continuous_training)
+Exercise real optimizer, dropout, shuffle and Python/NumPy randomness. ... ok
+test_resume_rejects_changed_training_conditions (test_training_state.TrainingStateTests.test_resume_rejects_changed_training_conditions) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 20.907s
+
+OK

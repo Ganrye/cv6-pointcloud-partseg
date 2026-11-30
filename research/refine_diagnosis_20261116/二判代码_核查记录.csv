@@ -1,0 +1,8 @@
+﻿issue,file,line,status,finding
+gate_target,xhb/train_partseg_unc.py,191,confirmed_in_current_source,门控目标是初判错误，不等于本次修改有收益；不代表旧无门控运行使用此目标
+gate_weight,xhb/train_partseg_unc.py,406,confirmed_in_current_source,门控也使用错误/正确加权；需结合实际checkpoint配置，不能把默认值视为历史运行参数
+soft_train_hard_eval,xhb/train_partseg_unc.py,394,confirmed_in_current_source,软混合训练，硬接受评测；差异是候选机制，不是已验证原因
+unmasked_training_error,xhb/train_partseg_unc.py,117,confirmed_in_current_source,训练错误标签来自全部50类argmax，历史评测用物体类别允许部件；实际差异需逐点检查
+unmasked_apply,xhb/refine_head.py,168,confirmed_in_current_source,门控置信度和是否改变基于全50类，可能与受限部件预测的实际标签变化不同
+accepted_not_changed,xhb/eval_refine_test.py,183,confirmed_in_current_source,该脚本把apply_mask计作label changed；应另存accepted与final!=first，不能据此修正旧日志数字
+historical_api_mismatch,xhb/analyze_refine_changes.py,101,confirmed_in_current_source,"旧分析脚本期望单输出，当前二判头返回(refined,gate)，不能用当前源码直接解释旧权重行为"

@@ -1,0 +1,12 @@
+{
+  "all_passed": true,
+  "protocol_sha256": "6c1febb626300c000ecab95ee5779de5d3e180f8c3e0030cd200ba1dfc001058",
+  "lambda_zero_loss_and_grad_exact": true,
+  "numpy_dice_agreement": true,
+  "unselected_probabilities_unchanged": true,
+  "frozen_probability_has_no_gradient": true,
+  "GT_not_forward_input": true,
+  "parameters": 25490,
+  "smoke_initial_loss": 0.7962836623191833,
+  "smoke_final_loss": 0.7681512832641602
+}

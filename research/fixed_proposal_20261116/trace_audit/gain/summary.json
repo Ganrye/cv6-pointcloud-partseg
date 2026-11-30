@@ -1,0 +1,28 @@
+{
+  "scope": "aligned trace analysis; GT used only for evaluation",
+  "split": "val",
+  "checkpoint_sha256": {
+    "P3_XYZ": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+    "P3_XYZ_normals": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5"
+  },
+  "objects": 368,
+  "counts": {
+    "points": 753664,
+    "selected": 150512,
+    "selected_wrong": 29759,
+    "beneficial": 11287,
+    "harmful": 8005,
+    "wrong_again": 18472,
+    "unchanged_right": 112748,
+    "accepted": 18550,
+    "actual_changed": 18550,
+    "accepted_no_label_change": 0,
+    "beneficial_accepted": 10637,
+    "beneficial_rejected": 650,
+    "harmful_accepted": 6921,
+    "harmful_rejected": 1084,
+    "final_wrong_to_right": 10637,
+    "final_right_to_wrong": 6921
+  },
+  "small_instances": 82
+}

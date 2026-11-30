@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-18",
+  "study": "B correction on frozen PointNet XYZ+normal backbone; single seed feasibility comparison",
+  "backbone": "F:\\cv lab\\github-review\\cv6-pointcloud-partseg\\log\\part_seg\\P3_XYZ_normals\\checkpoints\\best_model.pth",
+  "backbone_sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5",
+  "backbone_training": false,
+  "normal_channel": true,
+  "seeds": [
+    42
+  ],
+  "new_seeds": [
+    42
+  ],
+  "epochs": 24,
+  "batch_objects": 32,
+  "training": "AdamW lr0.001 wd0.0001 cosine to0.0001 clip5 FP32; order RandomState(42000+epoch); same weighted CE as XYZ study; no augmentation",
+  "loss": "1+2*initial_wrong+GTsmall weights; small GTpresent 1..102 of2048 points; GT weights during training only",
+  "candidates": "lowest normal-backbone legal max probability, 409/2048, stable sort; new candidate set and kNN from this backbone",
+  "architecture": "unchanged B: 25490 parameters, frozen128+XYZ3+legalProb50+category16 and relativeXYZ 32-neighbor pooling; normals enter the backbone only, not extra normal channels in the head",
+  "checkpoint_rule": "fixed final epoch24, no epoch or seed selection on dev/audit/test",
+  "confidence_rule": "new legal max probability >= normal-backbone initial legal max probability; fixed, not retuned",
+  "splits": {
+    "train": 12105,
+    "development": 1499,
+    "audit": 368,
+    "test": 2874
+  },
+  "sampling": "same identities, coordinates and GT as XYZ caches; sha256 MT19937 replacement seed42 N2048, including one fixed training sample",
+  "test_rule": "new normal-head checkpoint locked before new test feature export/evaluation; original dataset previously examined",
+  "implementation": {
+    "study_common.py": "f35bb62f5e93ef0f84ce46fae4f6fef23d6779a21868ffb4db529c1eeacd5e95",
+    "refiner_models.py": "36f295b196fc51e2889c1b500c9e9a892d40d68755712f6f8ad1c9b7585c94ad",
+    "export_features.py": "b41bfbf362421fbb3d08380a5d705d2f18415a42dbddb96995e12ed0500dae21"
+  },
+  "runner_sha256": "f1626aae89afd117923a679bc31082c098ed281bf309d31d5f2d824293605808",
+  "xyz_reference_protocol_sha256": "588f9b5c6a2a9ca280444a6f9ee6e950cbbdeba878e3e6f05d10d61b78ec35ee",
+  "xyz_reference_cache_manifests": {
+    "train": "0bd33e28c5d966506836caaded16f2450c2b5fa6e4e750df1c50f5fbf8a12bf9",
+    "val": "5691053965514ed6449797538523320fd91a12050dfddb4a66beb6e65ab0d670",
+    "test": "59c99105a34c98f11b2e9cddc78c9267bea5ba5014b31b483fdeebd45ab9410c"
+  },
+  "xyz_seed42_head_sha256": "4d9cc0d5839f19918bbfec0657be7a27b313ab6705ba613a42533076b25b94d6",
+  "limitations": [
+    "single new head seed only",
+    "original backbone checkpoints selected on validation",
+    "fixed previously inspected datasets",
+    "head geometry inputs remain XYZ; no additional explicit normal features",
+    "no automatic model replacement"
+  ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "object_id": "03636649/b4aee889d5e2a826f6747912091f1965",
+    "category": "Lamp",
+    "part": 26,
+    "reason": "Lamp 真实部件改善例",
+    "delta": 0.08224483956788076,
+    "file": "cases/01_Lamp_Part26.png",
+    "posthoc_selection": true,
+    "gt": 60,
+    "groups": {
+      "XYZ": {
+        "object_id": "03636649/b4aee889d5e2a826f6747912091f1965",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 60,
+        "tp": 16,
+        "fp": 0,
+        "iou": 0.26666666666666666
+      },
+      "XYZ+B": {
+        "object_id": "03636649/b4aee889d5e2a826f6747912091f1965",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 60,
+        "tp": 53,
+        "fp": 0,
+        "iou": 0.8833333333333333
+      },
+      "XYZ+N": {
+        "object_id": "03636649/b4aee889d5e2a826f6747912091f1965",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 60,
+        "tp": 19,
+        "fp": 0,
+        "iou": 0.31666666666666665
+      },
+      "XYZ+N+B": {
+        "object_id": "03636649/b4aee889d5e2a826f6747912091f1965",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 60,
+        "tp": 38,
+        "fp": 0,
+        "iou": 0.6333333333333333
+      }
+    }
+  },
+  {
+    "object_id": "03636649/19388898dd69dd9fddc8e6d1ec6242c3",
+    "category": "Lamp",
+    "part": 26,
+    "reason": "Lamp 真实部件退化例",
+    "delta": -0.029264290774321078,
+    "file": "cases/02_Lamp_Part26.png",
+    "posthoc_selection": true,
+    "gt": 304,
+    "groups": {
+      "XYZ": {
+        "object_id": "03636649/19388898dd69dd9fddc8e6d1ec6242c3",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 304,
+        "tp": 219,
+        "fp": 0,
+        "iou": 0.7203947368421053
+      },
+      "XYZ+B": {
+        "object_id": "03636649/19388898dd69dd9fddc8e6d1ec6242c3",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 304,
+        "tp": 275,
+        "fp": 0,
+        "iou": 0.9046052631578947
+      },
+      "XYZ+N": {
+        "object_id": "03636649/19388898dd69dd9fddc8e6d1ec6242c3",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 304,
+        "tp": 66,
+        "fp": 0,
+        "iou": 0.21710526315789475
+      },
+      "XYZ+N+B": {
+        "object_id": "03636649/19388898dd69dd9fddc8e6d1ec6242c3",
+        "category": "Lamp",
+        "part": 26,
+        "gt": 304,
+        "tp": 25,
+        "fp": 0,
+        "iou": 0.08223684210526316
+      }
+    }
+  },
+  {
+    "object_id": "03790512/49edb54e97458de8d373c34785838ee4",
+    "category": "Motorbike",
+    "part": 34,
+    "reason": "小部件恢复例",
+    "delta": 0.12505020445439496,
+    "file": "cases/03_Motorbike_Part34.png",
+    "posthoc_selection": true,
+    "gt": 23,
+    "groups": {
+      "XYZ": {
+        "object_id": "03790512/49edb54e97458de8d373c34785838ee4",
+        "category": "Motorbike",
+        "part": 34,
+        "gt": 23,
+        "tp": 9,
+        "fp": 0,
+        "iou": 0.391304347826087
+      },
+      "XYZ+B": {
+        "object_id": "03790512/49edb54e97458de8d373c34785838ee4",
+        "category": "Motorbike",
+        "part": 34,
+        "gt": 23,
+        "tp": 16,
+        "fp": 7,
+        "iou": 0.5333333333333333
+      },
+      "XYZ+N": {
+        "object_id": "03790512/49edb54e97458de8d373c34785838ee4",
+        "category": "Motorbike",
+        "part": 34,
+        "gt": 23,
+        "tp": 5,
+        "fp": 0,
+        "iou": 0.21739130434782608
+      },
+      "XYZ+N+B": {
+        "object_id": "03790512/49edb54e97458de8d373c34785838ee4",
+        "category": "Motorbike",
+        "part": 34,
+        "gt": 23,
+        "tp": 23,
+        "fp": 0,
+        "iou": 1.0
+      }
+    }
+  },
+  {
+    "object_id": "04379243/c5b83c681c085f2195493ccf8f26ab2c",
+    "category": "Table",
+    "part": 49,
+    "reason": "GT 缺失标签误报例",
+    "delta": -0.3434733811648646,
+    "file": "cases/04_Table_Part49.png",
+    "posthoc_selection": true,
+    "gt": 0,
+    "groups": {
+      "XYZ": {
+        "object_id": "04379243/c5b83c681c085f2195493ccf8f26ab2c",
+        "category": "Table",
+        "part": 49,
+        "gt": 0,
+        "tp": 0,
+        "fp": 0,
+        "iou": 1.0
+      },
+      "XYZ+B": {
+        "object_id": "04379243/c5b83c681c085f2195493ccf8f26ab2c",
+        "category": "Table",
+        "part": 49,
+        "gt": 0,
+        "tp": 0,
+        "fp": 2,
+        "iou": 0.0
+      },
+      "XYZ+N": {
+        "object_id": "04379243/c5b83c681c085f2195493ccf8f26ab2c",
+        "category": "Table",
+        "part": 49,
+        "gt": 0,
+        "tp": 0,
+        "fp": 0,
+        "iou": 1.0
+      },
+      "XYZ+N+B": {
+        "object_id": "04379243/c5b83c681c085f2195493ccf8f26ab2c",
+        "category": "Table",
+        "part": 49,
+        "gt": 0,
+        "tp": 0,
+        "fp": 25,
+        "iou": 0.0
+      }
+    }
+  }
+]

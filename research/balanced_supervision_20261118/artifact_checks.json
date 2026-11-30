@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "case_count": 3,
+  "case_TP_FP_checked": true,
+  "metric_rows_independently_verified": true,
+  "coefficient_selected_on_development": null,
+  "figures_visually_inspected": true,
+  "all_figure_links_exist": true,
+  "figure_count": 6
+}

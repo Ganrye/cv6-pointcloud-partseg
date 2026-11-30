@@ -1,0 +1,76 @@
+{
+  "test_motorbikes": 51,
+  "raw_part34_present": 36,
+  "sampled_part34_present": 36,
+  "raw_present_but_sample_absent": 0,
+  "raw_part34_points_when_present": {
+    "n": 36,
+    "min": 18,
+    "q25": 30.75,
+    "median": 39.5,
+    "q75": 49.25,
+    "max": 60,
+    "mean": 39.861111111111114
+  },
+  "sampled_part34_points_when_present": {
+    "n": 36,
+    "min": 9,
+    "q25": 22.0,
+    "median": 30.0,
+    "q75": 36.25,
+    "max": 48,
+    "mean": 28.61111111111111
+  },
+  "sampled_unique_xyz_when_present": {
+    "n": 36,
+    "min": 8,
+    "q25": 16.0,
+    "median": 20.0,
+    "q75": 23.0,
+    "max": 37,
+    "mean": 20.22222222222222
+  },
+  "xyz_completely_unpredicted": 12,
+  "xyz_zero_overlap": 12,
+  "xyz_mean_part_iou_when_present": 0.19598608457571362,
+  "gt34_points": 1030,
+  "gt34_wrong_points": 810,
+  "gt34_to_part35": 808,
+  "sample_size_bins": [
+    {
+      "sampled_gt34_points": "1-10",
+      "objects": 2,
+      "completely_unpredicted": 2,
+      "zero_overlap": 2,
+      "mean_part_iou": 0.0
+    },
+    {
+      "sampled_gt34_points": "11-20",
+      "objects": 6,
+      "completely_unpredicted": 4,
+      "zero_overlap": 4,
+      "mean_part_iou": 0.11507936507936507
+    },
+    {
+      "sampled_gt34_points": "21-32",
+      "objects": 16,
+      "completely_unpredicted": 3,
+      "zero_overlap": 3,
+      "mean_part_iou": 0.24685506028398718
+    },
+    {
+      "sampled_gt34_points": "33-64",
+      "objects": 12,
+      "completely_unpredicted": 3,
+      "zero_overlap": 3,
+      "mean_part_iou": 0.20127849080880875
+    },
+    {
+      "sampled_gt34_points": "65+",
+      "objects": 0,
+      "completely_unpredicted": 0,
+      "zero_overlap": 0,
+      "mean_part_iou": null
+    }
+  ]
+}

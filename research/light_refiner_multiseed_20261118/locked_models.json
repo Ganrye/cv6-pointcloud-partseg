@@ -1,0 +1,60 @@
+{
+  "protocol_sha256": "7dde70f3a0c7213aeb6b0bc3a0b0bdbb21ff9e0659950b814dbd78b81c6b9eb8",
+  "models": [
+    {
+      "seed": 42,
+      "reused": true,
+      "checkpoint": "original/models/B/final_epoch.pth",
+      "checkpoint_sha256": "4d9cc0d5839f19918bbfec0657be7a27b313ab6705ba613a42533076b25b94d6",
+      "epochs": 24,
+      "parameters": 25490
+    },
+    {
+      "seed": 7,
+      "checkpoint": "models\\seed_7\\final_epoch.pth",
+      "checkpoint_sha256": "f3350be41cebf954daa81582e45b017668ff79b9630f3d99d7c7ab4be424bf4f",
+      "protocol_sha256": "7dde70f3a0c7213aeb6b0bc3a0b0bdbb21ff9e0659950b814dbd78b81c6b9eb8",
+      "parameters": 25490,
+      "epochs": 24,
+      "elapsed": 698.1788918000002,
+      "peak_gpu_gb": 0.351577088,
+      "reused": false
+    },
+    {
+      "seed": 123,
+      "checkpoint": "models\\seed_123\\final_epoch.pth",
+      "checkpoint_sha256": "8dd68ce4a567fc24be19a221370afbe5a37ec5504dc6b79991991ea21c2211a5",
+      "protocol_sha256": "7dde70f3a0c7213aeb6b0bc3a0b0bdbb21ff9e0659950b814dbd78b81c6b9eb8",
+      "parameters": 25490,
+      "epochs": 24,
+      "elapsed": 681.6459662999987,
+      "peak_gpu_gb": 0.352467456,
+      "reused": false
+    },
+    {
+      "seed": 2026,
+      "checkpoint": "models\\seed_2026\\final_epoch.pth",
+      "checkpoint_sha256": "2c6b335051451ae0ad11328ac8506de77644147bb88dbdbd65649f3395b41442",
+      "protocol_sha256": "7dde70f3a0c7213aeb6b0bc3a0b0bdbb21ff9e0659950b814dbd78b81c6b9eb8",
+      "parameters": 25490,
+      "epochs": 24,
+      "elapsed": 652.3109733000001,
+      "peak_gpu_gb": 0.352467456,
+      "reused": false
+    },
+    {
+      "seed": 3407,
+      "checkpoint": "models\\seed_3407\\final_epoch.pth",
+      "checkpoint_sha256": "f46cf31e4a93f0fb4e882cb919254033be1f799f0024b939e6e49483ddaeab90",
+      "protocol_sha256": "7dde70f3a0c7213aeb6b0bc3a0b0bdbb21ff9e0659950b814dbd78b81c6b9eb8",
+      "parameters": 25490,
+      "epochs": 24,
+      "elapsed": 672.2666977999997,
+      "peak_gpu_gb": 0.352467456,
+      "reused": false
+    }
+  ],
+  "all_checkpoints_fixed_before_new_seed_evaluation": true,
+  "no_checkpoint_selection": true,
+  "no_seed_selection": true
+}

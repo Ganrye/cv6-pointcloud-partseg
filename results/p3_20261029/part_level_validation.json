@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-29",
+  "tests": 24,
+  "passed": 24,
+  "skipped": 0,
+  "test_log_sha256": "965bf0c813f6108503f7d0c459ce94f01a2bfcc898db0832cb7b6fd94b9c8ce2",
+  "category_part_rows": 50,
+  "object_part_rows": 10038,
+  "all_object_part_means_reproduce_16_category_scores": true,
+  "viewer_checks": [
+    "2874-object index",
+    "category filter",
+    "next object",
+    "empty search",
+    "per-part highlighting",
+    "no browser error"
+  ]
+}

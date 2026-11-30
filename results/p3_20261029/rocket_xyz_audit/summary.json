@@ -1,0 +1,101 @@
+{
+  "41": {
+    "raw_points": {
+      "min": 860.0,
+      "median": 1634.5,
+      "max": 2077.0
+    },
+    "sampled_points": {
+      "min": 715.0,
+      "median": 1468.5,
+      "max": 1755.0
+    },
+    "unique_points": {
+      "min": 490.0,
+      "median": 997.5,
+      "max": 1177.0
+    },
+    "mean_iou": 0.7310817063897107,
+    "iou_below_60": 2,
+    "unpredicted": 0,
+    "fn": 1034,
+    "fp": 4590,
+    "fp_exceeds_fn_objects": 11
+  },
+  "42": {
+    "raw_points": {
+      "min": 18.0,
+      "median": 443.5,
+      "max": 1392.0
+    },
+    "sampled_points": {
+      "min": 15.0,
+      "median": 411.5,
+      "max": 1184.0
+    },
+    "unique_points": {
+      "min": 8.0,
+      "median": 265.0,
+      "max": 790.0
+    },
+    "mean_iou": 0.23915398719922465,
+    "iou_below_60": 12,
+    "unpredicted": 3,
+    "fn": 3449,
+    "fp": 613,
+    "fp_exceeds_fn_objects": 1,
+    "fraction_to_body": {
+      "min": 0.24175824175824176,
+      "median": 0.6952334670298832,
+      "max": 1.0
+    },
+    "to_body_thresholds": {
+      "0.25": 11,
+      "0.5": 10,
+      "0.75": 5,
+      "1.0": 3
+    },
+    "reverse_to_body_affected": {
+      "42_to_41": 12,
+      "41_to_42": 4
+    }
+  },
+  "43": {
+    "raw_points": {
+      "min": 64.0,
+      "median": 230.0,
+      "max": 574.0
+    },
+    "sampled_points": {
+      "min": 54.0,
+      "median": 192.0,
+      "max": 461.0
+    },
+    "unique_points": {
+      "min": 35.0,
+      "median": 131.0,
+      "max": 320.0
+    },
+    "mean_iou": 0.498237410330211,
+    "iou_below_60": 8,
+    "unpredicted": 0,
+    "fn": 1141,
+    "fp": 421,
+    "fp_exceeds_fn_objects": 3,
+    "fraction_to_body": {
+      "min": 0.0,
+      "median": 0.3160919540229885,
+      "max": 0.8172043010752689
+    },
+    "to_body_thresholds": {
+      "0.25": 8,
+      "0.5": 4,
+      "0.75": 1,
+      "1.0": 0
+    },
+    "reverse_to_body_affected": {
+      "43_to_41": 10,
+      "41_to_43": 5
+    }
+  }
+}

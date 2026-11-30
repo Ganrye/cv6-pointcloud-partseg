@@ -1,0 +1,16 @@
+﻿split,name,GT_absent_instances,predicted_absent_instances,predicted_absent_points,cleared_absent_instances
+development,original,785,56,9693,0
+development,cache_initial,785,56,9693,0
+development,lambda_0_seed_42,785,59,8761,4
+development,lambda_0.1_seed_42,785,61,8841,4
+development,lambda_0.3_seed_42,785,71,9047,3
+audit,original,196,10,608,0
+audit,cache_initial,196,10,608,0
+audit,lambda_0_seed_42,196,10,1204,0
+audit,lambda_0.1_seed_42,196,12,1237,0
+audit,lambda_0.3_seed_42,196,13,1290,0
+test,original,1769,198,40318,0
+test,cache_initial,1769,198,40318,0
+test,lambda_0_seed_42,1769,198,38191,10
+test,lambda_0.1_seed_42,1769,205,38497,6
+test,lambda_0.3_seed_42,1769,217,39018,4

@@ -1,0 +1,12 @@
+{
+  "name": "lambda_0.1_seed_42",
+  "coefficient": 0.1,
+  "seed": 42,
+  "epoch": 24,
+  "parameters": 6450,
+  "checkpoint": "models\\lambda_0.1_seed_42\\final_epoch.pth",
+  "sha256": "ee7b683fb0fd6f5b8b649ca01304a0644c2964de219892178e7d5e0a4f7fd810",
+  "protocol_sha256": "9e45bbcfd1a53aa5be1b11d2a3d0f9e04d098100632daba8d05876a332d07e45",
+  "seconds": 142.90294920000088,
+  "peak_gpu_gb": 0.16116992
+}

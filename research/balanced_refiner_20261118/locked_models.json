@@ -1,0 +1,43 @@
+{
+  "protocol_sha256": "6c1febb626300c000ecab95ee5779de5d3e180f8c3e0030cd200ba1dfc001058",
+  "decision_sha256": "b70202b64fb4d2851d9619772726b2d9d4f9af1ae95081b12db686cc51151cd5",
+  "models": [
+    {
+      "name": "lambda_0_seed_42",
+      "coefficient": 0.0,
+      "seed": 42,
+      "reused": true,
+      "checkpoint": "F:\\cv lab\\research\\light_refiner_20261118\\models\\B\\final_epoch.pth",
+      "sha256": "4d9cc0d5839f19918bbfec0657be7a27b313ab6705ba613a42533076b25b94d6",
+      "epoch": 24,
+      "parameters": 25490
+    },
+    {
+      "name": "lambda_0.1_seed_42",
+      "coefficient": 0.1,
+      "seed": 42,
+      "reused": false,
+      "checkpoint": "models\\lambda_0.1_seed_42\\final_epoch.pth",
+      "sha256": "e89ec62f9d3b6a9004f0c7ddbb0ef165ac397b27c9866fdd3fe2bedf70e37aca",
+      "protocol_sha256": "6c1febb626300c000ecab95ee5779de5d3e180f8c3e0030cd200ba1dfc001058",
+      "parameters": 25490,
+      "epoch": 24,
+      "elapsed": 816.0876677999986,
+      "peak_gpu_gb": 0.354018304
+    },
+    {
+      "name": "lambda_0.3_seed_42",
+      "coefficient": 0.3,
+      "seed": 42,
+      "reused": false,
+      "checkpoint": "models\\lambda_0.3_seed_42\\final_epoch.pth",
+      "sha256": "2c9384fec03b8d6b2c1d9cf650ae70d7038e1b29eedfbb737ebe99f7d84f4438",
+      "protocol_sha256": "6c1febb626300c000ecab95ee5779de5d3e180f8c3e0030cd200ba1dfc001058",
+      "parameters": 25490,
+      "epoch": 24,
+      "elapsed": 512.6145266000021,
+      "peak_gpu_gb": 0.354018304
+    }
+  ],
+  "all_new_models_fixed_before_audit_and_test": true
+}

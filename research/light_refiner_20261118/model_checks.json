@@ -1,0 +1,35 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "variant": "A",
+      "parameters": 20082,
+      "identity_at_initialization": true,
+      "GT_not_forward_input": true,
+      "illegal_classes_masked": true,
+      "first_loss": 0.6528562903404236,
+      "fifth_loss": 0.6471837759017944,
+      "finite_gradients": true
+    },
+    {
+      "variant": "B",
+      "parameters": 25490,
+      "identity_at_initialization": true,
+      "GT_not_forward_input": true,
+      "illegal_classes_masked": true,
+      "first_loss": 0.6528562903404236,
+      "fifth_loss": 0.6479778289794922,
+      "finite_gradients": true
+    },
+    {
+      "variant": "C",
+      "parameters": 53906,
+      "identity_at_initialization": true,
+      "GT_not_forward_input": true,
+      "illegal_classes_masked": true,
+      "first_loss": 0.6528562903404236,
+      "fifth_loss": 0.6440186500549316,
+      "finite_gradients": true
+    }
+  ]
+}

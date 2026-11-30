@@ -102,7 +102,7 @@ class ExperimentRun:
             commit, dirty = None, None
         sources = ['train_partseg.py', 'test_partseg.py', 'experiment_utils.py', 'partseg_engine.py',
                    'provider.py', 'training_state.py', 'data_utils/ShapeNetDataLoader.py', 'requirements.txt',
-                   'assets/pointcloud_report.html']
+                   'assets/pointcloud_report.html', 'analyze_results.py', 'compare_evaluations.py']
         sources += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'models').glob('*.py'))]
         self.config = {
             'schema_version': 1, 'run_id': self.run_id, 'phase': phase, 'status': 'running',
@@ -227,12 +227,16 @@ def plot_pointcloud(sample, path):
         axis.set_axis_off()
     handles = [Line2D([], [], color=color, marker='o', linestyle='', label=f'Part {part}') for part, color in palette.items()]
     fig.legend(handles=handles, loc='lower center', ncol=len(handles), frameon=False)
-    fig.suptitle(f"{sample['category']} | {sample['object_id']}\nAccuracy {sample['accuracy']:.1%} | shape IoU {sample['iou']:.1%} | {len(points)} sampled points")
+    fig.suptitle(f"{sample['category']} | {sample['object_id']} | {sample.get('selection', 'preselected')}\nAccuracy {sample['accuracy']:.1%} | shape IoU {sample['iou']:.1%} | {len(points)} sampled points")
     fig.savefig(path, dpi=160)
     plt.close(fig)
 
 
 def save_evaluation(run, summary, categories, shapes, samples):
+    from analyze_results import export_analysis
+    summary = summary.copy()
+    analysis = summary.pop('analysis', None)
+    export_analysis(run.directory, summary, categories, shapes, analysis)
     write_json(run.directory / 'metrics.json', {'run_id': run.run_id, **summary, 'categories': categories})
     write_csv(run.directory / 'per_category.csv', [{'category': cat, **values} for cat, values in sorted(categories.items())],
               ['category', 'count', 'iou'])
@@ -243,7 +247,7 @@ def save_evaluation(run, summary, categories, shapes, samples):
     plot_categories(categories, figures / 'test_category_iou.png', 'Test category IoU')
     payload = []
     for sample in samples:
-        name = sample['object_id'].replace('/', '_')
+        name = sample['object_id'].replace('/', '_') + ('_' + sample['selection'] if 'selection' in sample else '')
         plot_pointcloud(sample, figures / f'{name}.png')
         np.savez_compressed(predictions / f'{name}.npz', points=sample['points'],
                             truth=sample['truth'], prediction=sample['prediction'])

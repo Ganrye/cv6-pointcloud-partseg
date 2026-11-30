@@ -1,0 +1,58 @@
+{
+  "accept_all_fixed_proposals": {
+    "mean_delta_pp": 0.8192797741624843,
+    "ci95_low_pp": 0.2844985408361013,
+    "ci95_high_pp": 1.3238616613152345,
+    "resampling_unit": "object",
+    "resamples": 2000
+  },
+  "confidence_gain": {
+    "mean_delta_pp": 0.9706807361142118,
+    "ci95_low_pp": 0.5944245909517127,
+    "ci95_high_pp": 1.320184313845291,
+    "resampling_unit": "object",
+    "resamples": 2000
+  },
+  "error_gate_default": {
+    "mean_delta_pp": 1.0554166855634954,
+    "ci95_low_pp": 0.5674384918186925,
+    "ci95_high_pp": 1.5285404826901237,
+    "resampling_unit": "object",
+    "resamples": 2000
+  },
+  "gain_gate_default": {
+    "mean_delta_pp": 1.044470997868245,
+    "ci95_low_pp": 0.5716789008817479,
+    "ci95_high_pp": 1.4998585142078977,
+    "resampling_unit": "object",
+    "resamples": 2000
+  },
+  "error_gate_tuned": {
+    "mean_delta_pp": 1.0409416863169088,
+    "ci95_low_pp": 0.5408704662781177,
+    "ci95_high_pp": 1.5278431413759868,
+    "resampling_unit": "object",
+    "resamples": 2000
+  },
+  "gain_gate_tuned": {
+    "mean_delta_pp": 0.9609095785662451,
+    "ci95_low_pp": 0.4564162075434441,
+    "ci95_high_pp": 1.439239773633539,
+    "resampling_unit": "object",
+    "resamples": 2000
+  },
+  "gt_oracle_offline_only": {
+    "mean_delta_pp": 2.9887471740079192,
+    "ci95_low_pp": 2.6247587306713864,
+    "ci95_high_pp": 3.3826116773962687,
+    "resampling_unit": "object",
+    "resamples": 2000
+  },
+  "gain_tuned_minus_error_tuned": {
+    "mean_delta_pp": -0.08003210775066363,
+    "ci95_low_pp": -0.1453299399938423,
+    "ci95_high_pp": -0.025846867434741766,
+    "resampling_unit": "object",
+    "resamples": 2000
+  }
+}

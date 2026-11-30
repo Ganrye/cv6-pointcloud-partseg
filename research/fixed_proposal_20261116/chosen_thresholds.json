@@ -1,0 +1,22 @@
+{
+  "error": {
+    "threshold": -0.1,
+    "tune": {
+      "objective": "error",
+      "threshold": -0.1,
+      "tune_instance_miou": 0.8676527877740494,
+      "tune_small_mean_iou": 0.42625458688624923,
+      "tune_changed": 17963
+    }
+  },
+  "gain": {
+    "threshold": -0.24,
+    "tune": {
+      "objective": "gain",
+      "threshold": -0.24,
+      "tune_instance_miou": 0.8675832447077765,
+      "tune_small_mean_iou": 0.42686747283725346,
+      "tune_changed": 19533
+    }
+  }
+}

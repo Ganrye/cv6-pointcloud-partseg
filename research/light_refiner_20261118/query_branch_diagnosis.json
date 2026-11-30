@@ -1,0 +1,20 @@
+{
+  "scope": "previous audit only",
+  "fixed_checkpoint_sha256": "713936ef01f1de3bc422a36da31d804ec415bb0a52cf201f98372d70d9286c40",
+  "interpretation": "C trained weights held fixed; compare full C with its query score removed at inference. Not a retrained architectural ablation and not used for model selection.",
+  "candidate_points": 150512,
+  "query_changed_labels": 8759,
+  "query_wrong_to_right": 3800,
+  "query_right_to_wrong": 4669,
+  "small_candidate_gt_points": 2131,
+  "query_changed_small_true_labels": 79,
+  "query_fixed_small_true_points": 38,
+  "query_harmed_small_true_points": 37,
+  "query_changed_fraction": 0.058194695439566284,
+  "query_net_correct": -869,
+  "query_net_small_correct": 1,
+  "mean_normalized_attention_entropy": 0.9360850883319435,
+  "mean_query_score_std_across_legal_parts": 0.1822782285170955,
+  "mean_direct_residual_std_across_legal_parts": 0.5148926102789224,
+  "score_reconstruction_exact": true
+}

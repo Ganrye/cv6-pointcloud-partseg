@@ -1,0 +1,110 @@
+{
+  "42": {
+    "objects": 12,
+    "unique_part_points": 3469,
+    "wrong_closer_to_body_objects": 9,
+    "comparable_wrong_correct_objects": 9,
+    "object_median_fraction_within_body_radius95": 0.37602677899804426,
+    "object_median_fraction_within_body_axial_span": 1.0,
+    "wrong": {
+      "axial_fraction": 0.26380228996276855,
+      "radius_over_body95": 1.1089619398117065,
+      "distance_to_body_over_length": 0.020684735802714245
+    },
+    "correct": {
+      "axial_fraction": 0.13723185658454895,
+      "radius_over_body95": 1.9243515729904175,
+      "distance_to_body_over_length": 0.06117771579246033
+    },
+    "0.01": {
+      "near": {
+        "points": 312,
+        "wrong": 299,
+        "error_rate": 0.9583333333333334
+      },
+      "far": {
+        "points": 3157,
+        "wrong": 2005,
+        "error_rate": 0.6350966107063668
+      }
+    },
+    "0.02": {
+      "near": {
+        "points": 1154,
+        "wrong": 1103,
+        "error_rate": 0.9558058925476604
+      },
+      "far": {
+        "points": 2315,
+        "wrong": 1201,
+        "error_rate": 0.5187904967602592
+      }
+    },
+    "0.05": {
+      "near": {
+        "points": 2579,
+        "wrong": 2151,
+        "error_rate": 0.834044203179527
+      },
+      "far": {
+        "points": 890,
+        "wrong": 153,
+        "error_rate": 0.17191011235955056
+      }
+    }
+  },
+  "43": {
+    "objects": 12,
+    "unique_part_points": 1746,
+    "wrong_closer_to_body_objects": 10,
+    "comparable_wrong_correct_objects": 10,
+    "object_median_fraction_within_body_radius95": 0.9905525846702318,
+    "object_median_fraction_within_body_axial_span": 0.07695810564663023,
+    "wrong": {
+      "axial_fraction": 0.8197840452194214,
+      "radius_over_body95": 0.826386570930481,
+      "distance_to_body_over_length": 0.03447733671962198
+    },
+    "correct": {
+      "axial_fraction": 0.9240398406982422,
+      "radius_over_body95": 0.602882981300354,
+      "distance_to_body_over_length": 0.0912414902885957
+    },
+    "0.01": {
+      "near": {
+        "points": 51,
+        "wrong": 31,
+        "error_rate": 0.6078431372549019
+      },
+      "far": {
+        "points": 1695,
+        "wrong": 722,
+        "error_rate": 0.4259587020648968
+      }
+    },
+    "0.02": {
+      "near": {
+        "points": 237,
+        "wrong": 170,
+        "error_rate": 0.7172995780590717
+      },
+      "far": {
+        "points": 1509,
+        "wrong": 583,
+        "error_rate": 0.3863485752153744
+      }
+    },
+    "0.05": {
+      "near": {
+        "points": 745,
+        "wrong": 522,
+        "error_rate": 0.7006711409395974
+      },
+      "far": {
+        "points": 1001,
+        "wrong": 231,
+        "error_rate": 0.23076923076923078
+      }
+    }
+  }
+}

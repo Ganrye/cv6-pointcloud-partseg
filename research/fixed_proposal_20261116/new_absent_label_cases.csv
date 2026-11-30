@@ -1,0 +1,12 @@
+﻿strategy,object_id,category,part,gt,new_false_positive_points,object_instance_delta_pp
+accept_all_fixed_proposals,03261776/5fbad7dea0243acd464e3094da7d844a,Earphone,18,0,20,-33.518136724981865
+accept_all_fixed_proposals,04099429/b7e7c5a838c33f19be4274edc10c1c8e,Rocket,42,0,59,-36.62016692391075
+confidence_gain,03261776/5fbad7dea0243acd464e3094da7d844a,Earphone,18,0,20,-33.0843402504159
+error_gate_default,03261776/5fbad7dea0243acd464e3094da7d844a,Earphone,18,0,20,-33.66212453526062
+error_gate_default,04099429/b7e7c5a838c33f19be4274edc10c1c8e,Rocket,42,0,59,-36.62016692391075
+gain_gate_default,03261776/5fbad7dea0243acd464e3094da7d844a,Earphone,18,0,20,-33.94920029798719
+gain_gate_default,04099429/b7e7c5a838c33f19be4274edc10c1c8e,Rocket,42,0,59,-36.62016692391075
+error_gate_tuned,03261776/5fbad7dea0243acd464e3094da7d844a,Earphone,18,0,20,-33.518136724981865
+error_gate_tuned,04099429/b7e7c5a838c33f19be4274edc10c1c8e,Rocket,42,0,59,-36.62016692391075
+gain_gate_tuned,03261776/5fbad7dea0243acd464e3094da7d844a,Earphone,18,0,20,-33.734005444553645
+gain_gate_tuned,04099429/b7e7c5a838c33f19be4274edc10c1c8e,Rocket,42,0,59,-36.62016692391075

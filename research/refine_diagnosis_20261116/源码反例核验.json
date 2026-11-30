@@ -1,0 +1,8 @@
+{
+  "scope": "synthetic source-behavior checks, not real model inference",
+  "gate_bce_encourages_high_score_for_first_wrong_regardless_of_proposal": true,
+  "accepted_wrong_to_wrong_counterexample": true,
+  "accepted_but_same_legal_label_counterexample": true,
+  "altered_count_rejected": true,
+  "source_tests_passed": true
+}

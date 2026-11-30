@@ -1,0 +1,7 @@
+﻿item,status,reason
+旧test两组强制覆盖修改去向,recovered,幸存日志有全局及16类计数
+旧验证集门控前与门控后逐点预测,unavailable,权重和逐点导出缺失，用户确认无备份
+旧小部件收益表,unavailable,无逐物体GT部件点数、初判与提议的对齐记录；分类别计数不能替代
+旧门控接受与拒绝混淆矩阵,unavailable,现存改点日志是强制覆盖版，无门控分数或接受掩码
+旧边界修补与整块遗漏失败图,unavailable,没有对齐的旧GT/初判/提议；现有P3图来自不同模型
+当前PointNet P3数据,separate_evidence,可用于独立研究，不冒充旧PointNet++重跑结果

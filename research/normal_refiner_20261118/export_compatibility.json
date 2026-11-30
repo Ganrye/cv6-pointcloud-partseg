@@ -1,0 +1,10 @@
+{
+  "training_protocol_unchanged": true,
+  "original_lock_sha256": "f454f38ff120499c3617f90d5b747d39110bc195e5e7250b3bda976305e40cf4",
+  "normalized_lock_sha256": "ba7b56309a37be6eb07df13ece385a9972a8d992272d7ea30b5db67c29e24310",
+  "entrypoint_sha256": "f998593869e7532ccc64bf0e7dbc9f8b7934a8099b7bc7619cc40655e4973721",
+  "reason": "export_features expects sha256; training lock uses checkpoint_sha256; add an equal-valued alias only",
+  "training_code_unchanged": true,
+  "weights_unchanged": true,
+  "test_results_used_for_fix": false
+}

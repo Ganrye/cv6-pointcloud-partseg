@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "summary_rows": 9,
+  "category_rows": 144,
+  "object_policy_rows": 14223,
+  "prediction_files": 3,
+  "source_backbone_unchanged": true,
+  "split_ids_disjoint": true,
+  "candidate_rule_unchanged": true,
+  "no_changes_outside_candidates": true,
+  "all_predictions_legal": true,
+  "normal_val_matches_previous_proposals": true,
+  "paired_XYZ_coordinates_and_truth_identical": true,
+  "checkpoint_hashes_match": true,
+  "all_seeds_reported": true,
+  "independent_confusion_matrix_recomputation": true
+}

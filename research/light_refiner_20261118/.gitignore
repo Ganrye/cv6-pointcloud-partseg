@@ -1,0 +1,4 @@
+feature_cache/
+pilot_cache/
+__pycache__/
+models/*/last.pth
