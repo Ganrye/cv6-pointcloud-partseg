@@ -16,6 +16,7 @@ body{font:15px system-ui,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;pa
 <script>
 const data=JSON.parse(document.getElementById('data').textContent), select=document.getElementById('sample');
 document.getElementById('run').textContent='运行 ID：'+data.run_id;
+if (data.summary.b_policy) document.getElementById('run').textContent += ' · B 裁决：' + (data.summary.b_policy === 'legacy' ? '原置信度规则' : '三分类 MLP');
 for(const [key,name] of [['accuracy','点准确率'],['class_miou','Class mIoU'],['instance_miou','Instance mIoU']]){const card=document.createElement('div');card.className='card';const label=document.createElement('div');label.textContent=name;const value=document.createElement('div');value.className='value';value.textContent=data.summary[key]===null?'n/a':(100*data.summary[key]).toFixed(2)+'%';card.append(label,value);document.getElementById('metrics').append(card)}
 data.samples.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.category+' · '+s.object_id;select.append(o)});
 let yaw=-0.9,pitch=0.35,zoom=1,active=null;

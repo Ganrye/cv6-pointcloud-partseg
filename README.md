@@ -1,37 +1,4 @@
-# P3 评测与分析交付
-
-已完成两组 PointNet 的2874个测试物体配对评测、mIoU核对、16类与50部件统计，以及三条失败分析主线。结果材料可直接在GitHub浏览，无需运行模型。
-
-- [P3正式评测与分析报告](docs/P3最终评测与分析报告.md)：主要结论、16类表、手算案例与代表图。
-- [逐物体配对结果](results/p3_20261029/paired_objects.csv)、[50部件对照表](results/p3_20261029/category_part_comparison.csv)。
-- [详细观察与讨论](docs/P3观察与讨论.md)、[后续研究方向](docs/后续研究方向讨论.md)。
-- [结果与分析材料索引](results/p3_20261029/README.md)、[指标说明与本地点云查看器](docs/P3评测与分析.md)。
-
-仓库提交结果表、代表图和分析代码；原始数据、模型权重及全量逐点预测缓存不纳入本次提交。GitHub上的报告可独立阅读；本机交互查看器及预测级复算需要相应本地数据与预测文件，具体见使用说明。不需要另下载P3交接压缩包。
-
-以下保留P2训练与原项目使用说明。
-
-# P2 训练与实验交接
-
-新增统一训练种子、检查点恢复及批次级暂停续训。两组 PointNet 基线均完成 200 轮训练；测试 Instance mIoU：XYZ 82.80%，XYZ＋法向量 83.87%。
-
-- [运行环境与入口](docs/P2_LOCAL.md)
-- [训练设置](docs/P2_RUN_PLAN.md)
-- [暂停与续训](docs/P2_PAUSE_RESUME.md)
-- [实验结果与分析](docs/P2_RESULTS.md)
-- [模型结构与损失](docs/P2_MODEL.md)
-
-权重、200 轮指标和完整测试明细通过 `P2_交接包_20261028.zip` 单独共享。数据集和 Python 环境另行准备；本仓库保留代码、结果表和精选图表。
-
-以下保留项目原有的数据准备、训练、测试和日志说明。
-
-P4 中期交付：已在 RTX 4060 Laptop 上完成两组完整测试，提供五组 GT/预测/错误点对比图、案例说明和 P2 复核记录，入口见 [P4 结果](results/p4_20261030/README.md)与 [P4 报告](docs/P4_RESULTS.md)。两页 PPT 保留在本机、单独共享。本机实际依赖记录见 [P4 环境](results/p4_20261030/environment/README.md)。
-
----
-
 # cv6-pointcloud-partseg
-
-P3 新增：测试自动导出部件交并集、混淆矩阵、类别分布与最低分/中位样本。使用和指标手算说明见 [P3 评测与分析](docs/P3评测与分析.md)。
 
 《计算机视觉》课程项目：在 ShapeNetPart 数据集上进行三维点云物体部件分割，为每个点预测部件标签。支持 PointNet、PointNet++ SSG / MSG，输入为 XYZ 坐标与物体类别，可选加入法向量；评测输出点准确率、Class mIoU、Instance mIoU 和各物体类别的 mIoU。
 
@@ -333,3 +300,38 @@ log/part_seg/<log_dir>/
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+## P3 评测与分析交付
+
+已完成两组 PointNet 的2874个测试物体配对评测、mIoU核对、16类与50部件统计，以及三条失败分析主线。结果材料可直接在GitHub浏览，无需运行模型。
+
+- [P3正式评测与分析报告](docs/P3最终评测与分析报告.md)：主要结论、16类表、手算案例与代表图。
+- [逐物体配对结果](results/p3_20261029/paired_objects.csv)、[50部件对照表](results/p3_20261029/category_part_comparison.csv)。
+- [详细观察与讨论](docs/P3观察与讨论.md)、[后续研究方向](docs/后续研究方向讨论.md)。
+- [结果与分析材料索引](results/p3_20261029/README.md)、[指标说明与本地点云查看器](docs/P3评测与分析.md)。
+
+仓库提交结果表、代表图和分析代码；原始数据、模型权重及全量逐点预测缓存不纳入本次提交。GitHub上的报告可独立阅读；本机交互查看器及预测级复算需要相应本地数据与预测文件，具体见使用说明。不需要另下载P3交接压缩包。
+
+P3 新增：测试自动导出部件交并集、混淆矩阵、类别分布与最低分/中位样本。使用和指标手算说明见 [P3 评测与分析](docs/P3评测与分析.md)。
+
+## P2 训练与实验交接
+
+新增统一训练种子、检查点恢复及批次级暂停续训。两组 PointNet 基线均完成 200 轮训练；测试 Instance mIoU：XYZ 82.80%，XYZ＋法向量 83.87%。
+
+- [运行环境与入口](docs/P2_LOCAL.md)
+- [训练设置](docs/P2_RUN_PLAN.md)
+- [暂停与续训](docs/P2_PAUSE_RESUME.md)
+- [实验结果与分析](docs/P2_RESULTS.md)
+- [模型结构与损失](docs/P2_MODEL.md)
+
+权重、200 轮指标和完整测试明细通过 `P2_交接包_20261028.zip` 单独共享。数据集和 Python 环境另行准备；本仓库保留代码、结果表和精选图表。
+
+## P4 中期交付
+
+P4 中期交付：已在 RTX 4060 Laptop 上完成两组完整测试，提供五组 GT/预测/错误点对比图、案例说明和 P2 复核记录，入口见 [P4 结果](results/p4_20261030/README.md)与 [P4 报告](docs/P4_RESULTS.md)。两页 PPT 保留在本机、单独共享。本机实际依赖记录见 [P4 环境](results/p4_20261030/environment/README.md)。
+
+## 局部复判的 MLP 接受裁决
+
+局部复判新增三分类 MLP，根据初判与复判的部件概率、邻域支持度和局部几何，决定是否采用复判标签。完整测试集上的 Instance mIoU 从 83.824% 提升至 84.198%。
+
+[MLP 结构、特征与训练数据](docs/xyz_b_mlp_gate.md) · [接受策略对照测评与逐类别结果](docs/xyz_b_mlp_evaluation.md)
