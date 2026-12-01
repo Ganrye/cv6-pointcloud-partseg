@@ -332,6 +332,6 @@ P4 中期交付：已在 RTX 4060 Laptop 上完成两组完整测试，提供五
 
 ## 局部复判的 MLP 接受裁决
 
-局部复判新增三分类 MLP，根据初判与复判的部件概率、邻域支持度和局部几何，决定是否采用复判标签。完整测试集上的 Instance mIoU 从 83.824% 提升至 84.198%。
+纯 XYZ 是默认路线，XYZ＋法向量是使用同一批采样点的对照实验。两条路线各自在局部复判后使用三分类 MLP 决定是否接受新标签，在 2,874 个测试物体上的 Instance mIoU 分别为 **84.198%** 和 **84.429%**(XYZ+法向量)。
 
-[MLP 结构、特征与训练数据](docs/xyz_b_mlp_gate.md) · [接受策略对照测评与逐类别结果](docs/xyz_b_mlp_evaluation.md)
+[两条路线的 MLP 结构、特征与训练数据](docs/xyz_b_mlp_gate.md) · [整体消融与 16 类配对测评](docs/xyz_b_mlp_evaluation.md)
