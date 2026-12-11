@@ -35,6 +35,10 @@ class get_model(nn.Module):
         self.bns3 = nn.BatchNorm1d(128)
 
     def forward(self, point_cloud, label):
+        scores, transform, _ = self.forward_with_features(point_cloud, label)
+        return scores, transform
+
+    def forward_with_features(self, point_cloud, label):
         B, D, N = point_cloud.size()
         trans = self.stn(point_cloud)
         point_cloud = point_cloud.transpose(2, 1)
@@ -66,12 +70,13 @@ class get_model(nn.Module):
         net = F.relu(self.bns1(self.convs1(concat)))
         net = F.relu(self.bns2(self.convs2(net)))
         net = F.relu(self.bns3(self.convs3(net)))
-        net = self.convs4(net)
+        features = net
+        net = self.convs4(features)
         net = net.transpose(2, 1).contiguous()
         net = F.log_softmax(net.view(-1, self.part_num), dim=-1)
         net = net.view(B, N, self.part_num) # [B, N, 50]
 
-        return net, trans_feat
+        return net, trans_feat, features
 
 
 class get_loss(torch.nn.Module):

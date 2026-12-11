@@ -9,7 +9,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 import train_partseg
 from data_utils.ShapeNetDataLoader import PartNormalDataset
-from training_state import ResumableBatchSampler
+from partseg.training_state import ResumableBatchSampler
 
 DATA = train_partseg.ROOT / 'data/shapenetcore_partanno_segmentation_benchmark_v0_normal'
 

@@ -1,7 +1,7 @@
 """Ensure absent-part conventions do not masquerade as GT-present performance."""
 import unittest
 
-from analyze_parts import summarize_parts
+from tools.analysis.analyze_parts import summarize_parts
 
 
 def row(identity, gt, pred, inter, union, iou):

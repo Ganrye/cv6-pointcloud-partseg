@@ -9,7 +9,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-from analyze_results import write_table
+from tools.analysis.analyze_results import write_table
 
 
 def read_rows(path):
@@ -149,7 +149,7 @@ def export_parts(results):
               '', '![每类每部件差值](figures/part_effect.png)', '',
               '机器可读结果：category_part_comparison.csv（50 行）、paired_object_parts.csv（所有物体—合法部件对）、part_confusion_comparison.csv（同类部件间错分）。',
               '', '## 全量点云浏览', '',
-              'view_p3.py 可按类别、改善/退化及分数选择任意测试物体，同步旋转两组预测和 GT，逐部件高亮，并显示所选物体的部件 IoU。',
+              'tools/viewer/view_p3.py 可按类别、改善/退化及分数选择任意测试物体，同步旋转两组预测和 GT，逐部件高亮，并显示所选物体的部件 IoU。',
               '已有 48 张 PNG 是每类三种事后案例，浏览器访问的是完整 2874 个物体，不需要提前导出 2874 张 PNG。']
     (results/'物体与部件两级分析.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     return table

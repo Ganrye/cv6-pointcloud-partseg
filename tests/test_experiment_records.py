@@ -10,8 +10,8 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from experiment_utils import ExperimentRun, append_csv, write_json, save_evaluation
-from partseg_engine import SegmentationMetrics, evaluate
+from partseg.experiment_utils import ExperimentRun, append_csv, write_json, save_evaluation
+from partseg.partseg_engine import SegmentationMetrics, evaluate
 
 
 class TinyDataset(Dataset):

@@ -9,9 +9,9 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from analyze_results import export_analysis, part_size_diagnostics
-from experiment_utils import ExperimentRun, save_evaluation
-from partseg_engine import SegmentationMetrics, evaluate
+from tools.analysis.analyze_results import export_analysis, part_size_diagnostics
+from partseg.experiment_utils import ExperimentRun, save_evaluation
+from partseg.partseg_engine import SegmentationMetrics, evaluate
 from test_experiment_records import TinyDataset, RandomModel, NLL
 from types import SimpleNamespace
 

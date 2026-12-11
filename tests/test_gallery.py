@@ -6,7 +6,7 @@ import unittest
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from view_p3 import make_handler
+from tools.viewer.view_p3 import make_handler
 
 
 class FakeGallery:

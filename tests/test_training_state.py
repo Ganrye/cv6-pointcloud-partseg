@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-from training_state import (seed_training, capture_rng_state, restore_rng_state,
+from partseg.training_state import (seed_training, capture_rng_state, restore_rng_state,
                             atomic_save, validate_resume)
 
 

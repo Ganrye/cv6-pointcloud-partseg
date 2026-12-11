@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
-from analyze_results import write_table, part_size_diagnostics
-from experiment_utils import point_palette
+from tools.analysis.analyze_results import write_table, part_size_diagnostics
+from partseg.experiment_utils import point_palette
 
 
 def read_csv(path):
