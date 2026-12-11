@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from experiment_utils import plot_training, plot_categories
+from partseg.experiment_utils import plot_training, plot_categories
 
 
 def main():
@@ -13,7 +13,7 @@ def main():
     parser.add_argument('--run_id', default=None, help='training session ID; default is latest recorded session')
     parser.add_argument('--eval_id', default=None, help='evaluation ID; default is latest recorded evaluation')
     args = parser.parse_args()
-    experiment = Path(__file__).resolve().parent / 'log/part_seg' / args.log_dir
+    experiment = Path(__file__).resolve().parents[2] / 'log/part_seg' / args.log_dir
     made = []
     history = experiment / 'metrics.csv'
     if history.is_file():

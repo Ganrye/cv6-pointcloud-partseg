@@ -9,9 +9,9 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'models')]
 from data_utils.ShapeNetDataLoader import PartNormalDataset
-from partseg_engine import one_hot
+from partseg.partseg_engine import one_hot
 from pointnet_part_seg import get_model, get_loss
-from training_state import seed_training
+from partseg.training_state import seed_training
 
 
 def main():

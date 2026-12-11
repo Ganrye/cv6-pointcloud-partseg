@@ -20,7 +20,7 @@ from matplotlib.lines import Line2D
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def json_value(value):
@@ -100,9 +100,9 @@ class ExperimentRun:
             dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True, timeout=3).strip())
         except (OSError, subprocess.SubprocessError):
             commit, dirty = None, None
-        sources = ['train_partseg.py', 'test_partseg.py', 'experiment_utils.py', 'partseg_engine.py',
-                   'provider.py', 'training_state.py', 'data_utils/ShapeNetDataLoader.py', 'requirements.txt',
-                   'assets/pointcloud_report.html', 'analyze_results.py', 'compare_evaluations.py']
+        sources = ['train_partseg.py', 'test_partseg.py', 'partseg/experiment_utils.py', 'partseg/partseg_engine.py',
+                   'data_utils/provider.py', 'partseg/training_state.py', 'data_utils/ShapeNetDataLoader.py', 'requirements.txt',
+                   'assets/pointcloud_report.html', 'tools/analysis/analyze_results.py', 'tools/analysis/compare_evaluations.py']
         sources += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'models').glob('*.py'))]
         self.config = {
             'schema_version': 1, 'run_id': self.run_id, 'phase': phase, 'status': 'running',
@@ -233,7 +233,7 @@ def plot_pointcloud(sample, path):
 
 
 def save_evaluation(run, summary, categories, shapes, samples):
-    from analyze_results import export_analysis
+    from tools.analysis.analyze_results import export_analysis
     summary = summary.copy()
     analysis = summary.pop('analysis', None)
     export_analysis(run.directory, summary, categories, shapes, analysis)

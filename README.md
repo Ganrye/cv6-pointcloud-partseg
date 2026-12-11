@@ -28,27 +28,45 @@ GPU 检查应输出 `True`。以下命令直接使用项目解释器，无需激
 
 ```text
 cv6-pointcloud-partseg/
-├── train_partseg.py          # 训练入口：train 训练、val 选模、保存最优权重
-├── test_partseg.py           # 测试入口：指标、预测数据与可视化报告
-├── partseg_engine.py         # 训练/评测循环与统一指标计算
-├── experiment_utils.py       # 日志、CSV/JSON、图表和报告导出
-├── plot_results.py           # 不训练，重画已有记录的图表
-├── assets/                  # 离线交互点云报告模板
-├── models/                  # PointNet / PointNet++ 模型与损失
-├── data_utils/
-│   └── ShapeNetDataLoader.py # 数据划分、采样、归一化和读取
-├── provider.py              # 训练数据增强
-├── requirements.txt         # 环境依赖
-├── data/
-│   └── shapenetcore_partanno_segmentation_benchmark_v0_normal/
-│       ├── synsetoffset2category.txt
-│       ├── train_test_split/ # train / val / test 的 JSON 列表
-│       └── 02691156/ ...     # 各类别目录，物体文件为 .txt
-├── log/part_seg/             # 各实验的日志、代码副本和权重
+├── train_partseg.py         # 训练入口，在 val 上选最佳权重
+├── test_partseg.py          # 测试入口，加载权重并导出指标和预测
+├── 打开全量点云查看器.cmd     # Windows 双击打开 P3 查看器
+├── partseg/                 # 训练和测试共用的实现
+│   ├── partseg_engine.py    # 每轮训练、推理与指标计算
+│   ├── training_state.py    # 随机状态、批次顺序与断点恢复
+│   └── experiment_utils.py  # 日志、源码快照、图表和报告
+├── models/                  # PointNet / PointNet++ 网络与损失
+├── data_utils/              # ShapeNetDataLoader.py 读取与采样，provider.py 做数据增强
+├── tools/                   # P2 队列、P3/P4 专项分析与交付工具
+│   ├── analysis/            # 重绘训练曲线、导出评测表、对比两次评测、分析部件
+│   └── viewer/              # P3 点云查看器的启动程序与 HTTP 服务
+├── scripts/windows/         # P2 训练队列快捷命令：状态、暂停、恢复
+├── research/                # 局部复判等研究实验，按实验目录组织
+├── results/                 # 已归档的 P2、P3、P4 报告、表格与示例图
+├── docs/                    # 环境、实验协议、指标解释与操作说明
+├── assets/                  # 网页报告与点云查看器模板
+├── tests/                   # 数据协议、训练恢复、评测与工具测试
+├── requirements.txt         # 训练、测试与可视化依赖
+├── requirements-analysis.txt # 可选的几何分析依赖
+├── data/shapenetcore_partanno_segmentation_benchmark_v0_normal/
+│   ├── synsetoffset2category.txt
+│   ├── train_test_split/    # train / val / test 的物体清单
+│   └── 02691156/ ...        # 各类别的点云 TXT 文件
+├── log/part_seg/            # 本地实验的权重、训练记录与测试输出
 └── .venv/                   # 本地 Python 环境
 ```
 
 数据每行格式为 `x y z nx ny nz part_label`。数据目录名固定，避免多套一层同名文件夹。环境、数据和训练输出均被 Git 忽略。
+
+从项目根目录运行训练和测试脚本。分析工具使用 Python 模块名启动，下面的命令可查看各入口的参数。
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.analysis.plot_results --help          # 重绘已有训练与测试图表
+.\.venv\Scripts\python.exe -m tools.analysis.analyze_results --help       # 从一次评测导出分析表
+.\.venv\Scripts\python.exe -m tools.analysis.compare_evaluations --help   # 对齐并比较两次评测
+.\.venv\Scripts\python.exe -m tools.analysis.analyze_parts --help         # 汇总逐物体、逐部件结果
+.\.venv\Scripts\python.exe -m tools.viewer.start_p3_viewer --help         # 启动或复用本地查看器
+```
 
 ## 项目入口与运行
 
@@ -263,7 +281,7 @@ log/part_seg/<log_dir>/
 只重画已有学习曲线和测试类别柱状图，不重新训练或推理：
 
 ```powershell
-.\.venv\Scripts\python.exe plot_results.py --log_dir pointnet_logs_vis_20261022
+.\.venv\Scripts\python.exe -m tools.analysis.plot_results --log_dir pointnet_logs_vis_20261022
 ```
 
 默认选择最后一个有结构化记录的训练会话和最后一个有指标文件的测试记录。可通过 `--run_id <训练ID>`、`--eval_id <测试ID>` 指定历史记录；图表写回各自目录。旧实验若只有文本日志，需要重新运行才能取得原先未记录的指标。

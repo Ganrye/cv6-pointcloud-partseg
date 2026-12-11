@@ -106,7 +106,7 @@ $env:OMP_NUM_THREADS='8'
 ```powershell
 $a='log/part_seg/P4_XYZ/evaluations/20261031T112504209332Z_73c853'
 $b='log/part_seg/P4_normals/evaluations/20261031T112643836024Z_0509c8'
-.venv\Scripts\python.exe compare_evaluations.py --xyz $a --normals $b --output results/p4_20261030/reproduction --reference_xyz log/part_seg/P4_XYZ/reference_p2 --reference_normals log/part_seg/P4_normals/reference_p2 --no_figures
+.venv\Scripts\python.exe -m tools.analysis.compare_evaluations --xyz $a --normals $b --output results/p4_20261030/reproduction --reference_xyz log/part_seg/P4_XYZ/reference_p2 --reference_normals log/part_seg/P4_normals/reference_p2 --no_figures
 .venv\Scripts\python.exe tools/plot_p4_cases.py --xyz $a --normals $b --cases results/p4_20261030/reproduction/frozen_case_selection.csv --output results/p4_20261030/figures/final
 ```
 

@@ -11,9 +11,9 @@ import time
 
 import torch
 from data_utils.ShapeNetDataLoader import PartNormalDataset, SPLIT_POLICY
-from experiment_utils import ExperimentRun, file_sha256
-from partseg_engine import train_epoch, evaluate
-from training_state import (seed_training, seed_worker, capture_rng_state,
+from partseg.experiment_utils import ExperimentRun, file_sha256
+from partseg.partseg_engine import train_epoch, evaluate
+from partseg.training_state import (seed_training, seed_worker, capture_rng_state,
                             restore_rng_state, atomic_save, validate_resume, ResumableBatchSampler)
 
 ROOT = Path(__file__).resolve().parent

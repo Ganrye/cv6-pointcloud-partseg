@@ -10,7 +10,7 @@ import torch
 import torch.nn.functional as F
 from tqdm import tqdm
 
-import provider
+from data_utils import provider
 
 
 def one_hot(labels, device):

@@ -9,9 +9,9 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from compare_evaluations import compare, point_changes
-from experiment_utils import ExperimentRun, save_evaluation
-from partseg_engine import evaluate
+from tools.analysis.compare_evaluations import compare, point_changes
+from partseg.experiment_utils import ExperimentRun, save_evaluation
+from partseg.partseg_engine import evaluate
 from test_experiment_records import TinyDataset, RandomModel, NLL
 
 

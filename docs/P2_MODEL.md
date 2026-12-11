@@ -46,4 +46,4 @@ $$
 
 本实现的 128×128 特征变换，以及 out1–out5 五层逐点特征拼接，与[作者官方部件分割代码](https://github.com/charlesq34/pointnet/blob/master/part_seg/pointnet_part_seg.py)一致，不应作为相对原版的新增设计。不能将基础网络示意图中的 64 维特征变换直接作为全部部件分割实现的描述。
 
-本地代码依据：[模型及损失](../models/pointnet_part_seg.py)、[T-Net 与正则项](../models/pointnet_utils.py)、[训练和评测](../partseg_engine.py)。
+本地代码依据：[模型及损失](../models/pointnet_part_seg.py)、[T-Net 与正则项](../models/pointnet_utils.py)、[训练和评测](../partseg/partseg_engine.py)。

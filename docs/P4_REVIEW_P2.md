@@ -78,7 +78,7 @@
 
 ## 4. 模型和损失说明与代码的一致性
 
-对照 [P2 模型说明](P2_MODEL.md)、[PointNet 部件分割实现](../models/pointnet_part_seg.py)、[T-Net 与正则项](../models/pointnet_utils.py)和[训练/评测循环](../partseg_engine.py)，确认：
+对照 [P2 模型说明](P2_MODEL.md)、[PointNet 部件分割实现](../models/pointnet_part_seg.py)、[T-Net 与正则项](../models/pointnet_utils.py)和[训练/评测循环](../partseg/partseg_engine.py)，确认：
 
 - A 输入为 3 通道，B 为 6 通道；已知物体类别以 16 维 one-hot 融合。
 - 输入 T-Net 接收全部输入通道、产生 3×3 矩阵；代码只用该矩阵变换 XYZ，再拼回其余特征。

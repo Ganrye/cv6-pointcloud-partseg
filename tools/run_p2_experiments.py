@@ -33,8 +33,8 @@ def main():
     pause_file = JOB / 'PAUSE_REQUESTED'
     deadline = (datetime.fromisoformat(args.deadline_utc.replace('Z', '+00:00')).timestamp()
                 if args.deadline_utc else None)
-    files = ['train_partseg.py', 'training_state.py', 'partseg_engine.py',
-             'experiment_utils.py', 'provider.py', 'data_utils/ShapeNetDataLoader.py']
+    files = ['train_partseg.py', 'partseg/training_state.py', 'partseg/partseg_engine.py',
+             'partseg/experiment_utils.py', 'data_utils/provider.py', 'data_utils/ShapeNetDataLoader.py']
     files += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'models').glob('*.py'))]
 
     def hashes():

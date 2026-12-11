@@ -8,7 +8,7 @@ python tools/control_p2.py pause
 python tools/control_p2.py resume --minutes 75
 ```
 
-resume 默认运行 75 分钟后自动保存并暂停；可通过 --minutes 指定时长。根目录三个 cmd 文件使用当前环境的 python，分别查看状态、暂停和恢复。
+resume 默认运行 75 分钟后自动保存并暂停；可通过 --minutes 指定时长。`scripts/windows/` 中的三个 cmd 文件使用当前环境的 python，分别查看状态、暂停和恢复。
 
 正常暂停在当前完整批次更新结束后，保存模型、优化器、随机状态、批次顺序和累计指标，再退出。确认进程退出后可关闭设备。批次级恢复要求 num_workers=0；每 100 个批次及每轮结束保存 last。强制结束时从最近保存的位置恢复。
 

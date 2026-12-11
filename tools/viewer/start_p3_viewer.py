@@ -10,7 +10,7 @@ from urllib.error import URLError
 from urllib.request import urlopen
 import webbrowser
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[2]
 
 
 def health(url):
@@ -34,7 +34,7 @@ def ensure_running(port=8766, timeout=20):
     stderr=logs/f'{port}.stderr.log'
     flags=(subprocess.CREATE_NO_WINDOW | subprocess.DETACHED_PROCESS) if os.name=='nt' else 0
     with stdout.open('ab') as out,stderr.open('ab') as err:
-        process=subprocess.Popen([sys.executable,'-u',str(ROOT/'view_p3.py'),'--port',str(port)],
+        process=subprocess.Popen([sys.executable,'-u','-m','tools.viewer.view_p3','--port',str(port)],
             cwd=ROOT,stdin=subprocess.DEVNULL,stdout=out,stderr=err,close_fds=True,
             creationflags=flags,start_new_session=os.name!='nt')
     deadline=time.monotonic()+timeout

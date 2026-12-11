@@ -9,8 +9,8 @@ import sys
 
 import torch
 from data_utils.ShapeNetDataLoader import PartNormalDataset
-from experiment_utils import ExperimentRun, file_sha256, save_evaluation
-from partseg_engine import evaluate
+from partseg.experiment_utils import ExperimentRun, file_sha256, save_evaluation
+from partseg.partseg_engine import evaluate
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'models'))
