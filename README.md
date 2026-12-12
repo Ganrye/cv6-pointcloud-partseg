@@ -6,6 +6,12 @@
 
 基于 [PointNet / PointNet++ PyTorch 实现](https://github.com/yanx27/Pointnet_Pointnet2_pytorch)。来源与许可证见 [UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)。
 
+## 双击演示
+
+Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器打开 [离线演示页](assets/demo.html)。页面读取同目录的 `demo_samples.js`，使用已保存的真实预测，离线即可展示。拖动任一视图同步旋转，滚轮缩放，左右方向键切换类别。选择“错误对照”可查看两种预测中标红的错点。
+
+三栏依次展示真实标注、PointNet 基线和局部复判加 MLP 裁决的最终结果。可切换纯 XYZ 与 XYZ 加法向量两条路线。顶部指标来自全部 2,874 个测试物体。演示按纯 XYZ 的物体 IoU 变化，在每类中选取增幅最大、变化居中和降幅最大的物体，共 48 例。两条路线展示相同物体的同一组 2,048 个点。
+
 ## 环境
 
 使用项目根目录的 `.venv`：Python 3.11、PyTorch 2.5.1（CUDA 12.1）、NumPy 1.23.5、tqdm 4.67.1、Matplotlib 3.8.4。训练和测试需要 NVIDIA GPU，当前入口直接使用 CUDA。
@@ -30,6 +36,7 @@ GPU 检查应输出 `True`。以下命令直接使用项目解释器，无需激
 cv6-pointcloud-partseg/
 ├── train_partseg.py         # 训练入口，在 val 上选最佳权重
 ├── test_partseg.py          # 测试入口，加载权重并导出指标和预测
+├── 运行项目演示.cmd          # 离线并排展示真实标注、基线与最终结果
 ├── 打开全量点云查看器.cmd     # Windows 双击打开 P3 查看器
 ├── partseg/                 # 训练和测试共用的实现
 │   ├── partseg_engine.py    # 每轮训练、推理与指标计算
