@@ -2,17 +2,18 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>点云部件分割 · ShapeNetPart</title>
+<title>点云部件分割</title>
 <style>
 *{box-sizing:border-box}
 :root{
-  --accent:#116654;
-  --line:#d5dedb;
+  --accent:#2069a8;
+  --line:#cedff0;
+  --tint:#e1f1ff;
   --kai:"KaiTi","楷体","STKaiti","Kaiti SC","Microsoft YaHei",serif;
   font:17px/1.4 "Segoe UI",var(--kai);
   font-variant-numeric:tabular-nums;
-  color:#192f37;
-  background:#f4f6f3;
+  color:#1b3653;
+  background:#f0f7ff;
 }
 body,h1,h2,p{margin:0}
 main{
@@ -21,27 +22,26 @@ main{
   height:min(100dvh,1120px);
   padding-bottom:clamp(12px,2vh,24px);
   display:grid;
-  grid-template-rows:auto auto auto minmax(330px,1fr) auto auto;
+  grid-template-rows:auto auto auto minmax(305px,1fr) auto;
 }
 header,.tools,.row,.actions,.legend,.switch,.foot,.score{display:flex;align-items:center;gap:12px}
 header,.tools,.foot{justify-content:space-between;flex-wrap:wrap}
 header{padding:clamp(16px,2.6vh,32px) 0}
 .row,.actions,.legend{flex-wrap:wrap;gap:9px}
-.mark{width:36px;height:36px;color:var(--accent)}
+.mark{width:36px;height:36px;color:#469ce4}
 h1{font:700 clamp(28px,2.4vw,38px)/1.2 var(--kai);letter-spacing:.055em}
-.brand{font:italic 19px Georgia,serif;color:#556b6d;border-left:1px solid #b9c9c4;padding-left:17px;margin-left:6px}
 button,select{
   font:inherit;color:inherit;cursor:pointer;background:#fff;
-  border:1px solid #cfdad6;border-radius:9px;
+  border:1px solid var(--line);border-radius:9px;
   min-height:42px;padding:6px 14px;
 }
 button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
-button:focus-visible,select:focus-visible{outline:3px solid #50a9d6;outline-offset:2px}
-.switch{gap:0;border-radius:11px;background:#e2e9e6;padding:4px}
-.switch button{border:0;background:transparent;min-height:34px;padding:4px 15px;color:#435b60}
-.switch button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #17352d21;font-weight:600}
-#fullscreen,#spin[aria-pressed=true]{background:var(--accent);color:white;border-color:transparent}
-#fullscreen:hover,#spin[aria-pressed=true]:hover{background:#084e40}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #50a9d6;outline-offset:2px}
+.switch{gap:0;border-radius:11px;background:#dcecfb;padding:4px}
+.switch button{border:0;background:transparent;min-height:34px;padding:4px 15px;color:#425e7a}
+.switch button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #254b7921;font-weight:600}
+#fullscreen,#spin[aria-pressed=true]{background:#c9e6ff;color:#15578e;border-color:#abd6fc;font-weight:600}
+#fullscreen:hover,#spin[aria-pressed=true]:hover{background:#b7ddff}
 #fullscreen{display:flex;gap:9px;align-items:center}
 .metrics{
   display:grid;grid-template-columns:.79fr 1fr 1fr;align-items:center;
@@ -51,14 +51,13 @@ button:focus-visible,select:focus-visible{outline:3px solid #50a9d6;outline-offs
 .metrics>div{padding:0 clamp(18px,2vw,36px)}
 .metrics>div+div{border-left:1px solid var(--line)}
 .metrics b{display:block;font-size:21px;letter-spacing:.04em;margin-bottom:5px}
-.muted,small,.foot{color:#51666d;font-size:16px}
-.muted{color:#344e54;font-weight:600}
-.muted span{font-weight:400;color:#62787b;font-size:14px;margin-left:10px}
+.muted,small,.foot{color:#4b6480;font-size:16px}
+.muted{color:#344f6d;font-weight:600}
 .score{gap:clamp(7px,.85vw,16px);line-height:1.25;margin-top:4px}
 .score strong{font-size:clamp(21px,2vw,32px);font-weight:600;letter-spacing:-.03em}
-.score i{font:20px "Segoe UI",sans-serif;color:#7a9091}
+.score i{font:20px "Segoe UI",sans-serif;color:#7495b8}
 .score strong:last-of-type,.gain{color:var(--accent)}
-.score span{background:#e4f4eb;color:#0a6951;font-size:15px;border-radius:6px;padding:4px 9px;font-weight:600;white-space:nowrap}
+.score span{background:var(--tint);color:var(--accent);font-size:15px;border-radius:6px;padding:4px 9px;font-weight:600;white-space:nowrap}
 .tools{margin:clamp(14px,2vh,24px) 0}
 .arrow{font:24px/1 "Segoe UI",sans-serif;width:40px;padding:0 0 4px}
 #category{font-weight:600}
@@ -69,7 +68,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #50a9d6;outline-offs
 }
 .panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-height:0}
 .pane{
-  display:grid;grid-template-rows:auto auto minmax(0,1fr);
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;
   background:radial-gradient(ellipse at 50% 57%,#21384b,#101f2d 74%);
   --inset:clamp(14px,1.7vw,28px);
 }
@@ -77,17 +76,22 @@ button:focus-visible,select:focus-visible{outline:3px solid #50a9d6;outline-offs
 .caption{display:flex;justify-content:space-between;align-items:center;padding:var(--inset) var(--inset) 0;gap:5px;line-height:28px}
 h2{font-size:22px;letter-spacing:.04em}
 .caption strong{font-size:21px;font-weight:600}
-.pane:last-child h2,.pane:last-child strong{color:#78e5c3}
+.pane:last-child h2,.pane:last-child strong{color:#93d2ff}
 .pane p{font-size:15px;line-height:22px;margin:4px var(--inset) 0;color:#b6c9d7}
 canvas{width:100%;height:100%;min-height:0;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-.legend{min-height:54px;padding:9px 16px;border-top:1px solid #344855;justify-content:center;gap:22px;color:#e1eaf2}
+.legend{flex-shrink:0;min-height:54px;padding:9px 16px;border-top:1px solid #344855;justify-content:center;gap:22px;color:#e1eaf2}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{width:12px;height:12px;border-radius:50%}
-.foot{margin-top:15px;gap:8px}
+details{margin-top:10px;background:var(--tint);border:1px solid var(--line);border-radius:11px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;padding:7px 16px;border-radius:10px;text-align:center}
+summary:hover{background:#d3ebff}
+details[open]{background:white;padding-bottom:10px}
+details[open] summary{background:var(--tint);border-radius:10px 10px 0 0}
+.foot{margin:10px 16px 0;gap:8px}
 #changes{display:flex;flex-wrap:wrap;gap:3px 1em;font-size:18px;font-weight:600}
 .loss{color:#b44333}
-.foot:last-child{font-size:15px;margin-top:7px;color:#5c7076}
+.foot:last-child{font-size:15px;margin-top:7px;color:#526c88}
 #identity{overflow-wrap:anywhere}
 [hidden]{display:none!important}
 
@@ -97,7 +101,9 @@ canvas:active{cursor:grabbing}
   .tools{margin:12px 0}
   .pane{--inset:16px}
   .legend{min-height:44px}
-  .foot{margin-top:10px}
+  details{margin-top:7px}
+  summary{padding:5px 12px}
+  .foot{margin-top:6px}
   .foot:last-child{margin-top:4px}
 }
 @media(max-width:1190px){
@@ -118,20 +124,17 @@ canvas:active{cursor:grabbing}
   .pane{--inset:10px}
   h2,.caption strong{font-size:17px}
   .pane p{font-size:14px}
-  .brand{display:none}
   .foot{font-size:15px}
   #changes{font-size:16px}
 }
 @media(max-width:760px){
   main{display:block;height:auto;width:100%;padding:0 12px 18px}
   header{padding:14px 0}
-  .brand{display:block;font-size:16px;padding-left:10px;margin-left:0}
   .mark{width:28px;height:28px}
   h1{font-size:24px}
   .metrics{padding:12px 0}
   .metrics>div{padding:0 9px}
   .metrics b,.metrics small{display:block;margin:0}
-  .muted span{display:block;margin:0;font-size:13px}
   .score{flex-wrap:wrap;gap:3px}
   .score strong{font-size:16px}
   .score i{font-size:14px}
@@ -156,7 +159,6 @@ canvas:active{cursor:grabbing}
   #changes{column-gap:12px}
 }
 @media(max-width:374px){
-  .brand{display:none}
   .actions,.tools .row{gap:4px}
   button,select,.switch button{font-size:14px;padding-inline:4px}
   .score strong{font-size:14px}
@@ -173,11 +175,11 @@ canvas:active{cursor:grabbing}
         <circle cx="4" cy="21" r="2"/><circle cx="18" cy="21" r="3"/><circle cx="32" cy="21" r="2"/>
         <circle cx="11" cy="26" r="2.5"/><circle cx="25" cy="26" r="2.5"/><circle cx="18" cy="31" r="3"/>
       </svg>
-      <h1>点云部件分割</h1><span class="brand">ShapeNetPart</span>
+      <h1>点云部件分割</h1>
     </div>
     <div class="actions">
       <div class="switch" id="route" aria-label="输入特征">
-        <button aria-pressed="true">XYZ</button><button aria-pressed="false">XYZ + 法向量</button>
+        <button aria-pressed="true">仅坐标</button><button aria-pressed="false">坐标与法向量</button>
       </div>
       <button id="fullscreen">
         <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true">
@@ -189,16 +191,16 @@ canvas:active{cursor:grabbing}
   </header>
   <section class="metrics">
     <div><b>全测试集表现</b><small id="scope"></small></div>
-    <div><p class="muted">实例平均交并比<span>Instance mIoU</span></p><div class="score" id="instance"></div></div>
-    <div><p class="muted">类别平均交并比<span>Class mIoU</span></p><div class="score" id="macro"></div></div>
+    <div><p class="muted">实例平均交并比</p><div class="score" id="instance"></div></div>
+    <div><p class="muted">类别平均交并比</p><div class="score" id="macro"></div></div>
   </section>
   <div class="tools">
     <div class="row">
       <button class="arrow" id="prev" aria-label="上一类" title="上一类（←）">‹</button>
       <select id="category" aria-label="物体类别"></select>
       <button class="arrow" id="next" aria-label="下一类" title="下一类（→）">›</button>
-      <select id="example" aria-label="按纯 XYZ 的物体 IoU 增幅选例">
-        <option>XYZ 增幅最大</option><option>XYZ 增幅中位</option><option>XYZ 降幅最大</option>
+      <select id="example" aria-label="按仅用坐标时的物体交并比变化选例">
+        <option>仅坐标 · 增幅最大</option><option>仅坐标 · 增幅中位</option><option>仅坐标 · 降幅最大</option>
       </select>
     </div>
     <div class="actions">
@@ -210,13 +212,16 @@ canvas:active{cursor:grabbing}
   <section id="stage">
     <div class="panes">
       <div class="pane"><div class="caption"><h2>真实标注</h2></div><p id="count"></p><canvas aria-label="真实分割"></canvas></div>
-      <div class="pane"><div class="caption"><h2>基线模型</h2><strong id="before"></strong></div><p>PointNet 初判 · Baseline</p><canvas aria-label="基线预测"></canvas></div>
-      <div class="pane"><div class="caption"><h2>项目最终效果</h2><strong id="after"></strong></div><p>PointNet + 局部复判 + MLP 裁决</p><canvas aria-label="最终预测"></canvas></div>
+      <div class="pane"><div class="caption"><h2>基线模型</h2><strong id="before"></strong></div><p title="PointNet">逐点初判</p><canvas aria-label="基线预测"></canvas></div>
+      <div class="pane"><div class="caption"><h2>项目最终效果</h2><strong id="after"></strong></div><p title="PointNet + 局部复判 + MLP 裁决">局部复判 → 多层感知机裁决</p><canvas aria-label="最终预测"></canvas></div>
     </div>
     <div class="legend" id="legend"></div>
   </section>
-  <div class="foot"><div id="changes" aria-live="polite"></div><span>拖动同步旋转　·　滚轮缩放　·　← → 切换类别</span></div>
-  <div class="foot"><span id="identity"></span><span>按纯 XYZ 的物体 IoU 变化选例，两条路线展示同一物体。</span></div>
+  <details>
+    <summary>样例详情与操作说明</summary>
+    <div class="foot"><div id="changes" aria-live="polite"></div><span>拖动同步旋转　·　滚轮缩放　·　← → 切换类别</span></div>
+    <div class="foot"><span id="identity"></span><span>按仅用坐标时的交并比变化选例，两种输入展示同一物体。</span></div>
+  </details>
 </main>
 <script src="demo_samples.js"></script>
 <script>
@@ -268,11 +273,11 @@ function update() {
     el(id).innerHTML = '<strong>'+percent(start)+'</strong><i>→</i><strong>'+percent(end)+'</strong><span>'+difference(end-start)+'</span>';
   }
   el('count').textContent = sample.points.length.toLocaleString('en-US')+' 个采样点 · '+parts.length+' 个合法部件';
-  el('before').textContent = 'IoU '+percent(oldScore);
-  el('after').textContent = 'IoU '+percent(newScore);
-  el('changes').innerHTML = '<span>本例 IoU '+difference(newScore-oldScore)+'</span> <span>纠正 '+fixed+' 点</span> <span>新增错误 '+harmed+' 点</span>';
+  el('before').textContent = '交并比 '+percent(oldScore);
+  el('after').textContent = '交并比 '+percent(newScore);
+  el('changes').innerHTML = '<span>本例交并比 '+difference(newScore-oldScore)+'</span> <span>纠正 '+fixed+' 点</span> <span>新增错误 '+harmed+' 点</span>';
   el('changes').className = newScore >= oldScore ? 'gain' : 'loss';
-  el('identity').textContent = '物体 ID　'+sample.id;
+  el('identity').textContent = '物体编号　'+sample.id;
   colors = new Map(parts.map((part,i) => [part,palette[i]]));
   el('legend').replaceChildren();
   const legend = parts.map(p => ['部件 '+p,colors.get(p)]);
@@ -395,7 +400,7 @@ document.onkeydown = e => {
   if (e.key==='ArrowRight') step(1);
   if (e.key==='ArrowLeft') step(-1);
 };
-for (const [key,name] of Object.entries(names)) el('category').add(new Option(name+' · '+key,key));
+for (const [key,name] of Object.entries(names)) el('category').add(new Option(name,key));
 el('scope').textContent = dataset.total.toLocaleString('en-US')+' 个物体 · 16 类　基线 → 最终';
 choose();
 const observer = new ResizeObserver(draw);
