@@ -8,9 +8,41 @@
 
 ## 双击演示
 
-Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器打开 [离线演示页](assets/demo.html)。页面读取同目录的 `demo_samples.js`，使用已保存的真实预测，离线即可展示。拖动任一视图同步旋转，滚轮缩放，左右方向键切换类别。选择“错误对照”可查看两种预测中标红的错点。
+Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器打开 [离线演示页](assets/demo.html)。页面读取同目录的 `demo_samples.js` 和 `part_names.js`，使用已保存的真实预测，离线即可展示。拖动任一视图同步旋转，滚轮缩放，左右方向键切换类别。选择“错误对照”可查看两种预测中标红的错点。
 
 三栏依次展示真实标注、PointNet 基线和局部复判加 MLP 裁决的最终结果。可切换纯 XYZ 与 XYZ 加法向量两条路线。顶部指标来自全部 2,874 个测试物体。演示按纯 XYZ 的物体 IoU 变化，在每类中选取增幅最大、变化居中和降幅最大的物体，共 48 例。两条路线展示相同物体的同一组 2,048 个点。
+
+### 交互式点云查看器
+
+双击 `打开全量点云查看器.cmd` 或直接打开 [docs/index.html](docs/index.html)。页面自带 16 类共 160 件物体，每件包含同一组 2,048 个点、真实标注和四组预测，无需启动 Python 服务。双击脚本时，若本机有 `log/p3_viewer/index.html`，还可点“查看全量”切换到 2,874 件，再点“返回精选”。
+
+默认按**右侧模型的物体 IoU 从高到低**排序，选择框显示分数。切换“仅坐标”“坐标与法向量”“基线间对比”时按当前结果重新排序。如需查看相对基线进步最大的案例，选择“提升最大优先”。拖动、滚轮同步控制三栏视角，点击“错误对照”查看红色错点。搜索支持物体名称、编号、原始 ID 和部件名。[部件中文名](assets/part_names.js)依据标注区域概括，仅用于展示。
+
+每类先按仅坐标路线的物体 IoU 变化选取两端、上下四分位和中位附近的 5 件样例，再补入其余物体中最终 IoU 最高的 5 件。精选样例偏向高分，页面底部的全测试集统计仍使用全部 2,874 件物体。
+
+### 直接在当前仓库发布
+
+1. 确认有权公开展示并分发这些点云。页面内嵌可提取的坐标、标签及预测，详见 [ShapeNet 使用条款](https://huggingface.co/spaces/ShapeNet/README/blob/main/TERMS.md)。
+2. 将 `docs/index.html` 和 `docs/.nojekyll` 一起推送到发布分支。打开 **Settings → Pages → Build and deployment**，选择 **Deploy from a branch**，选刚推送的分支和 **/docs**，点击 **Save**。该目录的其他文件也会发布。详见 [GitHub Pages 发布设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+3. 部署完成后点击 **Visit site**。本仓库的默认地址为 [在线点云演示](https://ganrye.github.io/cv6-pointcloud-partseg/)。后续更新同一发布分支的 `docs/index.html` 即可。线上展示 160 件样例，无需上传 `log/`、权重或训练数据目录。
+
+<details>
+<summary>从四组评测结果重新生成页面</summary>
+
+在项目根目录运行以下 PowerShell 命令。更换模型时将目录换成使用相同采样和投票设置、带 `--save_all_predictions` 的评测结果。第一条导出命令生成仓库页面，第二条生成仅保存在本机的全量页面。
+
+```powershell
+$galleryRuns = @(
+    '--xyz', 'log/part_seg/P3_offline_20261216/XYZ/evaluations/20261216T092122133211Z_f21b54',
+    '--normals', 'log/part_seg/P3_offline_20261216/XYZ_normals/evaluations/20261216T092241025838Z_60ff5f',
+    '--xyz-final', 'log/part_seg/pointnet_xyz_b/evaluations/20261201T120018541375Z_232bca',
+    '--normals-final', 'log/part_seg/normals_local_gate_20261201/mlp/evaluations/20261201T122140167023Z_8878b0'
+)
+.\.venv\Scripts\python.exe -m tools.viewer.export_p3_html @galleryRuns --per-category 10 --output docs/index.html
+.\.venv\Scripts\python.exe -m tools.viewer.export_p3_html @galleryRuns --per-category 0 --output log/p3_viewer/index.html
+```
+
+</details>
 
 ## 环境
 
@@ -46,11 +78,11 @@ cv6-pointcloud-partseg/
 ├── data_utils/              # ShapeNetDataLoader.py 读取与采样，provider.py 做数据增强
 ├── tools/                   # P2 队列、P3/P4 专项分析与交付工具
 │   ├── analysis/            # 重绘训练曲线、导出评测表、对比两次评测、分析部件
-│   └── viewer/              # P3 点云查看器的启动程序与 HTTP 服务
+│   └── viewer/              # 点云页面导出、查看器启动程序与 HTTP 服务
 ├── scripts/windows/         # P2 训练队列快捷命令：状态、暂停、恢复
 ├── research/                # 局部复判等研究实验，按实验目录组织
 ├── results/                 # 已归档的 P2、P3、P4 报告、表格与示例图
-├── docs/                    # 环境、实验协议、指标解释与操作说明
+├── docs/                    # 交互式展示首页、实验协议与操作说明
 ├── assets/                  # 网页报告与点云查看器模板
 ├── tests/                   # 数据协议、训练恢复、评测与工具测试
 ├── requirements.txt         # 训练、测试与可视化依赖

@@ -223,6 +223,7 @@ details[open] summary{background:var(--tint);border-radius:10px 10px 0 0}
     <div class="foot"><span id="identity"></span><span>按仅用坐标时的交并比变化选例，两种输入展示同一物体。</span></div>
   </details>
 </main>
+<script src="part_names.js"></script>
 <script src="demo_samples.js"></script>
 <script>
 'use strict';
@@ -280,7 +281,7 @@ function update() {
   el('identity').textContent = '物体编号　'+sample.id;
   colors = new Map(parts.map((part,i) => [part,palette[i]]));
   el('legend').replaceChildren();
-  const legend = parts.map(p => ['部件 '+p,colors.get(p)]);
+  const legend = parts.map(p => [partNames[p],colors.get(p)]);
   if (errors) legend.push(['预测正确','#97acbd'],['预测错误','#ff6859']);
   for (const [text,color] of legend) {
     const span = document.createElement('span'), dot = document.createElement('i');

@@ -2,6 +2,7 @@
 setlocal
 cd /d "%~dp0"
 if not exist "assets\demo.html" goto missing
+if not exist "assets\part_names.js" goto missing
 if not exist "assets\demo_samples.js" goto missing
 start "" "%~dp0assets\demo.html"
 if errorlevel 1 goto failed

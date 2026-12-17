@@ -11,6 +11,12 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 
 
+def gallery_template():
+    template = (ROOT / 'assets/p3_gallery.html').read_text(encoding='utf-8')
+    labels = (ROOT / 'assets/part_names.js').read_text(encoding='utf-8')
+    return template.replace('<script src="part_names.js"></script>', f'<script>{labels}</script>')
+
+
 def read_csv(path):
     with Path(path).open(encoding='utf-8-sig',newline='') as stream:
         return list(csv.DictReader(stream))
@@ -67,7 +73,7 @@ def make_handler(gallery):
             route=urlparse(self.path)
             try:
                 if route.path=='/':
-                    content=(ROOT/'assets/p3_gallery.html').read_bytes()
+                    content=gallery_template().encode('utf-8')
                     kind='text/html; charset=utf-8'
                 elif route.path=='/api/health':
                     content=json.dumps({'service':'p3-gallery','objects':len(gallery.objects)}).encode('utf-8')

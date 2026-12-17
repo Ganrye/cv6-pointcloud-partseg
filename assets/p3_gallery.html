@@ -1,40 +1,409 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>P3 · 全量点云与部件对照</title>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点云部件分割对照</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172335;font:14px system-ui,sans-serif}main{max-width:1700px;margin:auto;padding:24px}h1{font-size:26px;margin:6px 0}h2{font-size:19px}p{line-height:1.65;color:#536276}.panel{background:white;border:1px solid #dce3eb;border-radius:12px;padding:18px;margin:16px 0}.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:grid;gap:6px;color:#536276;font-size:12px}select,input,button{font:14px system-ui;border:1px solid #bfcbd8;border-radius:6px;background:white;padding:9px;color:#172335}button{cursor:pointer}button:hover{background:#eef3f8}button:disabled{opacity:.4;cursor:default}#object{max-width:650px;width:100%}.wide{flex:1;min-width:300px}.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.view h3{font-size:14px;text-align:center}.view canvas{display:block;width:100%;height:320px;touch-action:none;cursor:grab;background:#fbfcfe;border-radius:8px}.numbers{display:flex;gap:24px;flex-wrap:wrap}.numbers strong{display:block;font-size:24px;color:#205bb8}.muted{font-size:12px;color:#6c7887}.positive{color:#15803d}.negative{color:#bd2633}.table-scroll{overflow:auto;max-height:530px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid #e4eaf0;text-align:right}th{background:#f1f5f9;position:sticky;top:0}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#f0f6ff}#objectParts tr{cursor:pointer}#legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}#error{color:#b91c1c;white-space:pre-wrap}details summary{cursor:pointer;font-size:16px}a{color:#205bb8}@media(max-width:1000px){.views{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){main{padding:12px}.views{grid-template-columns:1fr 1fr}.view canvas{height:260px}}
+*{box-sizing:border-box}
+:root{--blue:#2169ac;--line:#cfdfef;--kai:"KaiTi","楷体","Kaiti SC","Microsoft YaHei",serif;
+  background:#f0f6fd;color:#1d3752;font:17px/1.4 "Segoe UI",var(--kai);font-variant-numeric:tabular-nums}
+body,h2,p{margin:0}
+main{width:min(94%,1640px);margin:auto;padding:clamp(14px,2.6vh,30px) 0}
+.row,.group,.switch,.caption,#legend,#summary,#legend span{display:flex;align-items:center}
+.row,.group,#summary,#legend{flex-wrap:wrap;gap:10px}
+.row,.caption{justify-content:space-between}
+.row+.row{margin-top:14px}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:9px;
+  height:40px;padding:4px 12px;min-width:0;cursor:pointer}
+input{width:135px;cursor:text}
+button:hover,select:hover{border-color:#79b4e9;color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #68acf1;outline-offset:2px}
+.switch{padding:4px;background:#dbeafa;border-radius:11px}
+.switch button{border:0;height:34px;background:none;padding:3px 15px;color:#3d5d7f}
+.switch button[aria-pressed=true]{background:white;color:var(--blue);font-weight:bold;box-shadow:0 1px 4px #19467e20}
+#object{font-weight:bold;min-width:235px;max-width:100%}
+#prev,#next{font:24px/1 "Segoe UI";padding:0 13px 5px}
+#scope{font-size:16px;color:var(--blue);text-underline-offset:4px}
+#summary{margin:15px 2px 12px;gap:22px;color:#506884}
+#summary strong{font-size:19px;color:var(--blue)}
+#summary .down,.down{color:#b44039}
+.up{color:var(--blue)}
+#error{color:#aa382e}
+.stage{border-radius:16px;background:#101f2e;color:#f6faff;overflow:hidden}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.view{background:radial-gradient(ellipse at 50% 55%,#213a51,#101f2e 75%)}
+.view+.view{border-left:1px solid #344b60}
+.caption{padding:18px clamp(14px,1.5vw,28px) 0;gap:4px;line-height:30px}
+h2{font-size:22px;letter-spacing:.035em}
+.caption strong{font-size:21px;font-weight:600}
+.view:last-child .caption{color:#95d5ff}
+.view p{margin:2px clamp(14px,1.5vw,28px) 0;color:#bfd3e5;font-size:15px}
+canvas{width:100%;height:clamp(270px,calc(100dvh - 425px),665px);display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#legend{justify-content:center;gap:12px 24px;min-height:48px;padding:9px 14px;border-top:1px solid #344b60}
+#legend span{gap:7px}
+#legend i{width:12px;height:12px;border-radius:50%}
+details{background:white;border:1px solid var(--line);border-radius:11px;margin-top:10px}
+summary{cursor:pointer;padding:11px 17px;font-weight:600;color:#325e89}
+summary:hover{color:var(--blue)}
+details p{margin:0 16px 8px;color:#536982;font-size:15px}
+.scroll{overflow:auto;max-height:420px;margin:0 14px 14px}
+table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;text-align:right}
+td,th{border-bottom:1px solid #e0ebf5;padding:10px}
+th{background:#eef6ff;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:#f1f8ff}
+#objectParts tr{cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:1220px){
+ main{width:96%}
+ button,select,input,.switch button{font-size:16px;padding-inline:8px}
+ .group,.row{gap:6px}
+ input{width:113px}
+ h2,.caption strong{font-size:19px}
+}
+@media(max-width:990px){
+ .caption{padding:12px 10px 0}
+ .view p{margin-inline:10px;font-size:14px}
+ h2,.caption strong{font-size:17px}
+ .row+.row{margin-top:8px}
+ #summary{gap:6px 15px}
+}
+@media(max-height:790px) and (min-width:991px){
+ main{padding:14px 0}
+ .row+.row{margin-top:10px}
+ #summary{margin:10px 2px}
+ .caption{padding-top:12px}
+ canvas{height:clamp(245px,calc(100dvh - 392px),410px)}
+ summary{padding:9px 14px}
+}
+@media(max-width:760px){
+ main{width:94%}
+ .views{grid-template-columns:1fr}
+ .view+.view{border-left:0;border-top:1px solid #344b60}
+ canvas{height:260px}
+ .group,.switch{width:100%}
+ .group>*{flex:auto}
+ .switch button{flex:1;padding-inline:4px;font-size:15px}
+ #route button{white-space:nowrap}
+ #summary,#summary strong{font-size:16px}
+ #object{min-width:0;width:62%}
+ #legend{gap:8px 14px}
+}
 </style>
 <main>
-<p class="muted">计算机视觉课程 · P3 评测与分析</p><h1>全量点云与法向量效果对照</h1>
-<p>逐物体查看 GT、XYZ 与法向量预测，并查看每类每部件的效果。两组使用完全相同的采样点；每组只有一个训练种子。</p>
-<div class="panel numbers"><div><strong id="total">—</strong>测试物体</div><div><strong>2048</strong>每物体采样点</div><div><strong id="filtered">—</strong>当前筛选</div><div><strong id="seen">—</strong>本浏览器已查看</div></div>
-<div class="panel">
-<div class="toolbar">
-<label>物体类别<select id="category"><option value="">全部类别</option></select></label>
-<label>变化<select id="outcome"><option value="all">全部</option><option value="gain">mIoU 改善</option><option value="drop">mIoU 退化</option><option value="drop10">mIoU 下降至少10个百分点</option><option value="large_error">至少10%点变错且净错误增加</option><option value="tie">持平</option></select></label>
-<label>排序<select id="sort"><option value="drop">退化最大优先</option><option value="gain">改善最大优先</option><option value="normal">法向量分数最低优先</option><option value="xyz">XYZ 分数最低优先</option><option value="id">物体 ID</option></select></label>
-<label>搜索物体 ID<input id="search" placeholder="输入 ID 片段"></label>
-</div>
-<div class="toolbar" style="margin-top:14px"><button id="prev">← 上一个</button><label class="wide">选择物体<select id="object"></select></label><button id="next">下一个 →</button><button id="reset">恢复视角</button><label>部件高亮<select id="part"><option value="">全部部件</option></select></label></div>
-<p id="details"></p><p class="muted">拖动任一视图同步旋转，滚轮缩放。部件高亮时，GT 属于该部件或当前图预测为该部件的点保持颜色，其余淡化。红色为错点。已查看进度仅保存在本浏览器。</p>
-<div class="views"><div class="view"><h3>真实标签 GT</h3><canvas></canvas></div><div class="view"><h3>XYZ 预测</h3><canvas></canvas></div><div class="view"><h3>XYZ＋法向量预测</h3><canvas></canvas></div><div class="view"><h3>XYZ 错误</h3><canvas></canvas></div><div class="view"><h3>法向量错误</h3><canvas></canvas></div></div>
-<div id="legend"></div><p id="error"></p>
-</div>
-<div class="panel"><h2>当前物体 · 每个合法部件</h2><p class="muted">点击一行可高亮对应部件。GT 点数为采样后数量；GT 和预测均缺失时 IoU=1。</p><div class="table-scroll"><table><thead><tr><th>部件</th><th>GT 点数</th><th>XYZ 预测点数</th><th>法向量预测点数</th><th>XYZ IoU</th><th>法向量 IoU</th><th>差值 / 百分点</th></tr></thead><tbody id="objectParts"></tbody></table></div></div>
-<div class="panel"><h2>类别 → 部件 · 全测试集统计</h2><p>下表跟随类别筛选。主要比较 <b>GT 中存在该部件的物体</b>上的平均部件 IoU；不把双缺失的 1 混进来。它是诊断指标，不代替官方 mIoU。完全未预测＝GT 存在但预测点数为零。</p><div class="table-scroll"><table><thead><tr><th>类别 / 部件</th><th>GT 存在物体数</th><th>XYZ 平均 IoU</th><th>法向量平均 IoU</th><th>差值 / 百分点</th><th>完全未预测 XYZ→法向量</th><th>GT 缺失误预测 XYZ→法向量</th></tr></thead><tbody id="classParts"></tbody></table></div></div>
-<p class="muted">颜色对应全局部件编号，尚未核实语义名称。先看每类中等与失败案例，再查看差值极端物体；事后极值不能代表总体。页面只读取本地结果，不上传点云。</p>
+  <div class="row">
+    <div class="switch" id="route" role="group" aria-label="对比方式"></div>
+    <div class="group">
+      <select id="category" aria-label="物体类别"><option value="">全部类别</option></select>
+      <select id="outcome" aria-label="筛选变化">
+        <option value="all">全部变化</option><option value="gain">交并比提升</option>
+        <option value="drop">交并比下降</option><option value="drop10">下降至少 10 个百分点</option>
+        <option value="large_error">误改至少 10% 且错点增加</option><option value="tie">交并比持平</option>
+      </select>
+      <select id="sort" aria-label="排序">
+        <option value="best">最终得分从高到低</option>
+        <option value="gain">提升最大优先</option><option value="drop">下降最大优先</option>
+        <option value="left">基线分数最低优先</option><option value="right">最终分数最低优先</option>
+        <option value="id">按编号排序</option>
+      </select>
+      <input id="search" type="search" placeholder="物体或部件" aria-label="搜索物体编号、名称、原始标识或类别的部件名">
+    </div>
+  </div>
+  <div class="row">
+    <div class="group">
+      <button id="prev" aria-label="上一个物体">‹</button>
+      <select id="object" aria-label="选择物体"></select>
+      <button id="next" aria-label="下一个物体">›</button>
+      <a id="scope" hidden></a>
+    </div>
+    <div class="group">
+      <div class="switch" id="mode" role="group" aria-label="显示方式">
+        <button aria-pressed="true">部件分割</button><button aria-pressed="false">错误对照</button>
+      </div>
+      <select id="part" aria-label="部件高亮"><option value="">全部部件</option></select>
+      <button id="reset">重置视角</button>
+    </div>
+  </div>
+  <div id="summary" aria-live="polite"></div>
+  <div id="error" role="alert"></div>
+  <section class="stage">
+    <div class="views">
+      <div class="view"><div class="caption"><h2>真实标注</h2></div><p id="name"></p><canvas aria-label="真实标注"></canvas></div>
+      <div class="view"><div class="caption"><h2 id="left"></h2><strong id="before"></strong></div><p id="leftInfo"></p><canvas></canvas></div>
+      <div class="view"><div class="caption"><h2 id="right"></h2><strong id="after"></strong></div><p id="rightInfo"></p><canvas></canvas></div>
+    </div>
+    <div id="legend"></div>
+  </section>
+  <details>
+    <summary>当前物体的部件明细</summary>
+    <p>点击表格行可高亮部件。标注和预测都缺失时，交并比记为 1。</p>
+    <div class="scroll"><table><thead><tr id="objectHead"></tr></thead><tbody id="objectParts"></tbody></table></div>
+  </details>
+  <details>
+    <summary>全测试集的类别与部件统计</summary>
+    <p>按所选类别统计，仅在标注包含该部件的物体上计算平均交并比。遗漏和误收的数量按左、右模型顺序显示。</p>
+    <div class="scroll"><table><thead><tr id="classHead"></tr></thead><tbody id="classParts"></tbody></table></div>
+  </details>
 </main>
+<script src="part_names.js"></script>
+<script id="gallery-source">
+async function loadMetadata(){
+  const response=await fetch('/api/metadata');
+  if(!response.ok)throw Error('无法读取结果索引');
+  const data=await response.json();
+  const objects=data.objects.map(r=>({object_id:r.object_id,category:r.category,
+    scores:[+r.xyz_iou,+r.normal_iou],changes:[[+r.wrong_to_right,+r.right_to_wrong]]}));
+  const parts=data.parts.map(r=>({category:r.category,part:+r.part,
+    stats:['xyz','normal'].map(k=>[+r.gt_present_objects,r[k+'_mean_iou_present']*r.gt_present_objects,
+      +r[k+'_completely_unpredicted'],+r[k+'_false_present']])}));
+  return {pairs:[[0,1]],objects,parts};
+}
+async function loadCloud(row){
+  const response=await fetch('/api/cloud?id='+encodeURIComponent(row.object_id));
+  if(!response.ok)throw Error('读取失败：'+response.status);
+  const data=await response.json();
+  return {points:data.points,truth:data.truth,labels:[data.xyz,data.normals]};
+}
+</script>
 <script>
-const $=id=>document.getElementById(id), pct=x=>x===''||x===null?'—':(100*Number(x)).toFixed(2)+'%', pp=x=>x===''||x===null?'—':(Number(x)>=0?'+':'')+Number(x).toFixed(2);
-let meta,active,list=[],yaw=-.9,pitch=.35,zoom=1,request=0,visited=new Set(),storageKey='';
-const palette=['#2563eb','#f97316','#16a34a','#a855f7','#e11d48','#06b6d4'];
+'use strict';
+const $=id=>document.getElementById(id);
+const names={Airplane:'飞机',Bag:'包袋',Cap:'帽子',Car:'汽车',Chair:'椅子',Earphone:'耳机',Guitar:'吉他',Knife:'刀',
+  Lamp:'灯具',Laptop:'笔记本电脑',Motorbike:'摩托车',Mug:'马克杯',Pistol:'手枪',Rocket:'火箭',Skateboard:'滑板',Table:'桌子'};
+const palette=['#60baff','#ffb44e','#73dfb4','#eb8aad','#b3a0ff','#ffe687'];
 const canvases=[...document.querySelectorAll('canvas')];
-function cell(row,value,delta=false){const td=document.createElement('td');td.textContent=value;if(delta)td.className=Number(value)>=0?'positive':'negative';row.append(td)}
-function classTable(){const body=$('classParts');body.replaceChildren();for(const r of meta.parts){if($('category').value&&r.category!==$('category').value)continue;const tr=document.createElement('tr');cell(tr,r.category+' / Part '+r.part);cell(tr,r.gt_present_objects);cell(tr,pct(r.xyz_mean_iou_present));cell(tr,pct(r.normal_mean_iou_present));cell(tr,pp(r.delta_mean_iou_present_pp),r.delta_mean_iou_present_pp!=='');cell(tr,r.xyz_completely_unpredicted+' → '+r.normal_completely_unpredicted);cell(tr,r.xyz_false_present+' → '+r.normal_false_present);body.append(tr)}}
-function filter(){const cat=$('category').value, query=$('search').value.toLowerCase(),outcome=$('outcome').value;list=meta.objects.filter(r=>(!cat||r.category===cat)&&r.object_id.toLowerCase().includes(query)&&(outcome==='all'||(outcome==='gain'&&Number(r.delta_iou_pp)>1e-9)||(outcome==='drop'&&Number(r.delta_iou_pp)<-1e-9)||(outcome==='drop10'&&Number(r.delta_iou_pp)<=-10)||(outcome==='large_error'&&Number(r.right_to_wrong)/Number(r.points)>=.1&&Number(r.right_to_wrong)>Number(r.wrong_to_right))||(outcome==='tie'&&Math.abs(Number(r.delta_iou_pp))<=1e-9)));const order=$('sort').value;list.sort((a,b)=>{if(order==='id')return a.object_id.localeCompare(b.object_id);let diff=order==='drop'?Number(a.delta_iou_pp)-Number(b.delta_iou_pp):order==='gain'?Number(b.delta_iou_pp)-Number(a.delta_iou_pp):order==='normal'?Number(a.normal_iou)-Number(b.normal_iou):Number(a.xyz_iou)-Number(b.xyz_iou);return diff||a.object_id.localeCompare(b.object_id)});const select=$('object');select.replaceChildren();list.forEach((r,i)=>{const o=document.createElement('option');o.value=r.object_id;o.textContent=`${i+1}/${list.length} · ${r.category} · ${r.object_id.split('/')[1]} · Δ ${pp(r.delta_iou_pp)}`;select.append(o)});$('filtered').textContent=list.length;$('prev').disabled=$('next').disabled=!list.length;classTable();choose()}
-async function choose(){const token=++request,identity=$('object').value;$('error').textContent='';if(!identity){active=null;$('details').textContent='没有符合条件的物体';$('objectParts').replaceChildren();$('legend').replaceChildren();draw();return}$('details').textContent='正在读取点云…';try{const response=await fetch('/api/cloud?id='+encodeURIComponent(identity));if(!response.ok)throw Error('读取失败：'+response.status);const data=await response.json();if(token!==request)return;active=data;visited.add(identity);try{localStorage.setItem(storageKey,JSON.stringify([...visited]))}catch{}$('seen').textContent=visited.size+' / '+meta.objects.length;const r=data.object;$('details').textContent=`${r.category} · ${r.object_id} ｜ 物体 mIoU ${pct(r.xyz_iou)} → ${pct(r.normal_iou)}（${pp(r.delta_iou_pp)} pp）｜错→对 ${r.wrong_to_right}，对→错 ${r.right_to_wrong}`;const selected=$('part').value;$('part').replaceChildren();const all=document.createElement('option');all.value='';all.textContent='全部部件';$('part').append(all);for(const row of data.parts){const o=document.createElement('option');o.value=row.part;o.textContent='Part '+row.part;$('part').append(o)}if(data.parts.some(p=>p.part===selected))$('part').value=selected;const body=$('objectParts');body.replaceChildren();for(const row of data.parts){const tr=document.createElement('tr');cell(tr,'Part '+row.part);cell(tr,row.gt_points);cell(tr,row.xyz_pred_points);cell(tr,row.normal_pred_points);cell(tr,pct(row.xyz_iou));cell(tr,pct(row.normal_iou));cell(tr,pp(row.delta_iou_pp),true);tr.onclick=()=>{$('part').value=row.part;draw()};body.append(tr)}const legend=$('legend');legend.replaceChildren();data.parts.forEach((p,i)=>{const span=document.createElement('span'),dot=document.createElement('span');dot.className='dot';dot.style.background=palette[i%palette.length];span.append(dot,document.createTextNode('Part '+p.part));legend.append(span)});draw()}catch(error){if(token===request){active=null;draw();$('error').textContent=error.message}}}
-function draw(){canvases.forEach(c=>{c.width=Math.round(c.clientWidth*(devicePixelRatio||1));c.height=Math.round(c.clientHeight*(devicePixelRatio||1));c.getContext('2d').clearRect(0,0,c.width,c.height)});if(!active)return;const map=Object.fromEntries(active.parts.map((p,i)=>[p.part,palette[i%palette.length]]));const mins=[0,1,2].map(k=>Math.min(...active.points.map(p=>p[k]))),maxs=[0,1,2].map(k=>Math.max(...active.points.map(p=>p[k])));const center=mins.map((v,i)=>(v+maxs[i])/2),radius=Math.max(...maxs.map((v,i)=>(v-mins[i])/2),.01);const projection=active.points.map((p,i)=>{const xx=(p[0]-center[0])/radius,yy=(p[1]-center[1])/radius,zz=(p[2]-center[2])/radius;const x=xx*Math.cos(yaw)-zz*Math.sin(yaw),d=xx*Math.sin(yaw)+zz*Math.cos(yaw);return {i,x,y:yy*Math.cos(pitch)-d*Math.sin(pitch),z:yy*Math.sin(pitch)+d*Math.cos(pitch)}}).sort((a,b)=>a.z-b.z);const focus=$('part').value;canvases.forEach((canvas,k)=>{const w=canvas.clientWidth,h=canvas.clientHeight,ctx=canvas.getContext('2d');ctx.scale(devicePixelRatio||1,devicePixelRatio||1);const labels=k===0?active.truth:(k===1||k===3?active.xyz:active.normals);for(const p of projection){const gt=active.truth[p.i],pred=labels[p.i],keep=focus===''||gt===Number(focus)||pred===Number(focus);ctx.globalAlpha=keep?1:.08;ctx.fillStyle=k>=3?(gt===pred?'#cbd5e1':'#ef4444'):map[pred];ctx.beginPath();ctx.arc(w/2+p.x*Math.min(w,h)*.4*zoom,h/2-p.y*Math.min(w,h)*.4*zoom,1.6,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1})}
-for(const canvas of canvases){let previous;canvas.onpointerdown=e=>{previous=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!previous)return;yaw+=(e.clientX-previous[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-previous[1])*.01));previous=[e.clientX,e.clientY];draw()};for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>previous=null);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.25,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false})}
-for(const name of ['category','outcome','sort'])$(name).onchange=filter;$('search').oninput=filter;$('object').onchange=choose;$('part').onchange=draw;$('reset').onclick=()=>{yaw=-.9;pitch=.35;zoom=1;draw()};for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{if(!list.length)return;$('object').selectedIndex=($('object').selectedIndex+step+list.length)%list.length;choose()};window.onresize=draw;
-(async()=>{try{const response=await fetch('/api/metadata');if(!response.ok)throw Error('无法读取结果索引');meta=await response.json();storageKey='p3_seen_'+meta.dataset_key;try{visited=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>meta.objects.some(r=>r.object_id===id)))}catch{}$('total').textContent=meta.objects.length;$('seen').textContent=visited.size+' / '+meta.objects.length;for(const cat of [...new Set(meta.objects.map(r=>r.category))].sort()){const o=document.createElement('option');o.value=o.textContent=cat;$('category').append(o)}filter()}catch(error){$('error').textContent=error.message}})();
-</script></html>
+const pct=x=>(100*x).toFixed(2)+'%';
+const signed=x=>(x>0?'+':'')+x.toFixed(2);
+let meta,active,list=[],pair=0,left=0,right=1,errors=false,request=0,yaw=-.68,pitch=.26,zoom=1;
+const delta=r=>100*(r.scores[right]-r.scores[left]);
+function cells(row,values,tag='td'){
+  row.replaceChildren();
+  for(const value of values){
+    const td=document.createElement(tag);
+    td.textContent=value;
+    row.append(td);
+  }
+}
+function classTable(){
+  const body=$('classParts');
+  body.replaceChildren();
+  for(const r of meta.parts){
+    if($('category').value && r.category!==$('category').value)continue;
+    const a=r.stats[left], b=r.stats[right], n=a[0], tr=document.createElement('tr');
+    const diff=n?100*(b[1]-a[1])/n:0;
+    cells(tr,[names[r.category]+' · '+partNames[r.part],n,n?pct(a[1]/n):'—',n?pct(b[1]/n):'—',
+      n?signed(diff):'—',a[2]+' → '+b[2],a[3]+' → '+b[3]]);
+    tr.cells[4].className=diff<0?'down':'up';
+    body.append(tr);
+  }
+}
+function setPair(i){
+  const previous=$('object').value;
+  pair=i;
+  [left,right]=meta.pairs[i];
+  const compareInputs=right===1;
+  const a=compareInputs?'仅坐标':'基线',b=compareInputs?'加入法向量':'最终';
+  $('left').textContent=compareInputs?'仅坐标':'基线模型';
+  $('right').textContent=compareInputs?'坐标与法向量':'项目最终效果';
+  $('leftInfo').textContent='PointNet 初判';
+  $('rightInfo').textContent=compareInputs?'PointNet 初判':'局部复判 + MLP 裁决';
+  canvases[1].setAttribute('aria-label',$('left').textContent);
+  canvases[2].setAttribute('aria-label',$('right').textContent);
+  $('sort').querySelector('[value=best]').textContent=b+'得分从高到低';
+  $('sort').querySelector('[value=left]').textContent=a+'分数最低优先';
+  $('sort').querySelector('[value=right]').textContent=b+'分数最低优先';
+  cells($('objectHead'),['部件','标注点数',a+'点数',b+'点数',a+'交并比',b+'交并比','变化 / 百分点'],'th');
+  cells($('classHead'),['类别与部件','标注存在物体数',a+'平均交并比',b+'平均交并比','变化 / 百分点','完全遗漏','缺失时误收'],'th');
+  [...$('route').children].forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
+  filter($('sort').value==='best'?'':previous);
+}
+function filter(previous=''){
+  const cat=$('category').value,query=$('search').value.trim().toLowerCase(),test=$('outcome').value;
+  list=meta.objects.filter(r=>{
+    if(cat&&r.category!==cat)return false;
+    if(query&&!r.search.includes(query))return false;
+    const d=delta(r),[fixed,harmed]=r.changes[pair];
+    return test==='all'||(test==='gain'&&d>1e-9)||(test==='drop'&&d< -1e-9)||(test==='drop10'&&d<=-10)||
+      (test==='large_error'&&harmed/2048>=.1&&harmed>fixed)||(test==='tie'&&Math.abs(d)<=1e-9);
+  });
+  const order=$('sort').value;
+  const key=r=>order==='best'?-r.scores[right]:order==='gain'?-delta(r):order==='drop'?delta(r):order==='left'?r.scores[left]:
+    order==='right'?r.scores[right]:r.index;
+  list.sort((a,b)=>key(a)-key(b)||a.index-b.index);
+  const select=$('object');
+  select.replaceChildren(...list.map((r,i)=>new Option((i+1)+' / '+list.length+'　'+r.name+' · '+pct(r.scores[right]),r.index)));
+  if(previous!==''&&list.some(r=>String(r.index)===previous))select.value=previous;
+  if(!list.length)select.add(new Option('无匹配物体',''));
+  select.disabled=!list.length;
+  $('prev').disabled=$('next').disabled=list.length<2;
+  classTable();
+  choose();
+}
+function partStats(pred,part){
+  let count=0,inter=0,union=0;
+  for(let i=0;i<pred.length;i++){
+    const gt=active.truth[i]===part,found=pred[i]===part;
+    if(found)count++;
+    if(gt&&found)inter++;
+    if(gt||found)union++;
+  }
+  return [count,union?inter/union:1];
+}
+function objectTable(selected){
+  const body=$('objectParts');
+  for(const part of active.parts){
+    const [a,x]=partStats(active.labels[left],part),[b,y]=partStats(active.labels[right],part);
+    const tr=document.createElement('tr');
+    cells(tr,[partNames[part],active.truth.filter(v=>v===part).length,a,b,pct(x),pct(y),signed(100*(y-x))]);
+    tr.cells[6].className=y<x?'down':'up';
+    tr.onclick=()=>{$('part').value=String(part);draw()};
+    body.append(tr);
+    $('part').add(new Option(partNames[part],part));
+  }
+  if(selected!==''&&active.parts.includes(Number(selected)))$('part').value=selected;
+}
+async function choose(){
+  const token=++request,row=list[$('object').selectedIndex],selected=$('part').value;
+  active=null;
+  for(const id of ['error','summary','objectParts','name','before','after','legend'])$(id).replaceChildren();
+  $('part').replaceChildren(new Option('全部部件',''));
+  if(!row){$('summary').textContent='没有符合条件的物体';draw();return}
+  try{
+    const data=await loadCloud(row);
+    if(token!==request)return;
+    active={...data,parts:meta.parts.filter(p=>p.category===row.category).map(p=>p.part)};
+    $('name').textContent=row.name;
+    $('before').textContent=pct(row.scores[left]);
+    $('after').textContent=pct(row.scores[right]);
+    const [fixed,harmed]=row.changes[pair],d=delta(row);
+    const score=document.createElement('strong');
+    score.textContent='物体交并比 '+signed(d)+' 个百分点';
+    if(d<0)score.className='down';
+    const stats=document.createElement('span');
+    stats.textContent='纠正 '+fixed+' 点　新增错误 '+harmed+' 点';
+    $('summary').append(score,stats);
+    objectTable(selected);
+    renderLegend();
+    draw();
+  }catch(e){if(token===request){active=null;draw();$('error').textContent=e.message}}
+}
+function renderLegend(){
+  const legend=$('legend');
+  legend.replaceChildren();
+  if(!active)return;
+  const entries=active.parts.map((k,i)=>[partNames[k],palette[i]]);
+  if(errors)entries.push(['预测正确','#99adbf'],['预测错误','#ff6859']);
+  for(const [label,color] of entries){
+    const dot=document.createElement('i'),span=document.createElement('span');
+    dot.style.background=color;
+    span.append(dot,label);
+    legend.append(span);
+  }
+}
+function draw(){
+  const ratio=Math.min(2,window.devicePixelRatio||1);
+  for(const c of canvases){
+    const w=Math.round(c.clientWidth*ratio),h=Math.round(c.clientHeight*ratio);
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+    const ctx=c.getContext('2d');
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,c.clientWidth,c.clientHeight);
+  }
+  if(!active)return;
+  const colors=new Map(active.parts.map((p,i)=>[p,palette[i]]));
+  const cs=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const projection=active.points.map(([x,y,z],i)=>{
+    const d=x*sn+z*cs;
+    return {i,x:x*cs-z*sn,y:y*cp-d*sp,z:y*sp+d*cp};
+  }).sort((a,b)=>a.z-b.z);
+  const xs=projection.map(p=>p.x),ys=projection.map(p=>p.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const focus=$('part').value;
+  canvases.forEach((canvas,k)=>{
+    const w=canvas.clientWidth,h=canvas.clientHeight,ctx=canvas.getContext('2d');
+    const labels=k===0?active.truth:active.labels[k===1?left:right],err=errors&&k>0;
+    const scale=.83*zoom*Math.min(w/Math.max(.001,x1-x0),h/Math.max(.001,y1-y0));
+    const size=Math.max(1.65,Math.min(w,h)*.006)*Math.sqrt(zoom);
+    for(const p of projection){
+      const gt=active.truth[p.i],pred=labels[p.i],wrong=gt!==pred;
+      ctx.globalAlpha=focus===''||gt===Number(focus)||pred===Number(focus)?1:.07;
+      ctx.fillStyle=err?(wrong?'#ff6859':'#99adbf'):colors.get(pred);
+      ctx.beginPath();
+      ctx.arc(w/2+(p.x-(x0+x1)/2)*scale,h/2-(p.y-(y0+y1)/2)*scale,err&&wrong?size*1.35:size,0,2*Math.PI);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  });
+}
+for(const canvas of canvases){
+  let previous;
+  canvas.onpointerdown=e=>{previous=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{
+    if(!previous)return;
+    yaw+=(e.clientX-previous[0])*.01;
+    pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-previous[1])*.01));
+    previous=[e.clientX,e.clientY];draw();
+  };
+  canvas.onlostpointercapture=()=>previous=null;
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();
+    zoom=Math.max(.25,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));draw();
+  },{passive:false});
+}
+function step(direction){
+  if(!list.length)return;
+  const select=$('object');
+  select.selectedIndex=(select.selectedIndex+direction+list.length)%list.length;
+  choose();
+}
+for(const key of ['category','outcome','sort'])$(key).onchange=()=>filter();
+$('search').oninput=()=>filter();
+$('object').onchange=choose;
+$('part').onchange=draw;
+$('reset').onclick=()=>{yaw=-.68;pitch=.26;zoom=1;draw()};
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+[...$('mode').children].forEach((btn,i)=>btn.onclick=()=>{
+  errors=Boolean(i);
+  for(const child of $('mode').children)child.setAttribute('aria-pressed',child===btn);
+  renderLegend();draw();
+});
+window.onresize=draw;
+document.onkeydown=e=>{
+  if(['INPUT','SELECT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
+};
+(async()=>{
+  try{
+    meta=await loadMetadata();
+    if(location.protocol==='file:' && ['#samples','#full'].includes(location.hash)){
+      const full=location.hash==='#full';
+      $('scope').textContent=full?'返回精选':'查看全量';
+      $('scope').href=full?'../../docs/index.html#samples':'../log/p3_viewer/index.html#full';
+      $('scope').hidden=false;
+    }
+    const counts={};
+    meta.objects.sort((a,b)=>a.object_id.localeCompare(b.object_id));
+    meta.objects.forEach((r,i)=>{
+      r.index=i;
+      const n=counts[r.category]=(counts[r.category]||0)+1;
+      r.name=names[r.category]+' '+String(r.number ?? n).padStart(2,'0');
+      const labels=meta.parts.filter(p=>p.category===r.category).map(p=>partNames[p.part]);
+      r.search=[r.name,r.category,r.object_id,...labels].join(' ').toLowerCase();
+    });
+    for(const cat of Object.keys(counts).sort())$('category').add(new Option(names[cat],cat));
+    meta.pairs.forEach(([a,b],i)=>{
+      const btn=document.createElement('button');
+      btn.textContent=b===1?'基线间对比':a===0?'仅坐标':'坐标与法向量';
+      btn.onclick=()=>setPair(i);
+      $('route').append(btn);
+    });
+    $('route').hidden=meta.pairs.length===1;
+    setPair(0);
+  }catch(e){$('error').textContent=e.message}
+})();
+</script>
+</html>
