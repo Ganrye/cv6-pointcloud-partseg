@@ -6,6 +6,12 @@
 
 基于 [PointNet / PointNet++ PyTorch 实现](https://github.com/yanx27/Pointnet_Pointnet2_pytorch)。来源与许可证见 [UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)。
 
+## P4 交付
+
+- [中期基线复测与五组案例](results/p4_20261030/README.md)。
+- [后期最终模型可视化与案例分析](results/p4_final_20261216/README.md)：灯具改善、包袋误改的配对数据、图表、统计和核验脚本；最终预测由组员导出，本部分未在第二台设备上复测最终模型。
+- [P4 工作记录](docs/P4_RESULTS.md)。PPT在本机单独共享。
+
 ## 双击演示
 
 Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器打开 [离线演示页](assets/demo.html)。页面读取同目录的 `demo_samples.js` 和 `part_names.js`，使用已保存的真实预测，离线即可展示。拖动任一视图同步旋转，滚轮缩放，左右方向键切换类别。选择“错误对照”可查看两种预测中标红的错点。

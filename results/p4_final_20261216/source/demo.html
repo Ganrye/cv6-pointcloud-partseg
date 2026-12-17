@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点云部件分割</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --accent:#2069a8;
+  --line:#cedff0;
+  --tint:#e1f1ff;
+  --kai:"KaiTi","楷体","STKaiti","Kaiti SC","Microsoft YaHei",serif;
+  font:17px/1.4 "Segoe UI",var(--kai);
+  font-variant-numeric:tabular-nums;
+  color:#1b3653;
+  background:#f0f7ff;
+}
+body,h1,h2,p{margin:0}
+main{
+  width:min(93%,1600px);
+  margin:auto;
+  height:min(100dvh,1120px);
+  padding-bottom:clamp(12px,2vh,24px);
+  display:grid;
+  grid-template-rows:auto auto auto minmax(305px,1fr) auto;
+}
+header,.tools,.row,.actions,.legend,.switch,.foot,.score{display:flex;align-items:center;gap:12px}
+header,.tools,.foot{justify-content:space-between;flex-wrap:wrap}
+header{padding:clamp(16px,2.6vh,32px) 0}
+.row,.actions,.legend{flex-wrap:wrap;gap:9px}
+.mark{width:36px;height:36px;color:#469ce4}
+h1{font:700 clamp(28px,2.4vw,38px)/1.2 var(--kai);letter-spacing:.055em}
+button,select{
+  font:inherit;color:inherit;cursor:pointer;background:#fff;
+  border:1px solid var(--line);border-radius:9px;
+  min-height:42px;padding:6px 14px;
+}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #50a9d6;outline-offset:2px}
+.switch{gap:0;border-radius:11px;background:#dcecfb;padding:4px}
+.switch button{border:0;background:transparent;min-height:34px;padding:4px 15px;color:#425e7a}
+.switch button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #254b7921;font-weight:600}
+#fullscreen,#spin[aria-pressed=true]{background:#c9e6ff;color:#15578e;border-color:#abd6fc;font-weight:600}
+#fullscreen:hover,#spin[aria-pressed=true]:hover{background:#b7ddff}
+#fullscreen{display:flex;gap:9px;align-items:center}
+.metrics{
+  display:grid;grid-template-columns:.79fr 1fr 1fr;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:15px;
+  padding:clamp(14px,2vh,24px) 0;
+}
+.metrics>div{padding:0 clamp(18px,2vw,36px)}
+.metrics>div+div{border-left:1px solid var(--line)}
+.metrics b{display:block;font-size:21px;letter-spacing:.04em;margin-bottom:5px}
+.muted,small,.foot{color:#4b6480;font-size:16px}
+.muted{color:#344f6d;font-weight:600}
+.score{gap:clamp(7px,.85vw,16px);line-height:1.25;margin-top:4px}
+.score strong{font-size:clamp(21px,2vw,32px);font-weight:600;letter-spacing:-.03em}
+.score i{font:20px "Segoe UI",sans-serif;color:#7495b8}
+.score strong:last-of-type,.gain{color:var(--accent)}
+.score span{background:var(--tint);color:var(--accent);font-size:15px;border-radius:6px;padding:4px 9px;font-weight:600;white-space:nowrap}
+.tools{margin:clamp(14px,2vh,24px) 0}
+.arrow{font:24px/1 "Segoe UI",sans-serif;width:40px;padding:0 0 4px}
+#category{font-weight:600}
+#stage{
+  display:flex;flex-direction:column;border-radius:17px;
+  background:#101f2d;color:#f5f8fa;overflow:hidden;
+  box-shadow:0 5px 14px #14252b0f;
+}
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-height:0}
+.pane{
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;
+  background:radial-gradient(ellipse at 50% 57%,#21384b,#101f2d 74%);
+  --inset:clamp(14px,1.7vw,28px);
+}
+.pane+.pane{border-left:1px solid #344855}
+.caption{display:flex;justify-content:space-between;align-items:center;padding:var(--inset) var(--inset) 0;gap:5px;line-height:28px}
+h2{font-size:22px;letter-spacing:.04em}
+.caption strong{font-size:21px;font-weight:600}
+.pane:last-child h2,.pane:last-child strong{color:#93d2ff}
+.pane p{font-size:15px;line-height:22px;margin:4px var(--inset) 0;color:#b6c9d7}
+canvas{width:100%;height:100%;min-height:0;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.legend{flex-shrink:0;min-height:54px;padding:9px 16px;border-top:1px solid #344855;justify-content:center;gap:22px;color:#e1eaf2}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%}
+details{margin-top:10px;background:var(--tint);border:1px solid var(--line);border-radius:11px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;padding:7px 16px;border-radius:10px;text-align:center}
+summary:hover{background:#d3ebff}
+details[open]{background:white;padding-bottom:10px}
+details[open] summary{background:var(--tint);border-radius:10px 10px 0 0}
+.foot{margin:10px 16px 0;gap:8px}
+#changes{display:flex;flex-wrap:wrap;gap:3px 1em;font-size:18px;font-weight:600}
+.loss{color:#b44333}
+.foot:last-child{font-size:15px;margin-top:7px;color:#526c88}
+#identity{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+
+@media(max-height:800px){
+  header{padding:13px 0}
+  .metrics{padding:10px 0}
+  .tools{margin:12px 0}
+  .pane{--inset:16px}
+  .legend{min-height:44px}
+  details{margin-top:7px}
+  summary{padding:5px 12px}
+  .foot{margin-top:6px}
+  .foot:last-child{margin-top:4px}
+}
+@media(max-width:1190px){
+  main{width:95%}
+  .metrics>div{padding:0 14px}
+  .score{gap:6px}
+  .score span{font-size:14px;padding:4px 6px}
+  .metrics small{font-size:15px}
+  button,select,.switch button{font-size:16px;padding-inline:10px}
+  h2,.caption strong{font-size:19px}
+}
+@media(max-width:980px){
+  .metrics{grid-template-columns:repeat(2,1fr);row-gap:10px}
+  .metrics>div:first-child{grid-column:1/-1}
+  .metrics>div:nth-child(2){border:0}
+  .metrics b{display:inline;margin-right:15px;font-size:18px}
+  .tools{gap:8px}
+  .pane{--inset:10px}
+  h2,.caption strong{font-size:17px}
+  .pane p{font-size:14px}
+  .foot{font-size:15px}
+  #changes{font-size:16px}
+}
+@media(max-width:760px){
+  main{display:block;height:auto;width:100%;padding:0 12px 18px}
+  header{padding:14px 0}
+  .mark{width:28px;height:28px}
+  h1{font-size:24px}
+  .metrics{padding:12px 0}
+  .metrics>div{padding:0 9px}
+  .metrics b,.metrics small{display:block;margin:0}
+  .score{flex-wrap:wrap;gap:3px}
+  .score strong{font-size:16px}
+  .score i{font-size:14px}
+  .score span{flex-basis:100%;padding:3px 0;background:none}
+  .panes{grid-template-columns:1fr}
+  .pane{--inset:16px}
+  .pane+.pane{border-left:0;border-top:1px solid #344855}
+  canvas{height:255px}
+  .legend{gap:12px}
+  .tools{margin:12px 0}
+  .actions,.row{gap:6px}
+  button,select,.switch button{font-size:15px;padding-inline:7px}
+  .arrow{width:30px}
+  .foot{gap:4px}
+}
+@media(max-width:520px){
+  .tools .row{display:grid;grid-template-columns:auto 1fr auto auto;width:100%}
+  #category{min-width:0;width:100%}
+  .actions{width:100%;justify-content:space-between}
+  .switch{flex:1}
+  .switch button{flex:auto}
+  #changes{column-gap:12px}
+}
+@media(max-width:374px){
+  .actions,.tools .row{gap:4px}
+  button,select,.switch button{font-size:14px;padding-inline:4px}
+  .score strong{font-size:14px}
+  .score{gap:2px}
+}
+</style>
+<main>
+  <header>
+    <div class="row">
+      <svg class="mark" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <circle cx="18" cy="4" r="3"/><circle cx="10" cy="8" r="2"/><circle cx="26" cy="8" r="2"/>
+        <circle cx="4" cy="13" r="3"/><circle cx="18" cy="13" r="2"/><circle cx="32" cy="13" r="3"/>
+        <circle cx="11" cy="17" r="2"/><circle cx="25" cy="17" r="2"/>
+        <circle cx="4" cy="21" r="2"/><circle cx="18" cy="21" r="3"/><circle cx="32" cy="21" r="2"/>
+        <circle cx="11" cy="26" r="2.5"/><circle cx="25" cy="26" r="2.5"/><circle cx="18" cy="31" r="3"/>
+      </svg>
+      <h1>点云部件分割</h1>
+    </div>
+    <div class="actions">
+      <div class="switch" id="route" aria-label="输入特征">
+        <button aria-pressed="true">仅坐标</button><button aria-pressed="false">坐标与法向量</button>
+      </div>
+      <button id="fullscreen">
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true">
+          <path d="M1 6V1H6 M10 1H15V6 M15 10V15H10 M6 15H1V10"/>
+        </svg>
+        <span id="screenLabel">全屏演示</span>
+      </button>
+    </div>
+  </header>
+  <section class="metrics">
+    <div><b>全测试集表现</b><small id="scope"></small></div>
+    <div><p class="muted">实例平均交并比</p><div class="score" id="instance"></div></div>
+    <div><p class="muted">类别平均交并比</p><div class="score" id="macro"></div></div>
+  </section>
+  <div class="tools">
+    <div class="row">
+      <button class="arrow" id="prev" aria-label="上一类" title="上一类（←）">‹</button>
+      <select id="category" aria-label="物体类别"></select>
+      <button class="arrow" id="next" aria-label="下一类" title="下一类（→）">›</button>
+      <select id="example" aria-label="按仅用坐标时的物体交并比变化选例">
+        <option>仅坐标 · 增幅最大</option><option>仅坐标 · 增幅中位</option><option>仅坐标 · 降幅最大</option>
+      </select>
+    </div>
+    <div class="actions">
+      <div class="switch" id="mode"><button aria-pressed="true">部件分割</button><button aria-pressed="false">错误对照</button></div>
+      <button id="spin" aria-pressed="false">自动旋转</button>
+      <button id="reset">重置视角</button>
+    </div>
+  </div>
+  <section id="stage">
+    <div class="panes">
+      <div class="pane"><div class="caption"><h2>真实标注</h2></div><p id="count"></p><canvas aria-label="真实分割"></canvas></div>
+      <div class="pane"><div class="caption"><h2>基线模型</h2><strong id="before"></strong></div><p title="PointNet">逐点初判</p><canvas aria-label="基线预测"></canvas></div>
+      <div class="pane"><div class="caption"><h2>项目最终效果</h2><strong id="after"></strong></div><p title="PointNet + 局部复判 + MLP 裁决">局部复判 → 多层感知机裁决</p><canvas aria-label="最终预测"></canvas></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <details>
+    <summary>样例详情与操作说明</summary>
+    <div class="foot"><div id="changes" aria-live="polite"></div><span>拖动同步旋转　·　滚轮缩放　·　← → 切换类别</span></div>
+    <div class="foot"><span id="identity"></span><span>按仅用坐标时的交并比变化选例，两种输入展示同一物体。</span></div>
+  </details>
+</main>
+<script src="demo_samples.js"></script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const names = {Cap:'帽子', Chair:'椅子', Airplane:'飞机', Bag:'包袋', Car:'汽车', Earphone:'耳机',
+  Guitar:'吉他', Knife:'刀', Lamp:'灯具', Laptop:'笔记本电脑', Motorbike:'摩托车', Mug:'马克杯',
+  Pistol:'手枪', Rocket:'火箭', Skateboard:'滑板', Table:'桌子'};
+const palette = ['#60baff','#ffb44e','#73dfb4','#eb8aad','#b3a0ff','#ffe687'];
+const canvases = Array.from(document.querySelectorAll('canvas'));
+const percent = x => (100*x).toFixed(2)+'%';
+const difference = x => (x >= 0 ? '+' : '−') + (Math.abs(x)*100).toFixed(2)+' 个百分点';
+let route = 0, errors = false, sample, labels, parts, colors;
+let yaw = -.68, pitch = .26, zoom = 1, spinning = false, time = 0;
+
+function decode(item) {
+  const bytes = Uint8Array.from(atob(item.data), char => char.charCodeAt(0));
+  const n = bytes.length / 11;
+  const view = new DataView(bytes.buffer);
+  const points = Array.from({length:n}, (_,i) => [0,2,4].map(k => view.getInt16(6*i+k,true)/32767));
+  const sets = Array.from({length:5}, (_,k) => bytes.subarray(n*(6+k), n*(7+k)));
+  return {points, sets, id:item.id};
+}
+
+function objectIoU(gt, pred) {
+  let sum = 0;
+  for (const part of parts) {
+    let union = 0, intersection = 0;
+    for (let i=0; i<gt.length; i++) {
+      if (gt[i]===part || pred[i]===part) union++;
+      if (gt[i]===part && pred[i]===part) intersection++;
+    }
+    sum += union ? intersection/union : 1;
+  }
+  return sum/parts.length;
+}
+
+function update() {
+  const [gt, baseline, final] = [sample.sets[0], sample.sets[1+2*route], sample.sets[2+2*route]];
+  labels = [gt,baseline,final];
+  const oldScore = objectIoU(gt,baseline), newScore = objectIoU(gt,final);
+  let fixed = 0, harmed = 0;
+  for (let i=0; i<gt.length; i++) {
+    if (baseline[i]!==gt[i] && final[i]===gt[i]) fixed++;
+    if (baseline[i]===gt[i] && final[i]!==gt[i]) harmed++;
+  }
+  for (const [index,id] of ['instance','macro'].entries()) {
+    const start = dataset.metrics[route*2][index], end = dataset.metrics[route*2+1][index];
+    el(id).innerHTML = '<strong>'+percent(start)+'</strong><i>→</i><strong>'+percent(end)+'</strong><span>'+difference(end-start)+'</span>';
+  }
+  el('count').textContent = sample.points.length.toLocaleString('en-US')+' 个采样点 · '+parts.length+' 个合法部件';
+  el('before').textContent = '交并比 '+percent(oldScore);
+  el('after').textContent = '交并比 '+percent(newScore);
+  el('changes').innerHTML = '<span>本例交并比 '+difference(newScore-oldScore)+'</span> <span>纠正 '+fixed+' 点</span> <span>新增错误 '+harmed+' 点</span>';
+  el('changes').className = newScore >= oldScore ? 'gain' : 'loss';
+  el('identity').textContent = '物体编号　'+sample.id;
+  colors = new Map(parts.map((part,i) => [part,palette[i]]));
+  el('legend').replaceChildren();
+  const legend = parts.map(p => ['部件 '+p,colors.get(p)]);
+  if (errors) legend.push(['预测正确','#97acbd'],['预测错误','#ff6859']);
+  for (const [text,color] of legend) {
+    const span = document.createElement('span'), dot = document.createElement('i');
+    dot.style.background = color;
+    span.append(dot,text);
+    el('legend').append(span);
+  }
+  draw();
+}
+
+function draw() {
+  const cs = Math.cos(yaw), sn = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const points = sample.points.map(([x,y,z],i) => {
+    const d = x*sn + z*cs;
+    return {i,x:x*cs-z*sn,y:y*cp-d*sp,z:y*sp+d*cp};
+  }).sort((a,b) => a.z-b.z);
+  const xs = points.map(p=>p.x), ys = points.map(p=>p.y);
+  const left = Math.min(...xs), right = Math.max(...xs), top = Math.max(...ys), bottom = Math.min(...ys);
+  const cx = (left+right)/2, cy = (top+bottom)/2;
+  canvases.forEach((canvas,k) => {
+    const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio,2);
+    if (canvas.width!==Math.round(w*ratio) || canvas.height!==Math.round(h*ratio)) {
+      canvas.width = Math.round(w*ratio);
+      canvas.height = Math.round(h*ratio);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,w,h);
+    const scale = Math.min(w/(right-left), h/(top-bottom))*.82*zoom;
+    const size = Math.max(1.7, Math.min(w,h)*.006)*Math.sqrt(zoom);
+    const errorView = errors && k>0;
+    for (const p of points) {
+      const wrong = errorView && labels[k][p.i]!==labels[0][p.i];
+      ctx.fillStyle = errorView ? (wrong ? '#ff6859' : '#97acbd') : colors.get(labels[k][p.i]);
+      ctx.beginPath();
+      ctx.arc(w/2+(p.x-cx)*scale,h/2-(p.y-cy)*scale,wrong ? size*1.4 : size,0,Math.PI*2);
+      ctx.fill();
+    }
+  });
+}
+
+function reset() {
+  yaw = -.68; pitch = .26; zoom = 1;
+  setSpin(false);
+  draw();
+}
+function choose() {
+  const group = dataset.categories[el('category').value];
+  parts = group.parts;
+  sample = decode(group.cases[el('example').selectedIndex]);
+  yaw = -.68; pitch = .26; zoom = 1;
+  update();
+}
+function step(direction) {
+  const select = el('category');
+  select.selectedIndex = (select.selectedIndex + direction + select.length)%select.length;
+  choose();
+}
+function animate(now) {
+  if (!spinning) return;
+  yaw += Math.min(60,now-time)*.00045;
+  time = now;
+  draw();
+  frame = requestAnimationFrame(animate);
+}
+let frame;
+function setSpin(on) {
+  spinning = on;
+  el('spin').textContent = on ? '暂停旋转' : '自动旋转';
+  el('spin').setAttribute('aria-pressed',String(on));
+  cancelAnimationFrame(frame);
+  if (on) {
+    time = performance.now();
+    frame = requestAnimationFrame(animate);
+  }
+}
+function switchButtons(id, action) {
+  const buttons = [...el(id).children];
+  buttons.forEach((button,k) => button.onclick = () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed',String(item===button)));
+    action(k);
+    update();
+  });
+}
+for (const canvas of canvases) {
+  let drag;
+  canvas.onpointerdown = e => {
+    setSpin(false);
+    drag = {x:e.clientX,y:e.clientY,yaw,pitch};
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove = e => {
+    if (!drag) return;
+    yaw = drag.yaw+(e.clientX-drag.x)*.01;
+    pitch = Math.max(-1.56,Math.min(1.56,drag.pitch+(e.clientY-drag.y)*.01));
+    draw();
+  };
+  canvas.onlostpointercapture = () => drag = null;
+  canvas.onwheel = e => {
+    e.preventDefault();
+    zoom = Math.max(.35,Math.min(4,zoom*Math.exp(-e.deltaY*.001)));
+    draw();
+  };
+}
+switchButtons('route', k=>route=k);
+switchButtons('mode', k=>errors=Boolean(k));
+el('fullscreen').hidden = !document.fullscreenEnabled;
+el('fullscreen').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.onfullscreenchange = () => el('screenLabel').textContent = document.fullscreenElement ? '退出全屏' : '全屏演示';
+el('spin').onclick = () => setSpin(!spinning);
+el('reset').onclick = reset;
+el('prev').onclick = () => step(-1);
+el('next').onclick = () => step(1);
+el('category').onchange = el('example').onchange = choose;
+document.onkeydown = e => {
+  if (e.target.tagName==='SELECT') return;
+  if (e.key==='ArrowRight') step(1);
+  if (e.key==='ArrowLeft') step(-1);
+};
+for (const [key,name] of Object.entries(names)) el('category').add(new Option(name,key));
+el('scope').textContent = dataset.total.toLocaleString('en-US')+' 个物体 · 16 类　基线 → 最终';
+choose();
+const observer = new ResizeObserver(draw);
+canvases.forEach(canvas => observer.observe(canvas));
+window.onresize = draw;
+</script>
+</html>

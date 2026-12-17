@@ -1,0 +1,90 @@
+{
+  "status": "pass",
+  "csv_tables_checked": [
+    "case_metrics.csv",
+    "part_metrics.csv"
+  ],
+  "method": "Independent JSON/base64 decoding, canonical legal-label validation, SHA-derived raw float32 resampling, confusion-matrix metric recomputation and CSV consistency checks.",
+  "source_sha256": "e951c856be5ce62444dda36ef26f6337e934bcfb8a91bd35dae253e15444769a",
+  "source_git_blob": "a1a6a6ca7dfe19269dcf247a4dbcf237813d21b1",
+  "source_commit_from_record": "ccecb744aea23c334a8d7ab7bddacfc0e00c3d8b",
+  "companion_source_sha256": {
+    "demo.html": "ee44fa5aa9ef1537634cc2903fd7f328ed3f1f452f191e4f3fdb0b932ee2bec9",
+    "xyz_b_mlp_evaluation.md": "e940d3317e8debe1f23f53aefe4bb8f875bd13ef9c5168501ceab69acabe9249"
+  },
+  "route_mapping_evidence": {
+    "viewer_initial_route": 0,
+    "viewer_GT_initial_final_expression": "sample.sets[0], sample.sets[1+2*route], sample.sets[2+2*route]",
+    "viewer_final_model_title": "PointNet + 局部复判 + MLP 裁决",
+    "documented_XYZ_final_instance_miou_percent": 84.198,
+    "documented_normals_final_instance_miou_percent": 84.429
+  },
+  "published_cases_label_checked": 48,
+  "selected_route": "XYZ",
+  "label_set_order": [
+    "GT",
+    "XYZ_initial",
+    "XYZ_refiner_MLP_final",
+    "normals_initial",
+    "normals_refiner_MLP_final"
+  ],
+  "cases": [
+    {
+      "case": "F01_Lamp_gain",
+      "object_id": "03636649/f7a4590c54e2ac7ce62fad6b4f42c880",
+      "status": "pass",
+      "npz_sha256": "43bdba71c87a596501e192978b58ef4a3c7047df689417fb7aaac1c89fe2aad5",
+      "gt_exact": true,
+      "float32_points_exact": true,
+      "sampling_indices_exact": true,
+      "derived_sampling_seed": 4050542041,
+      "max_abs_packed_coordinate_error": 1.5262514352798462e-05,
+      "baseline_iou": 0.5744467575429191,
+      "final_iou": 0.9886877828054299,
+      "baseline_errors": 62,
+      "final_errors": 1,
+      "corrected": 61,
+      "newly_harmed": 0,
+      "both_right": 1986,
+      "both_wrong": 1,
+      "focus_checks": {
+        "part": 26,
+        "gt_points": 51,
+        "initial_tp": 0,
+        "final_tp": 50
+      }
+    },
+    {
+      "case": "F02_Bag_harm",
+      "object_id": "02773838/4e4fcfffec161ecaed13f430b2941481",
+      "status": "pass",
+      "npz_sha256": "40e288acbe7b0b6581504eb3ebfbec7fe0f12dcc7014507a93671bbf5da05a53",
+      "gt_exact": true,
+      "float32_points_exact": true,
+      "sampling_indices_exact": true,
+      "derived_sampling_seed": 3531677856,
+      "max_abs_packed_coordinate_error": 1.52587890625e-05,
+      "baseline_iou": 0.7657895843849907,
+      "final_iou": 0.6912153318404288,
+      "baseline_errors": 53,
+      "final_errors": 93,
+      "corrected": 3,
+      "newly_harmed": 43,
+      "both_right": 1952,
+      "both_wrong": 50,
+      "focus_checks": {
+        "part": 4,
+        "newly_harmed_gt5_to_pred4": 43,
+        "initial_fp": 38,
+        "final_fp": 81
+      }
+    }
+  ],
+  "limits": [
+    "Full-test aggregate metrics are metadata from the teammate export; this check does not reproduce the 2874-object full evaluation.",
+    "No neural inference or checkpoint validation is performed; final-stage semantics follow the published export header and repository provenance.",
+    "Selected cases are post-hoc examples from 48 published demonstration cases, not a fresh random or unbiased sample.",
+    "Source packed XYZ has int16 quantization; selected plotted float32 XYZ is independently reconstructed from local raw objects with exact GT/order alignment."
+  ],
+  "mismatches": []
+}
