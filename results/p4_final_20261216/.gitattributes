@@ -1,0 +1,2 @@
+# Frozen upstream evidence: preserve exact bytes for checksum verification.
+source/* -text

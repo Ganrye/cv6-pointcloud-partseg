@@ -1,0 +1,268 @@
+{
+  "source_commit": "ccecb744aea23c334a8d7ab7bddacfc0e00c3d8b",
+  "source_git_blob": "a1a6a6ca7dfe19269dcf247a4dbcf237813d21b1",
+  "source_sha256": "e951c856be5ce62444dda36ef26f6337e934bcfb8a91bd35dae253e15444769a",
+  "route": "XYZ",
+  "source_published_cases": 48,
+  "selection_scope": "Post-hoc selection from the 48 published demonstration cases, not a new random sample or a new full-test evaluation.",
+  "contribution": "Visualization, pointwise statistics and verification based on teammates final predictions; no final-model inference or training performed on this PC.",
+  "published_test_total": 2874,
+  "published_metrics": [
+    [
+      0.8280119204319645,
+      0.7757623279335405
+    ],
+    [
+      0.8419822152350536,
+      0.8023328613912852
+    ],
+    [
+      0.8386793105399168,
+      0.7967198402313722
+    ],
+    [
+      0.8442893574241213,
+      0.8089595245187858
+    ]
+  ],
+  "cases": [
+    {
+      "case": "F01_Lamp_gain",
+      "role": "clear_improvement",
+      "category": "Lamp",
+      "object_id": "03636649/f7a4590c54e2ac7ce62fad6b4f42c880",
+      "route": "XYZ",
+      "points": 2048,
+      "baseline_iou": 0.5744467575429191,
+      "final_iou": 0.9886877828054299,
+      "delta_iou_pp": 41.42410252625108,
+      "baseline_accuracy": 0.9697265625,
+      "final_accuracy": 0.99951171875,
+      "baseline_errors": 62,
+      "final_errors": 1,
+      "corrected": 61,
+      "newly_harmed": 0,
+      "both_right": 1986,
+      "both_wrong": 1,
+      "selection_reason": "Published XYZ gain example: recovery of a truly present 51-point part, with no newly harmed point.",
+      "published_role": "largest_gain",
+      "focus_part": 26,
+      "coordinate_source": {
+        "mode": "restored_float32_from_verified_raw_sampling",
+        "raw_file": "03636649/f7a4590c54e2ac7ce62fad6b4f42c880.txt",
+        "raw_sha256": "367b0be19f64c286291131bbbd920d3d59e9273307894d3e44af57d3d221d715",
+        "gt_exact": true,
+        "max_abs_packed_coordinate_error": 1.5262514352798462e-05,
+        "quantization_allowance": 3.357036042359691e-05,
+        "sampling_seed": 42,
+        "sampling_method": "sha256-mt19937-choice-replacement-v1"
+      },
+      "packed_bytes_sha256": "fdcf1192b91bae290f67b7bec9e4339c1960c42b40ed262323b82af6a5fde931",
+      "parts_before": [
+        {
+          "part": 24,
+          "gt_points": 0,
+          "predicted_points": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "intersection": 0,
+          "union": 0,
+          "iou": 1.0
+        },
+        {
+          "part": 25,
+          "gt_points": 1959,
+          "predicted_points": 1970,
+          "tp": 1959,
+          "fp": 11,
+          "fn": 0,
+          "intersection": 1959,
+          "union": 1970,
+          "iou": 0.9944162436548223
+        },
+        {
+          "part": 26,
+          "gt_points": 51,
+          "predicted_points": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "intersection": 0,
+          "union": 51,
+          "iou": 0.0
+        },
+        {
+          "part": 27,
+          "gt_points": 38,
+          "predicted_points": 78,
+          "tp": 27,
+          "fp": 51,
+          "fn": 11,
+          "intersection": 27,
+          "union": 89,
+          "iou": 0.30337078651685395
+        }
+      ],
+      "parts_final": [
+        {
+          "part": 24,
+          "gt_points": 0,
+          "predicted_points": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "intersection": 0,
+          "union": 0,
+          "iou": 1.0
+        },
+        {
+          "part": 25,
+          "gt_points": 1959,
+          "predicted_points": 1959,
+          "tp": 1959,
+          "fp": 0,
+          "fn": 0,
+          "intersection": 1959,
+          "union": 1959,
+          "iou": 1.0
+        },
+        {
+          "part": 26,
+          "gt_points": 51,
+          "predicted_points": 50,
+          "tp": 50,
+          "fp": 0,
+          "fn": 1,
+          "intersection": 50,
+          "union": 51,
+          "iou": 0.9803921568627451
+        },
+        {
+          "part": 27,
+          "gt_points": 38,
+          "predicted_points": 39,
+          "tp": 38,
+          "fp": 1,
+          "fn": 0,
+          "intersection": 38,
+          "union": 39,
+          "iou": 0.9743589743589743
+        }
+      ],
+      "view": {
+        "projection": "orthographic",
+        "elevation": 20,
+        "azimuth": -60,
+        "vertical_axis": "y",
+        "roi_projected": [
+          -0.007454649728398146,
+          0.00751262476209902,
+          0.04173025020931956,
+          0.052011545285276545
+        ],
+        "roi_selection": "GT focus part"
+      },
+      "assets": {},
+      "comparison_png": "figures/F01_Lamp_gain_comparison.png",
+      "changes_png": "figures/F01_Lamp_gain_changes.png"
+    },
+    {
+      "case": "F02_Bag_harm",
+      "role": "remaining_harm",
+      "category": "Bag",
+      "object_id": "02773838/4e4fcfffec161ecaed13f430b2941481",
+      "route": "XYZ",
+      "points": 2048,
+      "baseline_iou": 0.7657895843849907,
+      "final_iou": 0.6912153318404288,
+      "delta_iou_pp": -7.457425254456185,
+      "baseline_accuracy": 0.97412109375,
+      "final_accuracy": 0.95458984375,
+      "baseline_errors": 53,
+      "final_errors": 93,
+      "corrected": 3,
+      "newly_harmed": 43,
+      "both_right": 1952,
+      "both_wrong": 50,
+      "selection_reason": "Published XYZ decline example: actual baseline-correct/final-wrong points and increased Part 4 false positives; both GT parts are present.",
+      "published_role": "largest_drop",
+      "focus_part": 4,
+      "coordinate_source": {
+        "mode": "restored_float32_from_verified_raw_sampling",
+        "raw_file": "02773838/4e4fcfffec161ecaed13f430b2941481.txt",
+        "raw_sha256": "d155ffc5689c257c6ef70b8b5e980c14cf4455d05a0b9184523fa1cc653d5c7d",
+        "gt_exact": true,
+        "max_abs_packed_coordinate_error": 1.52587890625e-05,
+        "quantization_allowance": 3.357036042359691e-05,
+        "sampling_seed": 42,
+        "sampling_method": "sha256-mt19937-choice-replacement-v1"
+      },
+      "packed_bytes_sha256": "44d8319edde6aac42b1c663ec2a19238043d50cc4a970b81b5119c0ca6851bde",
+      "parts_before": [
+        {
+          "part": 4,
+          "gt_points": 82,
+          "predicted_points": 105,
+          "tp": 67,
+          "fp": 38,
+          "fn": 15,
+          "intersection": 67,
+          "union": 120,
+          "iou": 0.5583333333333333
+        },
+        {
+          "part": 5,
+          "gt_points": 1966,
+          "predicted_points": 1943,
+          "tp": 1928,
+          "fp": 15,
+          "fn": 38,
+          "intersection": 1928,
+          "union": 1981,
+          "iou": 0.9732458354366481
+        }
+      ],
+      "parts_final": [
+        {
+          "part": 4,
+          "gt_points": 82,
+          "predicted_points": 151,
+          "tp": 70,
+          "fp": 81,
+          "fn": 12,
+          "intersection": 70,
+          "union": 163,
+          "iou": 0.4294478527607362
+        },
+        {
+          "part": 5,
+          "gt_points": 1966,
+          "predicted_points": 1897,
+          "tp": 1885,
+          "fp": 12,
+          "fn": 81,
+          "intersection": 1885,
+          "union": 1978,
+          "iou": 0.9529828109201214
+        }
+      ],
+      "view": {
+        "projection": "orthographic",
+        "elevation": 20,
+        "azimuth": -60,
+        "vertical_axis": "y",
+        "roi_projected": [
+          -0.05239469584237063,
+          0.05494966260851523,
+          -0.018726485223746564,
+          0.03792802173249535
+        ],
+        "roi_selection": "actual baseline-correct/final-wrong points"
+      },
+      "assets": {},
+      "comparison_png": "figures/F02_Bag_harm_comparison.png",
+      "changes_png": "figures/F02_Bag_harm_changes.png"
+    }
+  ]
+}

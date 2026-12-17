@@ -1,0 +1,3 @@
+﻿case,role,category,object_id,route,points,baseline_iou,final_iou,delta_iou_pp,baseline_accuracy,final_accuracy,baseline_errors,final_errors,corrected,newly_harmed,both_right,both_wrong
+F01_Lamp_gain,clear_improvement,Lamp,03636649/f7a4590c54e2ac7ce62fad6b4f42c880,XYZ,2048,0.5744467575429191,0.9886877828054299,41.42410252625108,0.9697265625,0.99951171875,62,1,61,0,1986,1
+F02_Bag_harm,remaining_harm,Bag,02773838/4e4fcfffec161ecaed13f430b2941481,XYZ,2048,0.7657895843849907,0.6912153318404288,-7.457425254456185,0.97412109375,0.95458984375,53,93,3,43,1952,50
