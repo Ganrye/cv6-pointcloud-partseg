@@ -48,6 +48,8 @@ Lamp 的 Part 26 含 51 个 GT 采样位置，命中数从 0 增至 50。Bag 的
 .venv\Scripts\python.exe tools/verify_final_cases.py --raw-root data/shapenetcore_partanno_segmentation_benchmark_v0_normal
 ```
 
-第一条重新生成四张图、两例 NPZ、CSV 与案例记录；第二条独立重算并核对来源与原始采样。输出默认写入本目录。若省略第一条的 `--raw-root`，将使用量化坐标，几何与 provenance 会不同于此次 float32 交付；正式复现请保留该参数。
+第一条重新生成四张图、两例 NPZ、CSV 与案例记录；第二条独立重算并核对来源、原始采样和两张 CSV 表。输出默认写入本目录。省略 `--raw-root` 时使用仓库默认数据目录；数据缺失会明确报错，不会将正式结果替换为量化坐标版本。查看图片和表格不需要下载原始数据，重新恢复坐标及完整核验才需要原始数据。
+
+本次绘图与核验使用 NumPy 2.4.6、Matplotlib 3.11.2。复用现有可用环境即可，无需为这两个工具覆盖安装旧版训练依赖。不同绘图库版本可能改变图片样式；指标核验以配对数组为准。
 
 PPT、整合稿、预览截图、压缩包、环境目录、模型权重和完整数据集均不属于本目录交付。

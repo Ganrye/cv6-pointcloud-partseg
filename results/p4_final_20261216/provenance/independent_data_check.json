@@ -1,6 +1,10 @@
 {
   "status": "pass",
-  "method": "Independent JSON/base64 decoding, canonical legal-label validation, SHA-derived raw float32 resampling, confusion-matrix metric recomputation.",
+  "csv_tables_checked": [
+    "case_metrics.csv",
+    "part_metrics.csv"
+  ],
+  "method": "Independent JSON/base64 decoding, canonical legal-label validation, SHA-derived raw float32 resampling, confusion-matrix metric recomputation and CSV consistency checks.",
   "source_sha256": "e951c856be5ce62444dda36ef26f6337e934bcfb8a91bd35dae253e15444769a",
   "source_git_blob": "a1a6a6ca7dfe19269dcf247a4dbcf237813d21b1",
   "source_commit_from_record": "ccecb744aea23c334a8d7ab7bddacfc0e00c3d8b",

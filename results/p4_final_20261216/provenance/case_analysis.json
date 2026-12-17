@@ -161,9 +161,17 @@
           0.04173025020931956,
           0.052011545285276545
         ],
+        "zoom_display_bounds": [
+          -0.005770831348217216,
+          0.00582880638191809,
+          0.040811960639745806,
+          0.05032772690509561
+        ],
+        "zoom_points": 53,
+        "full_padding_fraction": 0.1,
+        "zoom_padding_fraction": 0.12,
         "roi_selection": "GT focus part"
       },
-      "assets": {},
       "comparison_png": "figures/F01_Lamp_gain_comparison.png",
       "changes_png": "figures/F01_Lamp_gain_changes.png"
     },
@@ -258,9 +266,17 @@
           -0.018726485223746564,
           0.03792802173249535
         ],
+        "zoom_display_bounds": [
+          -0.050615849977496866,
+          0.04959159043496999,
+          -0.02842182506262724,
+          0.047282556907578335
+        ],
+        "zoom_points": 749,
+        "full_padding_fraction": 0.1,
+        "zoom_padding_fraction": 0.12,
         "roi_selection": "actual baseline-correct/final-wrong points"
       },
-      "assets": {},
       "comparison_png": "figures/F02_Bag_harm_comparison.png",
       "changes_png": "figures/F02_Bag_harm_changes.png"
     }

@@ -6,6 +6,7 @@ JavaScript, deserialize model checkpoints, train or run neural inference.
 from pathlib import Path
 import argparse
 import base64
+import csv
 import hashlib
 import json
 
@@ -57,6 +58,35 @@ def independently_measure(gt, pred, parts):
 def require(condition, message):
     if not condition:
         raise AssertionError(message)
+
+
+def verify_csv_tables(analysis):
+    with (PACKAGE / 'case_metrics.csv').open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    require(len(rows) == len(analysis['cases']), 'Case CSV row count mismatch')
+    for row, case in zip(rows, analysis['cases']):
+        for key, value in row.items():
+            expected = case[key]
+            if isinstance(expected, (float, int)):
+                require(abs(float(value) - expected) < 1e-12, 'Case CSV mismatch: ' + key)
+            else:
+                require(value == expected, 'Case CSV mismatch: ' + key)
+    with (PACKAGE / 'part_metrics.csv').open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    expected_rows = []
+    for case in analysis['cases']:
+        for old, new in zip(case['parts_before'], case['parts_final']):
+            expected = {'case': case['case'], 'part': old['part'], 'gt_points': old['gt_points']}
+            for prefix, metrics in [('baseline', old), ('final', new)]:
+                for name in ('tp', 'fp', 'fn', 'iou'):
+                    expected[prefix + '_' + name] = metrics[name]
+            expected_rows.append(expected)
+    require(len(rows) == len(expected_rows), 'Part CSV row count mismatch')
+    for row, expected in zip(rows, expected_rows):
+        require(row['case'] == expected['case'], 'Part CSV case mismatch')
+        for key, value in expected.items():
+            if key != 'case':
+                require(abs(float(row[key]) - value) < 1e-12, 'Part CSV mismatch: ' + key)
 
 
 def run():
@@ -180,7 +210,8 @@ def run():
                         'baseline_iou': old['shape_iou'], 'final_iou': new['shape_iou'],
                         'baseline_errors': old['errors'], 'final_errors': new['errors'], **counts,
                         'focus_checks': focus_checks})
-    report = {'status': 'pass', 'method': 'Independent JSON/base64 decoding, canonical legal-label validation, SHA-derived raw float32 resampling, confusion-matrix metric recomputation.',
+    verify_csv_tables(analysis)
+    report = {'status': 'pass', 'csv_tables_checked': ['case_metrics.csv', 'part_metrics.csv'], 'method': 'Independent JSON/base64 decoding, canonical legal-label validation, SHA-derived raw float32 resampling, confusion-matrix metric recomputation and CSV consistency checks.',
               'source_sha256': source_sha, 'source_git_blob': git_blob, 'source_commit_from_record': analysis['source_commit'],
               'companion_source_sha256': {'demo.html': sha256(ui_path), 'xyz_b_mlp_evaluation.md': sha256(evaluation_path)},
               'route_mapping_evidence': {'viewer_initial_route': 0,

@@ -15,6 +15,7 @@ import numpy as np
 from mpl_toolkits.mplot3d import proj3d
 
 PACKAGE=Path(__file__).resolve().parents[1]/'results/p4_final_20261216'
+RAW_ROOT=Path(__file__).resolve().parents[1]/'data/shapenetcore_partanno_segmentation_benchmark_v0_normal'
 SOURCE_SHA256='e951c856be5ce62444dda36ef26f6337e934bcfb8a91bd35dae253e15444769a'
 SELECTION=[
  {'tag':'F01_Lamp_gain','category':'Lamp','id':'03636649/f7a4590c54e2ac7ce62fad6b4f42c880','role':'clear_improvement','focus_part':26,'reason':'Published XYZ gain example: recovery of a truly present 51-point part, with no newly harmed point.'},
@@ -53,7 +54,7 @@ def recover_raw(raw_root,object_id,packed_points,truth):
     points=xyz[indices]
     error=float(np.abs(points-packed_points).max())
     if error>1.1/32767:raise ValueError(f'Coordinate mismatch exceeds quantization allowance: {error}')
-    members=json.loads((raw_root/'train_test_split/shuffled_test_file_list.json').read_text())
+    members=json.loads((raw_root/'train_test_split/shuffled_test_file_list.json').read_text(encoding='utf-8'))
     if object_id not in {'/'.join(x.replace('\\','/').split('/')[-2:]) for x in members}:raise ValueError('Object is not in the test list')
     return points,indices,{'mode':'restored_float32_from_verified_raw_sampling','raw_file':object_id+'.txt','raw_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'gt_exact':True,'max_abs_packed_coordinate_error':error,'quantization_allowance':1.1/32767,'sampling_seed':42,'sampling_method':'sha256-mt19937-choice-replacement-v1'}
 
@@ -90,18 +91,20 @@ def write_csv(path,records):
         writer=csv.DictWriter(f,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--source',type=Path,default=PACKAGE/'source/demo_samples.js');parser.add_argument('--output',type=Path,default=PACKAGE);parser.add_argument('--raw-root',type=Path)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,default=PACKAGE/'source/demo_samples.js');parser.add_argument('--output',type=Path,default=PACKAGE);parser.add_argument('--raw-root',type=Path,default=RAW_ROOT)
     args=parser.parse_args();out=args.output
+    required=[args.raw_root/'train_test_split/shuffled_test_file_list.json']+[args.raw_root/(spec['id']+'.txt') for spec in SELECTION]
+    missing=[str(path) for path in required if not path.is_file()]
+    if missing:parser.error('Required original data is missing. Set --raw-root to the ShapeNetPart directory. No output was changed. Missing: '+', '.join(missing))
+    dataset=parse_source(args.source)
     for folder in ('figures','data','provenance'):(out/folder).mkdir(parents=True,exist_ok=True)
-    dataset=parse_source(args.source);records=[];flat=[];per_parts=[]
+    records=[];flat=[];per_parts=[]
     for spec in SELECTION:
         group=dataset['categories'][spec['category']]
         item=next(v for v in group['cases'] if v['id']==spec['id'])
         packed,sets,packed_hash=decode(item,group['parts'])
         gt,baseline,final=sets[0],sets[1],sets[2]
-        points=packed.copy();indices=np.arange(2048,dtype=np.int32)
-        coordinate_source={'mode':'published_int16_quantized_coordinates','scale':32767}
-        if args.raw_root:points,indices,coordinate_source=recover_raw(args.raw_root,spec['id'],packed,gt)
+        points,indices,coordinate_source=recover_raw(args.raw_root,spec['id'],packed,gt)
         old,new=metrics(gt,baseline,group['parts']),metrics(gt,final,group['parts'])
         corrected=(baseline!=gt)&(final==gt);harmed=(baseline==gt)&(final!=gt)
         both_right=(baseline==gt)&(final==gt);both_wrong=(baseline!=gt)&(final!=gt)
@@ -117,7 +120,6 @@ def main():
         local_order=order[mask[order]]
         if not len(local_order):raise ValueError('Empty diagnostic ROI')
         zoom=bounds(x[mask],y[mask],0.12)
-        assets={}
         fig,axes=plt.subplots(2,3,figsize=(15,7),dpi=220,gridspec_kw={'height_ratios':[2,1]})
         for col,(heading,colors) in enumerate(zip(('GT','PointNet initial','Local refiner + MLP final'),colormaps)):
             draw(axes[0,col],x,y,order,colors,whole,4,roi);axes[0,col].set_title(heading,fontsize=15)
@@ -137,7 +139,7 @@ def main():
         flat.append(row)
         for before,after in zip(old['parts'],new['parts']):
             per_parts.append({'case':spec['tag'],'part':before['part'],'gt_points':before['gt_points'],'baseline_tp':before['tp'],'final_tp':after['tp'],'baseline_fp':before['fp'],'final_fp':after['fp'],'baseline_fn':before['fn'],'final_fn':after['fn'],'baseline_iou':before['iou'],'final_iou':after['iou']})
-        records.append({**row,'selection_reason':spec['reason'],'published_role':['largest_gain','middle_change','largest_drop'][group['cases'].index(item)],'focus_part':spec['focus_part'],'coordinate_source':coordinate_source,'packed_bytes_sha256':packed_hash,'parts_before':old['parts'],'parts_final':new['parts'],'view':{'projection':'orthographic','elevation':20,'azimuth':-60,'vertical_axis':'y','roi_projected':roi,'roi_selection':'GT focus part' if spec['role']=='clear_improvement' else 'actual baseline-correct/final-wrong points'},'assets':assets,'comparison_png':combined.relative_to(out).as_posix(),'changes_png':change_path.relative_to(out).as_posix()})
+        records.append({**row,'selection_reason':spec['reason'],'published_role':['largest_gain','middle_change','largest_drop'][group['cases'].index(item)],'focus_part':spec['focus_part'],'coordinate_source':coordinate_source,'packed_bytes_sha256':packed_hash,'parts_before':old['parts'],'parts_final':new['parts'],'view':{'projection':'orthographic','elevation':20,'azimuth':-60,'vertical_axis':'y','roi_projected':roi,'zoom_display_bounds':list(zoom),'zoom_points':int(mask.sum()),'full_padding_fraction':0.10,'zoom_padding_fraction':0.12,'roi_selection':'GT focus part' if spec['role']=='clear_improvement' else 'actual baseline-correct/final-wrong points'},'comparison_png':combined.relative_to(out).as_posix(),'changes_png':change_path.relative_to(out).as_posix()})
     write_csv(out/'case_metrics.csv',flat);write_csv(out/'part_metrics.csv',per_parts)
     result={'source_commit':'ccecb744aea23c334a8d7ab7bddacfc0e00c3d8b','source_git_blob':'a1a6a6ca7dfe19269dcf247a4dbcf237813d21b1','source_sha256':SOURCE_SHA256,'route':'XYZ','source_published_cases':48,'selection_scope':'Post-hoc selection from the 48 published demonstration cases, not a new random sample or a new full-test evaluation.','contribution':'Visualization, pointwise statistics and verification based on teammates final predictions; no final-model inference or training performed on this PC.','published_test_total':dataset['total'],'published_metrics':dataset['metrics'],'cases':records}
     (out/'provenance/case_analysis.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
