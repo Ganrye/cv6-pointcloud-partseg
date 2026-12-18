@@ -1,0 +1,47 @@
+{
+  "category": "all",
+  "objects": 2874,
+  "points": 5885952,
+  "small_n": 681,
+  "instance_old": 84.55187459526942,
+  "instance_new": 84.90274629066863,
+  "instance_delta": 0.3508716953992043,
+  "small_old": 43.46189518239391,
+  "small_new": 43.437191893807764,
+  "small_delta": -0.0247032885861415,
+  "accuracy_old": 93.76848469032707,
+  "accuracy_new": 93.74797823699548,
+  "accuracy_delta": -0.020506453331593597,
+  "improved": 1267,
+  "degraded": 1038,
+  "changed": 44572,
+  "fixed": 20698,
+  "harmed": 21905,
+  "net": -1207,
+  "equal": 569,
+  "category_old": 80.63744302804164,
+  "category_new": 80.89660313792004,
+  "category_delta": 0.25916010987839744,
+  "ci95_pp": {
+    "instance": [
+      0.22481548723255726,
+      0.4818296526430467
+    ],
+    "category": [
+      -0.16451715148880583,
+      0.7189784988466194
+    ],
+    "small": [
+      -0.3544773933898679,
+      0.2951232630568575
+    ],
+    "accuracy": [
+      -0.05862050862800104,
+      0.016838397594815594
+    ]
+  },
+  "original_small_missed": 198,
+  "original_absent_false": 182,
+  "new_small_missed": 214,
+  "new_absent_false": 145
+}

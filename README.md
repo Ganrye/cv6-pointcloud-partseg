@@ -14,11 +14,11 @@ Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器
 
 ### 交互式点云查看器
 
-双击 `打开全量点云查看器.cmd` 或直接打开 [docs/index.html](docs/index.html)。页面自带 16 类共 160 件物体，每件包含同一组 2,048 个点、真实标注和四组预测，无需启动 Python 服务。双击脚本时，若本机有 `log/p3_viewer/index.html`，还可点“查看全量”切换到 2,874 件，再点“返回精选”。
+双击 `打开全量点云查看器.cmd` 默认打开本机的 `log/p3_viewer/index.html`，可浏览 16 类全部 2,874 件测试物体。点“返回精选”可切换到 160 件样例，再点“查看全量”返回，切换时保留所选路线。若本机没有全量文件，脚本会打开 [精选页](docs/index.html)。两页均内嵌点云、真实标注和预测，无需启动 Python 服务。
 
-默认按**右侧模型的物体 IoU 从高到低**排序，选择框显示分数。切换“仅坐标”“坐标与法向量”“基线间对比”时按当前结果重新排序。如需查看相对基线进步最大的案例，选择“提升最大优先”。拖动、滚轮同步控制三栏视角，点击“错误对照”查看红色错点。搜索支持物体名称、编号、原始 ID 和部件名。[部件中文名](assets/part_names.js)依据标注区域概括，仅用于展示。
+左上角可切换 **仅 XYZ** 和 **XYZ + 法向量**。两条路线均依次展示真实标注、对应的 PointNet 基线和最终方案。仅 XYZ 使用四专家门控与双分支几何融合，法向量路线使用局部复判与 MLP 裁决。默认按右侧模型的物体 IoU 降序排列，切换路线时保留当前物体。选择“提升最大优先”可查看增幅最大的案例。拖动、滚轮同步控制三栏视角，点击“错误对照”查看红色错点。搜索支持物体名称、编号、原始 ID 和[部件中文名](assets/part_names.js)。
 
-每类先按仅坐标路线的物体 IoU 变化选取两端、上下四分位和中位附近的 5 件样例，再补入其余物体中最终 IoU 最高的 5 件。精选样例偏向高分，页面底部的全测试集统计仍使用全部 2,874 件物体。
+每类按四专家最终结果相对基线的物体 IoU 变化选取两端、上下四分位和中位附近的 5 件样例，再补入其余物体中最终 IoU 最高的 5 件。精选样例偏向高分。展开“全测试集模型对比”可查看全部 2,874 件物体的指标，三种 XYZ 方法的实例平均 IoU 依次为 82.801%、84.198% 和 85.534%。
 
 ### 直接在当前仓库发布
 
@@ -27,19 +27,13 @@ Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器
 3. 部署完成后点击 **Visit site**。本仓库的默认地址为 [在线点云演示](https://ganrye.github.io/cv6-pointcloud-partseg/)。后续更新同一发布分支的 `docs/index.html` 即可。线上展示 160 件样例，无需上传 `log/`、权重或训练数据目录。
 
 <details>
-<summary>从四组评测结果重新生成页面</summary>
+<summary>从本地预测缓存重新生成四专家对比页面</summary>
 
-在项目根目录运行以下 PowerShell 命令。更换模型时将目录换成使用相同采样和投票设置、带 `--save_all_predictions` 的评测结果。第一条导出命令生成仓库页面，第二条生成仅保存在本机的全量页面。
+在项目根目录运行以下 PowerShell 命令。导出需要本机的 `pointplus/cache/test`、`gate_iou_20261217` 配对预测、`xyz_four_prune_20261218` 的 `shared_shape` 评测缓存及两组法向量评测文件，具体路径见 [导出脚本](tools/viewer/export_fusion_html.py)。第一条命令生成 GitHub Pages 页面，第二条可选，更新本地全量页面。
 
 ```powershell
-$galleryRuns = @(
-    '--xyz', 'log/part_seg/P3_offline_20261216/XYZ/evaluations/20261216T092122133211Z_f21b54',
-    '--normals', 'log/part_seg/P3_offline_20261216/XYZ_normals/evaluations/20261216T092241025838Z_60ff5f',
-    '--xyz-final', 'log/part_seg/pointnet_xyz_b/evaluations/20261201T120018541375Z_232bca',
-    '--normals-final', 'log/part_seg/normals_local_gate_20261201/mlp/evaluations/20261201T122140167023Z_8878b0'
-)
-.\.venv\Scripts\python.exe -m tools.viewer.export_p3_html @galleryRuns --per-category 10 --output docs/index.html
-.\.venv\Scripts\python.exe -m tools.viewer.export_p3_html @galleryRuns --per-category 0 --output log/p3_viewer/index.html
+.\.venv\Scripts\python.exe -m tools.viewer.export_fusion_html
+.\.venv\Scripts\python.exe -m tools.viewer.export_fusion_html --per-category 0 --output log/p3_viewer/index.html
 ```
 
 </details>

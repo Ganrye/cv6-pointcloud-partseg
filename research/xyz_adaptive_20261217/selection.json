@@ -1,0 +1,105 @@
+{
+  "criterion": "highest tune Instance among eight combinations after one-factor sweeps",
+  "primary": "adaptive_presence_mirror",
+  "configs": {
+    "previous": {
+      "retrieval": null,
+      "scale": 1.0,
+      "threshold": 0.0,
+      "mirror": "old"
+    },
+    "presence": {
+      "retrieval": null,
+      "scale": 1.0,
+      "threshold": 0.65,
+      "mirror": "old"
+    },
+    "mirror": {
+      "retrieval": null,
+      "scale": 1.0,
+      "threshold": 0.0,
+      "mirror": "hybrid"
+    },
+    "presence_mirror": {
+      "retrieval": null,
+      "scale": 1.0,
+      "threshold": 0.65,
+      "mirror": "hybrid"
+    },
+    "adaptive": {
+      "retrieval": [
+        0.035,
+        50,
+        60
+      ],
+      "scale": 1.2,
+      "threshold": 0.0,
+      "mirror": "old"
+    },
+    "adaptive_presence": {
+      "retrieval": [
+        0.035,
+        50,
+        60
+      ],
+      "scale": 1.2,
+      "threshold": 0.65,
+      "mirror": "old"
+    },
+    "adaptive_mirror": {
+      "retrieval": [
+        0.035,
+        50,
+        60
+      ],
+      "scale": 1.2,
+      "threshold": 0.0,
+      "mirror": "hybrid"
+    },
+    "adaptive_presence_mirror": {
+      "retrieval": [
+        0.035,
+        50,
+        60
+      ],
+      "scale": 1.2,
+      "threshold": 0.65,
+      "mirror": "hybrid"
+    },
+    "fixed20": {
+      "retrieval": [
+        0.0,
+        28,
+        0
+      ],
+      "scale": 1.2,
+      "threshold": 0.0,
+      "mirror": "old"
+    },
+    "fixed5_scaled": {
+      "retrieval": null,
+      "scale": 1.2,
+      "threshold": 0.0,
+      "mirror": "old"
+    },
+    "fixed20_matched": {
+      "retrieval": [
+        0.0,
+        50,
+        0
+      ],
+      "scale": 1.2,
+      "threshold": 0.0,
+      "mirror": "old"
+    }
+  },
+  "hashes": {
+    "best_model.pth": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+    "mlp.pt": "ed39c6fa3020ad4ce20a8249bdf0331044b53e31a3db086a4d3293c29a3ec094",
+    "context_labels_493.pt": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+    "blend_123.pt": "21b3205284d649c400964e6d261e7b4653614a50c02f9954052e669c23a59ae3",
+    "blend_42.pt": "54ec6f46f2d28210bdebb82411d0eef4e7fabee5216dcf7c4907baa166bc32a0",
+    "blend_7.pt": "d62b374062614621a2102916b6b601f578e1b9a02feeae25cc3034af362fdd9b"
+  },
+  "presence": "8bd7c0ef63e69765231d9929ce950bc880615fd382a7bf362e134768f338bdd6"
+}

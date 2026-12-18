@@ -1,0 +1,5 @@
+﻿track,mode,old_misses,missed_with_any_possible_hit,recovered_with_hit,recovered_wrong_only,new_misses,old_absent_fp,old_absent_fp_immutable,absent_removed,absent_created
+joint,full,196,4,3,0,0,175,169,3,4
+joint,novel,196,4,2,0,0,175,169,2,4
+iou,full,214,8,4,2,1,129,119,6,8
+iou,novel,214,8,3,2,1,129,119,5,9

@@ -1,0 +1,161 @@
+{
+  "n": 930,
+  "hashes": {
+    "best_model.pth": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+    "mlp.pt": "ed39c6fa3020ad4ce20a8249bdf0331044b53e31a3db086a4d3293c29a3ec094",
+    "context_labels_493.pt": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+    "blend_123.pt": "21b3205284d649c400964e6d261e7b4653614a50c02f9954052e669c23a59ae3",
+    "blend_42.pt": "54ec6f46f2d28210bdebb82411d0eef4e7fabee5216dcf7c4907baa166bc32a0",
+    "blend_7.pt": "d62b374062614621a2102916b6b601f578e1b9a02feeae25cc3034af362fdd9b",
+    "presence": "8bd7c0ef63e69765231d9929ce950bc880615fd382a7bf362e134768f338bdd6",
+    "plan": "94bb49490f34527165dba7d497b0ed9cb822a0c5189c9f4280c6eadc399dd683",
+    "guard": "256456ca4e09edf326b5043c3f615c5768af5271d5c5e596e71e25210362f258"
+  },
+  "controls": {
+    "no_presence": {
+      "instance": 87.2836780314349,
+      "category": 81.99637620800392,
+      "small": 40.76930683306273,
+      "accuracy": 95.08033014112904,
+      "missed": 73,
+      "absent_fp": 25
+    },
+    "hard": {
+      "instance": 87.54188715232624,
+      "category": 81.76976045354081,
+      "small": 39.861614312239666,
+      "accuracy": 95.0865255376344,
+      "missed": 79,
+      "absent_fp": 14
+    },
+    "guarded": {
+      "instance": 87.46422641269099,
+      "category": 82.11106219892892,
+      "small": 40.60428459633778,
+      "accuracy": 95.0826402889785,
+      "missed": 76,
+      "absent_fp": 19
+    },
+    "fixed_none": {
+      "instance": 87.20203983657488,
+      "category": 81.11880037641068,
+      "small": 40.44376032583165,
+      "accuracy": 95.00120757728494,
+      "missed": 72,
+      "absent_fp": 25
+    },
+    "fixed_hard": {
+      "instance": 87.45991549731889,
+      "category": 80.98038967369706,
+      "small": 39.72770234637535,
+      "accuracy": 95.01890120967742,
+      "missed": 79,
+      "absent_fp": 14
+    }
+  },
+  "primary": "balanced",
+  "settings": {
+    "simple": {
+      "penalty": 1.0,
+      "protect": 0,
+      "power": 1,
+      "boost": 0.0
+    },
+    "protected": {
+      "penalty": 2.0,
+      "protect": 2,
+      "power": 2,
+      "boost": 0.0
+    },
+    "overall": {
+      "penalty": 4.0,
+      "protect": 0,
+      "power": 2,
+      "boost": 0.5
+    },
+    "balanced": {
+      "penalty": 1.0,
+      "protect": 2,
+      "power": 2,
+      "boost": 0.0
+    },
+    "recall": {
+      "penalty": 0.0,
+      "protect": 0,
+      "power": 1,
+      "boost": 2.0
+    }
+  },
+  "selected": {
+    "simple": {
+      "id": 10,
+      "penalty": 1.0,
+      "protect": 0,
+      "power": 1,
+      "boost": 0.0,
+      "instance": 87.39482180987473,
+      "category": 81.8875026776658,
+      "small": 39.86245383611301,
+      "accuracy": 95.08799563172043,
+      "missed": 77,
+      "absent_fp": 19,
+      "eligible": false
+    },
+    "protected": {
+      "id": 90,
+      "penalty": 2.0,
+      "protect": 2,
+      "power": 2,
+      "boost": 0.0,
+      "instance": 87.3931385223364,
+      "category": 82.06688787087502,
+      "small": 40.67760981278792,
+      "accuracy": 95.08815314180109,
+      "missed": 74,
+      "absent_fp": 21,
+      "eligible": false
+    },
+    "overall": {
+      "id": 71,
+      "penalty": 4.0,
+      "protect": 0,
+      "power": 2,
+      "boost": 0.5,
+      "instance": 87.48756520690065,
+      "category": 81.96138701107337,
+      "small": 39.801415974942685,
+      "accuracy": 95.10516423051075,
+      "missed": 78,
+      "absent_fp": 16,
+      "eligible": false
+    },
+    "balanced": {
+      "id": 85,
+      "penalty": 1.0,
+      "protect": 2,
+      "power": 2,
+      "boost": 0.0,
+      "instance": 87.34339675546828,
+      "category": 82.00569640842528,
+      "small": 40.77190495658801,
+      "accuracy": 95.08348034274194,
+      "missed": 73,
+      "absent_fp": 23,
+      "eligible": true
+    },
+    "recall": {
+      "id": 103,
+      "penalty": 0.0,
+      "protect": 0,
+      "power": 1,
+      "boost": 2.0,
+      "instance": 86.78018097668757,
+      "category": 81.15115965096275,
+      "small": 42.19089385811101,
+      "accuracy": 95.00346522177419,
+      "missed": 65,
+      "absent_fp": 42,
+      "eligible": true
+    }
+  }
+}

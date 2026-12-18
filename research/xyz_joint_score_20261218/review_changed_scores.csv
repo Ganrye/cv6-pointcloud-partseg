@@ -1,0 +1,2 @@
+﻿track,id,category,part,gt,region,option,fixed_points,adaptive_points,original_p,calibrated_p,mean,sd,weighted_gain,uncertainty,risk_cost,raw_score,score,chosen
+joint,03790512/837330924dba611df6572e2c76e2d78e,Motorbike,33,9,3,4,0,7,0.57132226,0.5439073971114818,1.9779664,0.96611357,1.4587517787737612,0.48305678367614746,0.16940087155645506,0.8527876,0.8062941235411587,4

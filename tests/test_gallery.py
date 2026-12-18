@@ -1,9 +1,12 @@
 """Check the static gallery and the local read-only API."""
 from collections import Counter
+import base64
+import gzip
 import json
 from http.server import ThreadingHTTPServer
 import threading
 import unittest
+import numpy as np
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
@@ -45,7 +48,38 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(set(counts.values()), {10})
         self.assertEqual(len({row['object_id'] for row in meta['objects']}), 160)
         self.assertEqual(page.count('<script id="cloud-'), 160)
-        self.assertEqual(meta['pairs'], [[0, 2], [1, 3], [0, 1]])
+        self.assertEqual(meta['method'], 'shared_shape')
+        self.assertEqual(meta['pairs'], [[0, 2], [3, 4]])
+        self.assertEqual(meta['routes'], ['仅 XYZ', 'XYZ + 法向量'])
+        self.assertEqual([meta['models'][right][1] for _, right in meta['pairs']],
+                         ['四专家门控与双分支几何融合', '局部复判 + MLP 裁决'])
+        self.assertEqual([round(r['instance'] * 100, 3) for r in meta['metrics'][3:]],
+                         [83.868, 84.429])
+        self.assertEqual((meta['total'], meta['small']), (2874, 681))
+        self.assertEqual(len(meta['parts']), 50)
+        self.assertEqual([round(r['instance'] * 100, 3) for r in meta['metrics'][:3]],
+                         [82.801, 84.198, 85.534])
+        final = meta['metrics'][2]
+        self.assertEqual((final['missed'], final['absent_fp']), (218, 106))
+        self.assertEqual(round(final['small'] * 100, 3), 44.482)
+        for i, block in enumerate(page.split('<script id="cloud-')[1:]):
+            row = meta['objects'][i]
+            self.assertTrue(block.startswith(f'{i}"'))
+            raw = gzip.decompress(base64.b64decode(block.split('>', 1)[1].split('<', 1)[0], validate=True))
+            self.assertEqual(len(raw), (13 + len(meta['models'])) * 2048)
+            truth, *labels = np.frombuffer(raw, dtype='u1', offset=12 * 2048).reshape(-1, 2048)
+            parts = [p['part'] for p in meta['parts'] if p['category'] == row['category']]
+            self.assertTrue(np.isin([truth, *labels], parts).all())
+            for pred, score in zip(labels, row['scores'], strict=True):
+                ious = []
+                for part in parts:
+                    gt, found = truth == part, pred == part
+                    union = (gt | found).sum()
+                    ious.append((gt & found).sum() / union if union else 1.)
+                self.assertAlmostEqual(np.mean(ious), score)
+            for (a, b), changes in zip(meta['pairs'], row['changes'], strict=True):
+                before, after = labels[a] == truth, labels[b] == truth
+                self.assertEqual(changes, [(~before & after).sum(), (before & ~after).sum()])
 
     def test_local_routes(self):
         server=ThreadingHTTPServer(('127.0.0.1',0),make_handler(FakeGallery()))

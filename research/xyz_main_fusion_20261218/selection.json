@@ -1,0 +1,42 @@
+{
+  "training": "49f4b9f6cc773c1158627a46996c3e26048cbd54bca40681f65a094055e27e40",
+  "source": "b5688260f0e607963edee73cfa6305b5fdda28ab64b081b1978089b4a990fc14",
+  "ref": {
+    "instance": 87.53269184276218,
+    "category": 82.10515651598872,
+    "small": 40.24951197605539,
+    "accuracy": 95.11513986895162,
+    "missed": 79,
+    "zero_hit": 84,
+    "absent_fp": 16,
+    "absent_points": 4043,
+    "small_extra": 4590
+  },
+  "grid": "577728f5c32906271a726376548c9d5edbdd95802926c7ab4a099413d1986bbf",
+  "best": {
+    "alpha": 0.5,
+    "penalty": 5.0,
+    "instance": 87.62688940769456,
+    "category": 82.33025549795458,
+    "small": 41.12583163219965,
+    "accuracy": 95.16895581317205,
+    "missed": 80,
+    "zero_hit": 83,
+    "absent_fp": 16,
+    "absent_points": 4809,
+    "small_extra": 3811
+  },
+  "balance": {
+    "alpha": 0.75,
+    "penalty": 2.5,
+    "instance": 87.57462850916176,
+    "category": 82.19736029215274,
+    "small": 41.44225638618954,
+    "accuracy": 95.17179099462365,
+    "missed": 76,
+    "zero_hit": 81,
+    "absent_fp": 18,
+    "absent_points": 4951,
+    "small_extra": 3862
+  }
+}

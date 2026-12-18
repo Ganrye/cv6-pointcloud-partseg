@@ -1,0 +1,185 @@
+{
+  "hashes": {
+    "best_model.pth": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+    "mlp.pt": "ed39c6fa3020ad4ce20a8249bdf0331044b53e31a3db086a4d3293c29a3ec094",
+    "context_labels_493.pt": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+    "blend_123.pt": "21b3205284d649c400964e6d261e7b4653614a50c02f9954052e669c23a59ae3",
+    "blend_42.pt": "54ec6f46f2d28210bdebb82411d0eef4e7fabee5216dcf7c4907baa166bc32a0",
+    "blend_7.pt": "d62b374062614621a2102916b6b601f578e1b9a02feeae25cc3034af362fdd9b",
+    "presence": "8bd7c0ef63e69765231d9929ce950bc880615fd382a7bf362e134768f338bdd6",
+    "plan": "94bb49490f34527165dba7d497b0ed9cb822a0c5189c9f4280c6eadc399dd683",
+    "guard": "256456ca4e09edf326b5043c3f615c5768af5271d5c5e596e71e25210362f258"
+  },
+  "models": {
+    "prob.pt": "b84be7b83f3bed477271a7cf48513f5ec8f7804d39d44ed8b5bc59fb1341907d",
+    "local.pt": "f139fd27d6d8204d09cab10090d00c9346a4aae90f0d1474ca3f7bf324a2e648",
+    "graph.pt": "5a28c4cec85a79f6b7a3808d76bd913213b33f04ede0aab799e9c9e8ee4e817f",
+    "shape.pt": "62fa7abbae7d8efd59d18ad118e98f528772f8a5d22adcf7bbddd65d5728d729"
+  },
+  "primary": "joint",
+  "settings": {
+    "balanced": {
+      "strength": 0.0,
+      "penalty": 0.0,
+      "boost": 0.0
+    },
+    "iou": {
+      "strength": 0.25,
+      "penalty": 5.0,
+      "boost": 1.0
+    },
+    "point_only": {
+      "strength": 0.25,
+      "penalty": 0.0,
+      "boost": 0.0
+    },
+    "region_only": {
+      "strength": 0.0,
+      "penalty": 5.0,
+      "boost": 0.5
+    },
+    "joint": {
+      "strength": 0.0,
+      "penalty": 0.5,
+      "boost": 0.5
+    },
+    "recall": {
+      "strength": 0.0,
+      "penalty": 0.0,
+      "boost": 2.0
+    }
+  },
+  "tune": {
+    "balanced": {
+      "strength": 0.0,
+      "penalty": 0.0,
+      "boost": 0.0,
+      "instance": 87.2836780314349,
+      "category": 81.99637620800392,
+      "small": 40.76930683306273,
+      "accuracy": 95.08033014112904,
+      "missed": 73,
+      "zero_hit": 80,
+      "absent_fp": 25,
+      "eligible": true
+    },
+    "iou": {
+      "strength": 0.25,
+      "penalty": 5.0,
+      "boost": 1.0,
+      "instance": 87.45224292767934,
+      "category": 81.97831454495945,
+      "small": 40.07738049848019,
+      "accuracy": 95.07024949596774,
+      "missed": 78,
+      "zero_hit": 83,
+      "absent_fp": 17,
+      "eligible": false
+    },
+    "point_only": {
+      "strength": 0.25,
+      "penalty": 0.0,
+      "boost": 0.0,
+      "instance": 87.36364659049853,
+      "category": 82.00506725435415,
+      "small": 40.427202917024935,
+      "accuracy": 95.07371471774194,
+      "missed": 75,
+      "zero_hit": 81,
+      "absent_fp": 21,
+      "eligible": false
+    },
+    "region_only": {
+      "strength": 0.0,
+      "penalty": 5.0,
+      "boost": 0.5,
+      "instance": 87.44559580157252,
+      "category": 81.97033896283938,
+      "small": 39.843390815326416,
+      "accuracy": 95.07061701948925,
+      "missed": 78,
+      "zero_hit": 83,
+      "absent_fp": 17,
+      "eligible": false
+    },
+    "joint": {
+      "strength": 0.0,
+      "penalty": 0.5,
+      "boost": 0.5,
+      "instance": 87.31986813697364,
+      "category": 82.0886416199669,
+      "small": 40.655851192511584,
+      "accuracy": 95.07833501344086,
+      "missed": 72,
+      "zero_hit": 80,
+      "absent_fp": 23,
+      "eligible": false
+    },
+    "recall": {
+      "strength": 0.0,
+      "penalty": 0.0,
+      "boost": 2.0,
+      "instance": 86.41839970292368,
+      "category": 81.26291294811516,
+      "small": 42.04342816243633,
+      "accuracy": 95.0188487063172,
+      "missed": 60,
+      "zero_hit": 70,
+      "absent_fp": 52,
+      "eligible": true
+    }
+  },
+  "reference": {
+    "no_presence": {
+      "instance": 87.2836780314349,
+      "category": 81.99637620800392,
+      "small": 40.76930683306273,
+      "accuracy": 95.08033014112904,
+      "missed": 73,
+      "zero_hit": 80,
+      "absent_fp": 25
+    },
+    "hard": {
+      "instance": 87.54188715232624,
+      "category": 81.76976045354081,
+      "small": 39.861614312239666,
+      "accuracy": 95.08652553763442,
+      "missed": 79,
+      "zero_hit": 83,
+      "absent_fp": 14
+    },
+    "guarded": {
+      "instance": 87.46422641269099,
+      "category": 82.11106219892892,
+      "small": 40.60428459633778,
+      "accuracy": 95.0826402889785,
+      "missed": 76,
+      "zero_hit": 81,
+      "absent_fp": 19
+    },
+    "fixed_none": {
+      "instance": 87.20203983657488,
+      "category": 81.11880037641068,
+      "small": 40.44376032583165,
+      "accuracy": 95.00120757728494,
+      "missed": 72,
+      "zero_hit": 79,
+      "absent_fp": 25
+    },
+    "fixed_hard": {
+      "instance": 87.45991549731889,
+      "category": 80.98038967369706,
+      "small": 39.72770234637535,
+      "accuracy": 95.01890120967742,
+      "missed": 79,
+      "zero_hit": 83,
+      "absent_fp": 14
+    }
+  },
+  "variants": [
+    "prob",
+    "local",
+    "graph",
+    "shape"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "train_checked": 2519,
+  "review": {
+    "objects": 937,
+    "small": 192,
+    "variants": 26,
+    "csv": "4fc6923a23868c24666692642fa931ba1678285366a01494d75ae48a8014e09e"
+  },
+  "test": {
+    "objects": 2874,
+    "small": 681,
+    "variants": 26,
+    "csv": "68a53c0b8bae078ec14f59c130aa9f885cd378e96eb334549add193c3a262d88"
+  },
+  "weights": {
+    "weighted_493.pt": "37bea059a034cca6f96cea279a7048bdc0a0c6410006889f93d3b113b163e049",
+    "weighted_494.pt": "5daf3239265d8c654c78838de7e31fdfa3b14994f572ced680cb8b46538cc6d4",
+    "weighted_495.pt": "4909f8085f25020e3f971ed1b9f29d531324731bd00084c07e85d39f5e83d0ea",
+    "plain_493.pt": "656573dc64ef0d15f0128606c2b5d73d68446ef48934ac6ef1aeb6942543b0eb",
+    "plain_494.pt": "9b54b9507289da79e18de9b07cc5e2c014921e2a47dbdcab5715f841a3440bac",
+    "plain_495.pt": "dedb90324f03c93ce446a501faaffc2c2875b7d91472a555a774bea1c00b0124"
+  },
+  "selection": "53c532ffdb33d5eb5f243db34eb584305ea3b9c200ad63c3fdb4637a7fd68210",
+  "previous": "ae43a390b396f5331907794c0768448efb35db4dbcb5d7b308c39363b6f34878"
+}

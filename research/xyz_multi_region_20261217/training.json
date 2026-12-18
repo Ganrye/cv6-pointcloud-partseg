@@ -1,0 +1,54 @@
+{
+  "prior": "77fc164f8147193182ab359e5d5f1e1cbae34c4d7f6dd92278138a4adb35dd6c",
+  "proposal": "6c61e5dc3664409ac7e9b1ea4de8fdbb823e5c5bd5746487783d3db608c81324",
+  "actions": "9c3b64beeb6788b7e3e821374ef17ce6b1abf9cbf211729dde7789ae63801d2b",
+  "dim": 98,
+  "summary": [
+    {
+      "option": 1,
+      "total": 25778,
+      "positive": 15696,
+      "negative": 10070,
+      "zero": 12
+    },
+    {
+      "option": 2,
+      "total": 23394,
+      "positive": 11636,
+      "negative": 11632,
+      "zero": 126
+    },
+    {
+      "option": 3,
+      "total": 4832,
+      "positive": 2571,
+      "negative": 2261,
+      "zero": 0
+    },
+    {
+      "option": 4,
+      "total": 325310,
+      "positive": 25196,
+      "negative": 300110,
+      "zero": 4
+    },
+    {
+      "option": 5,
+      "total": 141752,
+      "positive": 9048,
+      "negative": 132678,
+      "zero": 26
+    }
+  ],
+  "weights": {
+    "gain_493.pt": "e2216539a87ef0c9182c4eca414706742d4c84a9335f1f5e05b485661c132003",
+    "gain_494.pt": "3b55290ca1217700f956b80c1cc73f1ab15a4a0b7f13077fd82d74508f0459ff",
+    "gain_495.pt": "3aae1c539ab84fb186710ad78fecb3d1106dad85b04aa6374a5ac0cf26d6edd4"
+  },
+  "seeds": [
+    493,
+    494,
+    495
+  ],
+  "epochs": 20
+}

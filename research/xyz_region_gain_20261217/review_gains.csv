@@ -1,0 +1,5 @@
+﻿track,mode,total,accepted,positive,negative,accepted_positive,accepted_negative,rejected_positive,mae_pp,zero_predictor_mae_pp,correlation
+joint,full,1025,666,590,435,418,248,172,0.4365738,0.45991844,0.6521400687664329
+joint,novel,20,9,13,7,8,1,5,10.716458,11.270426,0.474355348210834
+iou,full,995,648,564,431,410,238,154,0.55831516,0.5184283,0.5472517352973011
+iou,novel,38,9,24,14,9,0,15,7.602168,7.0836406,0.47893742794496835
