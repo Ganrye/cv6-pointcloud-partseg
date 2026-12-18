@@ -40,6 +40,14 @@ class DataProtocolTests(unittest.TestCase):
             np.testing.assert_array_equal(first[2], again[2])
             np.testing.assert_array_equal(first[0], extra[0][:, :3])
             np.testing.assert_array_equal(first[2], extra[2])
+            indexed = PartNormalDataset(root=root, split='test', npoints=16, eval_seed=7, return_source=True)
+            points, _, truth, source = indexed[0]
+            np.testing.assert_array_equal(points, first[0])
+            np.testing.assert_array_equal(truth, labels[source, 0])
+            refs = PartNormalDataset(root=root, split='train', npoints=16, eval_seed=42)
+            bank_indices = refs.sample(0, fixed=True)[3]
+            np.random.rand(25)
+            np.testing.assert_array_equal(refs.sample(0, fixed=True)[3], bank_indices)
 
 
 if __name__ == '__main__':

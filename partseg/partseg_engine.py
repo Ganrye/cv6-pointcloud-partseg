@@ -1,6 +1,8 @@
 """Shared metric computation for validation, testing and prediction exports."""
 from collections import defaultdict
+from contextlib import contextmanager
 import csv
+import os
 from pathlib import Path
 import tempfile
 import time
@@ -11,6 +13,28 @@ import torch.nn.functional as F
 from tqdm import tqdm
 
 from data_utils import provider
+
+
+@contextmanager
+def b_inference_precision():
+    # B's frozen features and confidence comparisons were validated in deterministic FP32.
+    workspace = os.environ.get('CUBLAS_WORKSPACE_CONFIG')
+    matmul_tf32 = torch.backends.cuda.matmul.allow_tf32
+    cudnn_tf32 = torch.backends.cudnn.allow_tf32
+    deterministic = torch.are_deterministic_algorithms_enabled()
+    warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
+    try:
+        os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        torch.use_deterministic_algorithms(True)
+        yield
+    finally:
+        torch.use_deterministic_algorithms(deterministic, warn_only=warn_only)
+        torch.backends.cuda.matmul.allow_tf32 = matmul_tf32
+        torch.backends.cudnn.allow_tf32 = cudnn_tf32
+        if workspace is None:
+            os.environ.pop('CUBLAS_WORKSPACE_CONFIG', None)
 
 
 def one_hot(labels, device):
@@ -142,13 +166,15 @@ def evaluate(model, criterion, loader, device, seed, num_votes=1, vis_samples=0,
         torch.random.default_generator.manual_seed(seed)
         if device.type == 'cuda':
             torch.cuda.manual_seed(seed)
-        for points, labels, target in tqdm(loader, desc=dataset.split, smoothing=0.9):
+        for points, labels, target, *extra in tqdm(loader, desc=dataset.split, smoothing=0.9):
+            # Fusion uses the source index to collapse repeated samples. Never pass targets.
+            model_inputs = [source.to(device) for source in extra]
             xyz = points[:, :, :3].numpy().copy()
             labels_numpy, truth = labels.reshape(-1).numpy(), target.numpy()
             inputs, targets = points.float().to(device).transpose(2, 1), target.long().to(device)
             scores = None
             for _ in range(num_votes):
-                output, features = model(inputs, one_hot(labels, device))
+                output, features = model(inputs, one_hot(labels, device), *model_inputs)
                 scores = output if scores is None else scores + output
             scores = scores / num_votes
             flat, flat_targets = scores.reshape(-1, 50), targets.reshape(-1)
