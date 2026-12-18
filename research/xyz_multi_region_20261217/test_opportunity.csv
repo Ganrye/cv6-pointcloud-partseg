@@ -1,0 +1,13 @@
+﻿track,reference,options,missed,possible_hit,absent_fp,immutable_absent
+joint,whole4,1,196,4,175,169
+joint,whole4,2,196,8,175,165
+joint,whole4,5,196,108,175,161
+joint,full,1,193,1,176,169
+joint,full,2,193,5,176,165
+joint,full,5,193,105,176,161
+iou,whole4,1,214,8,129,119
+iou,whole4,2,214,15,129,118
+iou,whole4,5,214,121,129,115
+iou,full,1,209,4,131,119
+iou,full,2,209,10,131,118
+iou,full,5,209,116,131,115

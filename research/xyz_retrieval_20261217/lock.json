@@ -1,0 +1,53 @@
+{
+  "primary": {
+    "mirror": true,
+    "weight": 0.3,
+    "instance": 86.97363355103103,
+    "category": 80.77177298190541,
+    "small": 40.123761949239636,
+    "accuracy": 94.93641843077957
+  },
+  "grouped": [
+    0.5,
+    0.3,
+    0.3,
+    0.5,
+    0.1,
+    0.3,
+    0.2,
+    0.3,
+    0.3,
+    0.3,
+    0.2,
+    0.2,
+    0.4,
+    0.5,
+    0.2,
+    0.1
+  ],
+  "classes": [
+    "Airplane",
+    "Bag",
+    "Cap",
+    "Car",
+    "Chair",
+    "Earphone",
+    "Guitar",
+    "Knife",
+    "Lamp",
+    "Laptop",
+    "Motorbike",
+    "Mug",
+    "Pistol",
+    "Rocket",
+    "Skateboard",
+    "Table"
+  ],
+  "criterion": "maximum tune Instance mIoU; grouped comparison shrunk by 30 objects",
+  "hashes": {
+    "best_model.pth": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+    "mlp.pt": "ed39c6fa3020ad4ce20a8249bdf0331044b53e31a3db086a4d3293c29a3ec094",
+    "context_labels_493.pt": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+    "retrieved.pt": "aeb9a6d085de1917049dc931e0a0c923b200c83ebdf733501b6a8765ece76058"
+  }
+}

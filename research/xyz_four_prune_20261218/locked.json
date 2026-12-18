@@ -1,0 +1,245 @@
+{
+  "prior": {
+    "verified": "563889b9d305fc3a686572d503f1c0363441ba0156832c20f1eb29ba8b6ab5be",
+    "gate": "49f4b9f6cc773c1158627a46996c3e26048cbd54bca40681f65a094055e27e40",
+    "pointnet": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+    "geometry": {
+      "patch_493.pt": "cd03f12bcceed0f2ab45ef7662cb09e07044f8bb3bfbfa803063b670922525b6",
+      "patch_494.pt": "d9e938d1c5429095cde24c6749b3c25fd6ba37460826f41cb0d551dea3a4aefb",
+      "patch_495.pt": "74ecd1ea1b229d5eda0b37a0d590b5757aeda36d0c2d0e257700f2a23420a3b2"
+    },
+    "sources": "e43152c8e30c91a1ef5690e437afdf64ea6554ba514e57579104ffca2891ce3a"
+  },
+  "source": "18235d0eb795d1735d2109e86b47230a109ef80e2ae30c5da0ac392946cedb55",
+  "tune": "ce6700d1269978283ac9e8fe16537af595826d955c59cfa586c5887da0f236f9",
+  "configurations": {
+    "full": [
+      "dual",
+      "both",
+      "closed"
+    ],
+    "no_189": [
+      "point",
+      "both",
+      "closed"
+    ],
+    "rule_instead_189": [
+      "rule",
+      "both",
+      "closed"
+    ],
+    "no_adaptive": [
+      "no_vote",
+      "both",
+      "closed"
+    ],
+    "reuse_five": [
+      "five",
+      "both",
+      "closed"
+    ],
+    "no_old_mirror": [
+      "no_hybrid",
+      "both",
+      "closed"
+    ],
+    "no_four_mirror": [
+      "no_sym",
+      "both",
+      "closed"
+    ],
+    "no_mirrors": [
+      "neither",
+      "both",
+      "closed"
+    ],
+    "one_mirror": [
+      "shared",
+      "both",
+      "closed"
+    ],
+    "no_old_branch": [
+      "four_sym",
+      "both",
+      "closed"
+    ],
+    "no_presence_net": [
+      "dual",
+      "shape",
+      "closed"
+    ],
+    "no_structure_net": [
+      "dual",
+      "presence",
+      "closed"
+    ],
+    "no_point_adjust": [
+      "dual",
+      "no_point",
+      "closed"
+    ],
+    "no_weak_boost": [
+      "dual",
+      "no_boost",
+      "closed"
+    ],
+    "no_presence_penalty": [
+      "dual",
+      "no_penalty",
+      "closed"
+    ],
+    "no_adjust": [
+      "dual",
+      "off",
+      "closed"
+    ],
+    "no_geometry": [
+      "dual",
+      "both",
+      "off"
+    ],
+    "no_constraint": [
+      "dual",
+      "both",
+      "open"
+    ],
+    "no_geo_boost": [
+      "dual",
+      "both",
+      "no_boost"
+    ],
+    "no_post": [
+      "dual",
+      "off",
+      "off"
+    ],
+    "four_only": [
+      "four",
+      "off",
+      "off"
+    ],
+    "four_mirror": [
+      "four_sym",
+      "off",
+      "off"
+    ],
+    "four_geometry": [
+      "four_sym",
+      "off",
+      "closed"
+    ],
+    "four_adjust": [
+      "four_sym",
+      "both",
+      "off"
+    ],
+    "four_no_mirror_post": [
+      "four",
+      "both",
+      "closed"
+    ],
+    "four_shape": [
+      "four_sym",
+      "shape",
+      "closed"
+    ],
+    "four_shape_no_mirror": [
+      "four",
+      "shape",
+      "closed"
+    ],
+    "four_presence": [
+      "four_sym",
+      "presence",
+      "closed"
+    ],
+    "four_presence_no_mirror": [
+      "four",
+      "presence",
+      "closed"
+    ],
+    "shared_189": [
+      "lean",
+      "both",
+      "closed"
+    ],
+    "shared_189_shape": [
+      "lean",
+      "shape",
+      "closed"
+    ],
+    "shared_189_presence": [
+      "lean",
+      "presence",
+      "closed"
+    ],
+    "shared_vote_shape": [
+      "simple",
+      "shape",
+      "closed"
+    ],
+    "shared_vote_presence": [
+      "simple",
+      "presence",
+      "closed"
+    ],
+    "shared_vote": [
+      "simple",
+      "both",
+      "closed"
+    ],
+    "no_twenty": [
+      "no_vote",
+      "shape",
+      "closed"
+    ],
+    "no_twenty_five": [
+      "five",
+      "shape",
+      "closed"
+    ],
+    "no_twenty_plain": [
+      "lean_raw",
+      "shape",
+      "closed"
+    ],
+    "shared_189_no_geo": [
+      "lean",
+      "both",
+      "off"
+    ],
+    "shared_189_shape_no_geo": [
+      "lean",
+      "shape",
+      "off"
+    ],
+    "four_shape_no_geo": [
+      "four_sym",
+      "shape",
+      "off"
+    ],
+    "four_presence_no_geo": [
+      "four_sym",
+      "presence",
+      "off"
+    ]
+  },
+  "selected": {
+    "compact": "shared_vote_shape",
+    "five_only": "shared_vote_shape",
+    "one_branch": "four_presence",
+    "no_structure": "shared_vote_presence"
+  },
+  "baseline": {
+    "method": "full",
+    "instance": 87.62688940769456,
+    "category": 82.33025549795458,
+    "small": 41.12583163219965,
+    "accuracy": 95.16895581317205,
+    "missed": 80,
+    "zero_hit": 83,
+    "absent_fp": 16,
+    "absent_points": 4809,
+    "small_extra": 3811
+  }
+}

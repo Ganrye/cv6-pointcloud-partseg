@@ -1,0 +1,26 @@
+{
+  "seed": [
+    493,
+    494,
+    495
+  ],
+  "original": {
+    "493": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+    "494": "98e31c727fc0ffe7750f3d6f325c60f39174aae96e585ba5b2271ce7087aa85f",
+    "495": "5262f8aa73811f3dcd842f5d1be27a7e06716150b1e86c027bf5452d01e6022c"
+  },
+  "cut": 0.05,
+  "epochs": 4,
+  "lr": 0.0003,
+  "median": 0.30188339948654175,
+  "large": [
+    "Airplane",
+    "Car",
+    "Chair",
+    "Motorbike",
+    "Rocket",
+    "Table"
+  ],
+  "protocol": "08697ad5f0832d67f7de078561a30edc912a82ce6ca309918de8c5abda52bf30",
+  "choose": "highest tune mean instance among grouped models; fixed 0.05 for all"
+}

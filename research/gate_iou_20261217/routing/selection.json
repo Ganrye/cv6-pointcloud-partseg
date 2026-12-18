@@ -1,0 +1,101 @@
+{
+  "winner": {
+    "scheme": "category",
+    "instance": 86.67307710419203,
+    "category": 80.37419528415803,
+    "small": 40.33846229735211
+  },
+  "protocol": {
+    "seed": [
+      493,
+      494,
+      495
+    ],
+    "original": {
+      "493": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+      "494": "98e31c727fc0ffe7750f3d6f325c60f39174aae96e585ba5b2271ce7087aa85f",
+      "495": "5262f8aa73811f3dcd842f5d1be27a7e06716150b1e86c027bf5452d01e6022c"
+    },
+    "cut": 0.05,
+    "epochs": 4,
+    "lr": 0.0003,
+    "median": 0.30188339948654175,
+    "large": [
+      "Airplane",
+      "Car",
+      "Chair",
+      "Motorbike",
+      "Rocket",
+      "Table"
+    ],
+    "protocol": "08697ad5f0832d67f7de078561a30edc912a82ce6ca309918de8c5abda52bf30",
+    "choose": "highest tune mean instance among grouped models; fixed 0.05 for all"
+  },
+  "results": [
+    {
+      "scheme": "unchanged",
+      "instance": 86.65267985594593,
+      "category": 80.16652855966751,
+      "small": 40.110299745030865
+    },
+    {
+      "scheme": "shared",
+      "instance": 86.62943304070068,
+      "category": 80.46301189434519,
+      "small": 40.47692441472023
+    },
+    {
+      "scheme": "typical_size",
+      "instance": 86.57579524369218,
+      "category": 79.9514782729177,
+      "small": 40.39334498406315
+    },
+    {
+      "scheme": "spread",
+      "instance": 86.63226642573137,
+      "category": 80.27965460139065,
+      "small": 40.41674780908809
+    },
+    {
+      "scheme": "part_count",
+      "instance": 86.62472268414398,
+      "category": 80.38445097457237,
+      "small": 40.455032458223585
+    },
+    {
+      "scheme": "minority",
+      "instance": 86.56988861873954,
+      "category": 80.23643156974796,
+      "small": 40.29987924141936
+    },
+    {
+      "scheme": "category",
+      "instance": 86.67307710419203,
+      "category": 80.37419528415803,
+      "small": 40.33846229735211
+    }
+  ],
+  "score_hashes": {
+    "category_493.npy": "3cb8548ac439a5950b254338fd4cbe5427c39fab7b1254bd51e5a82e1ff792ef",
+    "category_494.npy": "40b606a71344d872746d8db882f02c5a46dfe8b00d7f94f0626bc328b94910d1",
+    "category_495.npy": "21642991ce5dead51db10a426e0896d4613fda1dfa0e027407b3d9d30a84e9b4",
+    "minority_493.npy": "bb03e37c75eb385395c85b17440d4ff4695e69bfdd611efa86a4645c7a8aba22",
+    "minority_494.npy": "23850b8571b0cf75f86c217b450d269688ef6bd45ad256d878ff6a3116cf1d92",
+    "minority_495.npy": "b5bb16505a036567557778d0668228ecb6789fd7310ce3b88e92dd505fa19895",
+    "part_count_493.npy": "6045f5027ba3117146da532c1a3480acc2feb35658cce7dc9de49863d3876c78",
+    "part_count_494.npy": "54a1db61906e0f8926cd8fde06e560a57b52435decadacdbd50eef428e259ea6",
+    "part_count_495.npy": "ca6b429598d3182f482bfc7fc0edbc9ba3881a87a892019268dbc4637ee69c66",
+    "shared_493.npy": "c7135cdc8ba5a975e3a17cef9092d16c07531dd28247c2fa2b51c812ac304710",
+    "shared_494.npy": "96ac78c5de60e66e933731dd74f9ad1dc6765537934d53c19706f7b11c5845be",
+    "shared_495.npy": "1b3515d77a48560846d78f987ba5bf191149a2974524e203f336dcba49bfba82",
+    "spread_493.npy": "ad2e3323c9b796a3440fe329c4848aa97b8d1b25a7bb1e79afe417146894417d",
+    "spread_494.npy": "8546892b2e080c5b757aa2664ef8881a69383152a21eef07c986902a7d3ed665",
+    "spread_495.npy": "383014c9c2c160b83279c905018c0fc959f57fa8c2e1e135f84388cff9a2d30a",
+    "typical_size_493.npy": "c0f0de1ee499ddeb7963e0b661d97edb0b50bb9243024424721fb1b7af7ffd03",
+    "typical_size_494.npy": "ed117aa768a39b19c2240cf576bcdbc59642d76421cf54733fad1ae387f29cb2",
+    "typical_size_495.npy": "cecef363e171b2aac657ff81ad2e0203d6d4a19311bedc3948d3511962a0f0db",
+    "unchanged_493.npy": "d919c14efd9b9d1058ff3df99eea58524e9d136e7b33045a8ecfb4974ed58582",
+    "unchanged_494.npy": "04d51038f53a88a9acdd6049366752f06e56b80cd8494cab8a48879720867110",
+    "unchanged_495.npy": "6dfc6bc7b4b3de7a7bcaaf39f08344e729ba8af01326c36d731d6022d0ee4aff"
+  }
+}

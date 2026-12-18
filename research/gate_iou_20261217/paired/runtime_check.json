@@ -1,0 +1,17 @@
+{
+  "environment": "2.13.0+cu126",
+  "n": 2874,
+  "different_old": 1,
+  "different_new": 0,
+  "different_old_vs_archive": 0,
+  "exceptions": [
+    {
+      "id": "03636649/b4af7e9a7338a9a3225afab722d9fd2",
+      "slot": 465,
+      "gt": 25,
+      "archive": 24,
+      "old": 27,
+      "new": 27
+    }
+  ]
+}

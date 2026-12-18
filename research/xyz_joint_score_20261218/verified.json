@@ -1,0 +1,34 @@
+{
+  "oof_labels_checked": true,
+  "review": {
+    "n": 937,
+    "small": 192,
+    "variants": 24
+  },
+  "test": {
+    "n": 2874,
+    "small": 681,
+    "variants": 24
+  },
+  "weights": {
+    "parent": "57e1845844aa07e64d254296747b483a6567a79a89ef0a2620232a172f2ee6e1",
+    "weights": {
+      "dual_493.pt": "89e68b5843749961498402df43c9b4a77706145b533cbc1b0713d23be692b9d0",
+      "dual_494.pt": "cb78b46e546a6a69a5390cb1770c5621bb09a5421ffb27be03fde0e0b6ed9c0c",
+      "dual_495.pt": "fd2b84fee40926b6a1f5224cac429acb1435125953a7c28960bb52cd252fc80c"
+    },
+    "prior": {
+      "parent": "50e00700790e35388cefae039a325ed0157c4c8cf0bfc418daaaf69ab81dcae6",
+      "hashes": {
+        "proposal_713.pt": "b00cca6a7679516bad3038f79cfcd88d695dac73050416c0c2424b486d51c818",
+        "proposal_714.pt": "122f3d4fb072657435c30d42d80f152c74649c07ba885885fb17d62d01d1e18f",
+        "gain_493.pt": "e2216539a87ef0c9182c4eca414706742d4c84a9335f1f5e05b485661c132003",
+        "gain_494.pt": "3b55290ca1217700f956b80c1cc73f1ab15a4a0b7f13077fd82d74508f0459ff",
+        "gain_495.pt": "3aae1c539ab84fb186710ad78fecb3d1106dad85b04aa6374a5ac0cf26d6edd4"
+      },
+      "upstream": "77fc164f8147193182ab359e5d5f1e1cbae34c4d7f6dd92278138a4adb35dd6c",
+      "actions": "9c3b64beeb6788b7e3e821374ef17ce6b1abf9cbf211729dde7789ae63801d2b"
+    }
+  },
+  "selection": "6b4c85c7a43660a3a5192f56140ad9df5b1a2db28d6bd3c7cff4f973adba1d15"
+}

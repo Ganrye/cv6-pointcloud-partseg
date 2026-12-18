@@ -21,8 +21,14 @@ sys.path.insert(0, str(ROOT / 'models'))
 
 
 def parse_args(argv=None):
+    mode = argparse.ArgumentParser(add_help=False)
+    mode.add_argument('--model')
+    if mode.parse_known_args(argv)[0].model == 'pointnet_part_seg_fusion':
+        from partseg.fusion_training import parse_fusion_args
+        return parse_fusion_args(argv)
     parser = argparse.ArgumentParser('Train ShapeNetPart with independent validation')
-    parser.add_argument('--model', default='pointnet_part_seg')
+    parser.add_argument('--model', default='pointnet_part_seg',
+                        help='use --model pointnet_part_seg_fusion --help for final gate training')
     parser.add_argument('--batch_size', type=int, default=16)
     parser.add_argument('--epoch', type=int, default=251)
     parser.add_argument('--learning_rate', type=float, default=0.001)
@@ -59,6 +65,9 @@ def weights_init(module):
 
 def main(args):
     os.environ['CUDA_VISIBLE_DEVICES'] = args.gpu
+    if args.model == 'pointnet_part_seg_fusion':
+        from partseg.fusion_training import train_fusion
+        return train_fusion(args)
     seed_training(args.seed, args.deterministic)
     deadline = None
     if args.deadline_utc:

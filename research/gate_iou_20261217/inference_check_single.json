@@ -1,0 +1,13 @@
+{
+  "torch": "2.5.1+cu121",
+  "results": {
+    "single": {
+      "n": 1867,
+      "points": 3823616,
+      "batch": 8,
+      "mismatches": 0,
+      "seed": 493,
+      "parameters": 14372
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "eligible": 4,
+  "tune": {
+    "targeted": {
+      "strength": 0.0,
+      "penalty": 0.0,
+      "boost": 1.5,
+      "instance": 87.28666960877919,
+      "category": 82.00686602791627,
+      "small": 40.7983964273635,
+      "accuracy": 95.07922757056451,
+      "missed": 73,
+      "zero_hit": 80,
+      "absent_fp": 25,
+      "eligible": true
+    },
+    "targeted_iou": {
+      "strength": 0.25,
+      "penalty": 10.0,
+      "boost": 4.0,
+      "instance": 87.5264156603626,
+      "category": 81.90370589735157,
+      "small": 40.037774208805196,
+      "accuracy": 95.06925193212365,
+      "missed": 79,
+      "zero_hit": 83,
+      "absent_fp": 15,
+      "eligible": false
+    }
+  },
+  "settings": {
+    "targeted": {
+      "strength": 0.0,
+      "penalty": 0.0,
+      "boost": 1.5
+    },
+    "targeted_iou": {
+      "strength": 0.25,
+      "penalty": 10.0,
+      "boost": 4.0
+    }
+  }
+}

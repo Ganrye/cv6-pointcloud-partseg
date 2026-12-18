@@ -1,0 +1,125 @@
+{
+  "previous": {
+    "original": {
+      "best_model.pth": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+      "mlp.pt": "ed39c6fa3020ad4ce20a8249bdf0331044b53e31a3db086a4d3293c29a3ec094",
+      "context_labels_493.pt": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+      "blend_123.pt": "21b3205284d649c400964e6d261e7b4653614a50c02f9954052e669c23a59ae3",
+      "blend_42.pt": "54ec6f46f2d28210bdebb82411d0eef4e7fabee5216dcf7c4907baa166bc32a0",
+      "blend_7.pt": "d62b374062614621a2102916b6b601f578e1b9a02feeae25cc3034af362fdd9b",
+      "presence": "8bd7c0ef63e69765231d9929ce950bc880615fd382a7bf362e134768f338bdd6",
+      "plan": "94bb49490f34527165dba7d497b0ed9cb822a0c5189c9f4280c6eadc399dd683",
+      "guard": "256456ca4e09edf326b5043c3f615c5768af5271d5c5e596e71e25210362f258",
+      "prob.pt": "b84be7b83f3bed477271a7cf48513f5ec8f7804d39d44ed8b5bc59fb1341907d",
+      "local.pt": "f139fd27d6d8204d09cab10090d00c9346a4aae90f0d1474ca3f7bf324a2e648",
+      "graph.pt": "5a28c4cec85a79f6b7a3808d76bd913213b33f04ede0aab799e9c9e8ee4e817f",
+      "shape.pt": "62fa7abbae7d8efd59d18ad118e98f528772f8a5d22adcf7bbddd65d5728d729"
+    },
+    "new": {
+      "patch_493.pt": "cd03f12bcceed0f2ab45ef7662cb09e07044f8bb3bfbfa803063b670922525b6",
+      "patch_494.pt": "d9e938d1c5429095cde24c6749b3c25fd6ba37460826f41cb0d551dea3a4aefb",
+      "patch_495.pt": "74ecd1ea1b229d5eda0b37a0d590b5757aeda36d0c2d0e257700f2a23420a3b2"
+    },
+    "lock_sha256": "9dc279d9bf4e3fcf51f727017a9f9a07d51cce504d6c279c85a8d9c98db7a6d8"
+  },
+  "trained": "62efb06fd3654e4d922e67a503c02de51c4b193160b83a650e44e59802dff2ef",
+  "choices": {
+    "joint_full": {
+      "track": "joint",
+      "mode": "full",
+      "loss": "direct",
+      "cut": 0.01,
+      "accepted": 744,
+      "total": 1067,
+      "guard": true,
+      "instance": 87.41979102101212,
+      "category": 82.29774752030795,
+      "small": 41.53530301201276,
+      "accuracy": 95.13734879032258,
+      "missed": 70,
+      "zero_hit": 78,
+      "absent_fp": 23,
+      "absent_points": 4190,
+      "small_extra": 4620
+    },
+    "joint_novel": {
+      "track": "joint",
+      "mode": "novel",
+      "loss": "direct",
+      "cut": 0.0,
+      "accepted": 4,
+      "total": 7,
+      "guard": true,
+      "instance": 87.41692364824716,
+      "category": 82.24536935686957,
+      "small": 41.63266168845545,
+      "accuracy": 95.13572118615592,
+      "missed": 70,
+      "zero_hit": 78,
+      "absent_fp": 23,
+      "absent_points": 4143,
+      "small_extra": 4618
+    },
+    "iou_full": {
+      "track": "iou",
+      "mode": "full",
+      "loss": "direct",
+      "cut": 0.01,
+      "accepted": 744,
+      "total": 1048,
+      "guard": false,
+      "instance": 87.53197147006226,
+      "category": 82.16915184533623,
+      "small": 40.45721188712516,
+      "accuracy": 95.12753066196237,
+      "missed": 76,
+      "zero_hit": 82,
+      "absent_fp": 17,
+      "absent_points": 4060,
+      "small_extra": 4604
+    },
+    "iou_novel": {
+      "track": "iou",
+      "mode": "novel",
+      "loss": "direct",
+      "cut": 0.0,
+      "accepted": 26,
+      "total": 35,
+      "guard": true,
+      "instance": 87.56875420913569,
+      "category": 82.12548657374434,
+      "small": 40.63376468704077,
+      "accuracy": 95.12474798387096,
+      "missed": 76,
+      "zero_hit": 82,
+      "absent_fp": 16,
+      "absent_points": 4043,
+      "small_extra": 4602
+    }
+  },
+  "controls": {
+    "joint": {
+      "instance": 87.42272868536227,
+      "category": 82.2470908761671,
+      "small": 41.73481476090556,
+      "accuracy": 95.1364037298387,
+      "missed": 70,
+      "zero_hit": 78,
+      "absent_fp": 23,
+      "absent_points": 4143,
+      "small_extra": 4618
+    },
+    "iou": {
+      "instance": 87.57462535242271,
+      "category": 82.12708878031304,
+      "small": 40.73591775949087,
+      "accuracy": 95.12485299059139,
+      "missed": 77,
+      "zero_hit": 82,
+      "absent_fp": 16,
+      "absent_points": 4043,
+      "small_extra": 4597
+    }
+  },
+  "grid": "4d836a9a02a74e2098640f94cf0033594d1e3c938490a94dbb8229dd6068d413"
+}

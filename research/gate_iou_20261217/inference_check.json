@@ -1,0 +1,16 @@
+{
+  "single": {
+    "n": 1867,
+    "points": 3823616,
+    "mismatches": 0,
+    "seed": 493,
+    "parameters": 14372
+  },
+  "dual": {
+    "n": 1867,
+    "points": 3823616,
+    "mismatches": 112,
+    "seed": 493,
+    "parameters": 14756
+  }
+}

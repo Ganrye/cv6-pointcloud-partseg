@@ -37,7 +37,7 @@ class FrozenB(nn.Module):
         # The complete checkpoint carries the legal-part mask in its training category order.
         self.register_buffer('mask', torch.zeros(16, 50, dtype=torch.bool))
 
-    def forward(self, point_cloud, category):
+    def forward(self, point_cloud, category, *, return_features=False):
         xyz = point_cloud.transpose(1, 2).contiguous()
         raw, _, features = self.net.forward_with_features(point_cloud.contiguous(), category)
         legal = self.mask[category.argmax(-1)]
@@ -58,7 +58,8 @@ class FrozenB(nn.Module):
         # B was trained on cached float16 features, converted back to float32 for its MLP.
         point_features = gather(features.transpose(1, 2), candidates).half().float()
         proposal = self.head(point_features, centers, candidate_p, category, geometry, legal[:, None])
-        return probabilities, first, candidates, candidate_p, proposal, neighbors, centers, relative, distance[..., 0]
+        fields = probabilities, first, candidates, candidate_p, proposal, neighbors, centers, relative, distance[..., 0]
+        return (fields, features.transpose(1, 2).half()) if return_features else fields
 
 
 def acceptance_features(probabilities, first, candidates, candidate_p, proposal,
@@ -125,7 +126,7 @@ class get_model(nn.Module):
         super().__init__()
         if part_num != 50 or normal_channel:
             raise ValueError('The XYZ+B checkpoint requires XYZ input and 50 output parts')
-        if policy not in ('learned', 'legacy'):
+        if policy not in ('learned', 'legacy', 'baseline'):
             raise ValueError(f'Unknown B policy: {policy}')
         self.policy = policy
         self.frozen = FrozenB()
@@ -135,6 +136,8 @@ class get_model(nn.Module):
         category = category.reshape(len(point_cloud), 16)
         fields = self.frozen(point_cloud, category)
         probabilities, _, candidates, candidate_p, proposal, *_ = fields
+        if self.policy == 'baseline':
+            return probabilities.clamp_min(torch.finfo(probabilities.dtype).tiny).log(), None
         if self.policy == 'legacy':
             accept = proposal.amax(-1) >= candidate_p.amax(-1)
         else:

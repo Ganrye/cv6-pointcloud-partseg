@@ -1,0 +1,50 @@
+{
+  "previous": {
+    "parent": "50e00700790e35388cefae039a325ed0157c4c8cf0bfc418daaaf69ab81dcae6",
+    "hashes": {
+      "proposal_713.pt": "b00cca6a7679516bad3038f79cfcd88d695dac73050416c0c2424b486d51c818",
+      "proposal_714.pt": "122f3d4fb072657435c30d42d80f152c74649c07ba885885fb17d62d01d1e18f",
+      "gain_493.pt": "e2216539a87ef0c9182c4eca414706742d4c84a9335f1f5e05b485661c132003",
+      "gain_494.pt": "3b55290ca1217700f956b80c1cc73f1ab15a4a0b7f13077fd82d74508f0459ff",
+      "gain_495.pt": "3aae1c539ab84fb186710ad78fecb3d1106dad85b04aa6374a5ac0cf26d6edd4"
+    },
+    "upstream": "77fc164f8147193182ab359e5d5f1e1cbae34c4d7f6dd92278138a4adb35dd6c",
+    "actions": "9c3b64beeb6788b7e3e821374ef17ce6b1abf9cbf211729dde7789ae63801d2b"
+  },
+  "training": "c2861959675eb7852c27d32e18949c0e7170328b089e67a1e5556b7584dd3e7b",
+  "grid": "2747082f585b9e3abd2401c9d42deb544900c30c6d98f840a16d6d1f31632a30",
+  "ref": {
+    "joint": {
+      "instance": 87.36110063519895,
+      "category": 82.38366336474914,
+      "small": 41.08246863554054,
+      "accuracy": 95.11618993615592,
+      "missed": 71,
+      "zero_hit": 80,
+      "absent_fp": 24,
+      "absent_points": 4550,
+      "small_extra": 4822
+    },
+    "iou": {
+      "instance": 87.48340906893306,
+      "category": 82.23293385938209,
+      "small": 40.25549383924261,
+      "accuracy": 95.10931199596774,
+      "missed": 78,
+      "zero_hit": 84,
+      "absent_fp": 18,
+      "absent_points": 4338,
+      "small_extra": 4738
+    }
+  },
+  "selected": {
+    "joint": {
+      "common": 0.0,
+      "ranked": 0.65
+    },
+    "iou": {
+      "common": 0.0,
+      "ranked": 0.35
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "prior": "77fc164f8147193182ab359e5d5f1e1cbae34c4d7f6dd92278138a4adb35dd6c",
+  "trained": "5896d711895ee603e87edaada8247e41a2e2cf3678aca65a85b3df0fa2118832",
+  "grid": "19490345ab47ab212ba0d16a1473896316069a64fc8207739087101c1258a90d",
+  "ref": {
+    "joint": {
+      "instance": 87.42272868536227,
+      "category": 82.2470908761671,
+      "small": 41.73481476090556,
+      "accuracy": 95.1364037298387,
+      "missed": 70,
+      "zero_hit": 78,
+      "absent_fp": 23,
+      "absent_points": 4143,
+      "small_extra": 4618
+    },
+    "iou": {
+      "instance": 87.57462535242271,
+      "category": 82.12708878031304,
+      "small": 40.73591775949087,
+      "accuracy": 95.12485299059139,
+      "missed": 77,
+      "zero_hit": 82,
+      "absent_fp": 16,
+      "absent_points": 4043,
+      "small_extra": 4597
+    }
+  },
+  "chosen": {
+    "joint": {
+      "track": "joint",
+      "cut": 0.005,
+      "penalty": 0.5,
+      "excess": 4,
+      "instance": 87.36110063519895,
+      "category": 82.38366336474914,
+      "small": 41.08246863554054,
+      "accuracy": 95.11618993615592,
+      "missed": 71,
+      "zero_hit": 80,
+      "absent_fp": 24,
+      "absent_points": 4550,
+      "small_extra": 4822
+    },
+    "iou": {
+      "track": "iou",
+      "cut": 0.0,
+      "penalty": 0.5,
+      "excess": 5,
+      "instance": 87.48340906893306,
+      "category": 82.23293385938209,
+      "small": 40.25549383924261,
+      "accuracy": 95.10931199596774,
+      "missed": 78,
+      "zero_hit": 84,
+      "absent_fp": 18,
+      "absent_points": 4338,
+      "small_extra": 4738
+    }
+  }
+}

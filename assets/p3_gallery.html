@@ -20,6 +20,8 @@ button:hover,select:hover{border-color:#79b4e9;color:var(--blue)}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #68acf1;outline-offset:2px}
 .switch{padding:4px;background:#dbeafa;border-radius:11px}
+#route{max-width:100%;flex-wrap:wrap}
+#results .selected{background:#eaf5ff;color:#174f84;font-weight:600}
 .switch button{border:0;height:34px;background:none;padding:3px 15px;color:#3d5d7f}
 .switch button[aria-pressed=true]{background:white;color:var(--blue);font-weight:bold;box-shadow:0 1px 4px #19467e20}
 #object{font-weight:bold;min-width:235px;max-width:100%}
@@ -36,7 +38,7 @@ button:disabled{opacity:.45;cursor:default}
 .view+.view{border-left:1px solid #344b60}
 .caption{padding:18px clamp(14px,1.5vw,28px) 0;gap:4px;line-height:30px}
 h2{font-size:22px;letter-spacing:.035em}
-.caption strong{font-size:21px;font-weight:600}
+.caption strong{font-size:21px;font-weight:600;white-space:nowrap}
 .view:last-child .caption{color:#95d5ff}
 .view p{margin:2px clamp(14px,1.5vw,28px) 0;color:#bfd3e5;font-size:15px}
 canvas{width:100%;height:clamp(270px,calc(100dvh - 425px),665px);display:block;touch-action:none;cursor:grab}
@@ -69,6 +71,9 @@ tbody tr:hover{background:#f1f8ff}
  h2,.caption strong{font-size:17px}
  .row+.row{margin-top:8px}
  #summary{gap:6px 15px}
+}
+@media(min-width:761px){
+ #right{font-size:clamp(14px,1.55vw,22px);letter-spacing:0}
 }
 @media(max-height:790px) and (min-width:991px){
  main{padding:14px 0}
@@ -136,6 +141,15 @@ tbody tr:hover{background:#f1f8ff}
     </div>
     <div id="legend"></div>
   </section>
+  <details id="results" hidden>
+    <summary>全测试集模型对比 · 2,874 件物体</summary>
+    <p id="routeInfo"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>模型</th><th>点准确率</th><th>类别平均交并比</th><th>实例平均交并比</th><th>小部件交并比</th><th>小部件遗漏</th><th>缺失部件误报</th></tr></thead>
+      <tbody id="modelRows"></tbody>
+    </table></div>
+    <p>小部件共 681 个，每个含 1 至 102 个标注点。遗漏指未预测出该小部件，误报指预测了标注中不存在的部件。测试集已用于此前的错误分析。</p>
+  </details>
   <details>
     <summary>当前物体的部件明细</summary>
     <p>点击表格行可高亮部件。标注和预测都缺失时，交并比记为 1。</p>
@@ -199,16 +213,50 @@ function classTable(){
     body.append(tr);
   }
 }
+function modelTable(){
+  const xyz=left===0;
+  const titles=xyz
+    ? ['PointNet 基线','PointNet + 局部复判 + 40 维 MLP','四专家门控与双分支几何融合网络']
+    : ['PointNet 法向量基线','法向量主干 + 局部复判 + MLP 裁决'];
+  $('routeInfo').textContent=xyz
+    ? '三种方法均使用相同的 XYZ 采样点，不输入法向量。四专家包括 PointNet 初判、局部复判、同类检索与 DINOv2 多视图预测，门控结果再与 189 维 MLP 分支融合，并通过空间和几何校正得到最终分割。'
+    : '两种方法均输入 XYZ 坐标与法向量。右栏在该路线的 PointNet 初判上加入局部复判和 MLP 裁决。';
+  const format=v=>(v*100).toFixed(3)+'%';
+  $('modelRows').replaceChildren();
+  const indices=xyz?[left,1,right]:[left,right];
+  indices.forEach((index,i)=>{
+    const r=meta.metrics[index],tr=document.createElement('tr');
+    cells(tr,[titles[i],format(r.accuracy),format(r.category),format(r.instance),format(r.small),r.missed,r.absent_fp]);
+    if(index===right)tr.className='selected';
+    $('modelRows').append(tr);
+  });
+}
 function setPair(i){
   const previous=$('object').value;
   pair=i;
   [left,right]=meta.pairs[i];
+  if(meta.method==='shared_shape'){
+    const full=meta.objects.length===meta.total;
+    document.title=meta.routes[i]+' · '+(full?'全量':'精选')+'点云部件分割';
+    if(!$('scope').hidden){
+      const url=new URL($('scope').href);
+      if(i===1)url.searchParams.set('route','normals');
+      else url.searchParams.delete('route');
+      $('scope').href=url.href;
+    }
+    $('results').hidden=false;
+    modelTable();
+  }
   const compareInputs=right===1;
-  const a=compareInputs?'仅坐标':'基线',b=compareInputs?'加入法向量':'最终';
-  $('left').textContent=compareInputs?'仅坐标':'基线模型';
-  $('right').textContent=compareInputs?'坐标与法向量':'项目最终效果';
-  $('leftInfo').textContent='PointNet 初判';
-  $('rightInfo').textContent=compareInputs?'PointNet 初判':'局部复判 + MLP 裁决';
+  const [a,leftTitle,leftInfo]=meta.models?.[left] ??
+    [compareInputs?'仅坐标':'基线',compareInputs?'仅坐标':'基线模型','PointNet 初判'];
+  const [b,rightTitle,rightInfo]=meta.models?.[right] ??
+    [compareInputs?'加入法向量':'最终',compareInputs?'坐标与法向量':'项目最终效果',
+      compareInputs?'PointNet 初判':'局部复判 + MLP 裁决'];
+  $('left').textContent=leftTitle;
+  $('right').textContent=rightTitle;
+  $('leftInfo').textContent=leftInfo;
+  $('rightInfo').textContent=rightInfo;
   canvases[1].setAttribute('aria-label',$('left').textContent);
   canvases[2].setAttribute('aria-label',$('right').textContent);
   $('sort').querySelector('[value=best]').textContent=b+'得分从高到低';
@@ -217,7 +265,7 @@ function setPair(i){
   cells($('objectHead'),['部件','标注点数',a+'点数',b+'点数',a+'交并比',b+'交并比','变化 / 百分点'],'th');
   cells($('classHead'),['类别与部件','标注存在物体数',a+'平均交并比',b+'平均交并比','变化 / 百分点','完全遗漏','缺失时误收'],'th');
   [...$('route').children].forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
-  filter($('sort').value==='best'?'':previous);
+  filter(!meta.models && $('sort').value==='best'?'':previous);
 }
 function filter(previous=''){
   const cat=$('category').value,query=$('search').value.trim().toLowerCase(),test=$('outcome').value;
@@ -397,12 +445,12 @@ document.onkeydown=e=>{
     for(const cat of Object.keys(counts).sort())$('category').add(new Option(names[cat],cat));
     meta.pairs.forEach(([a,b],i)=>{
       const btn=document.createElement('button');
-      btn.textContent=b===1?'基线间对比':a===0?'仅坐标':'坐标与法向量';
+      btn.textContent=meta.routes?.[i] ?? (b===1?'基线间对比':a===0?'仅坐标':'坐标与法向量');
       btn.onclick=()=>setPair(i);
       $('route').append(btn);
     });
     $('route').hidden=meta.pairs.length===1;
-    setPair(0);
+    setPair(meta.method==='shared_shape' && new URLSearchParams(location.search).get('route')==='normals'?1:0);
   }catch(e){$('error').textContent=e.message}
 })();
 </script>

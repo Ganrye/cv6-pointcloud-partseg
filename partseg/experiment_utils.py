@@ -103,7 +103,7 @@ class ExperimentRun:
         sources = ['train_partseg.py', 'test_partseg.py', 'partseg/experiment_utils.py', 'partseg/partseg_engine.py',
                    'data_utils/provider.py', 'partseg/training_state.py', 'data_utils/ShapeNetDataLoader.py', 'requirements.txt',
                    'assets/pointcloud_report.html', 'tools/analysis/analyze_results.py', 'tools/analysis/compare_evaluations.py']
-        sources += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'models').glob('*.py'))]
+        sources += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'models').rglob('*.py'))]
         self.config = {
             'schema_version': 1, 'run_id': self.run_id, 'phase': phase, 'status': 'running',
             'started_utc': datetime.now(timezone.utc).isoformat(), 'args': vars(args).copy(),

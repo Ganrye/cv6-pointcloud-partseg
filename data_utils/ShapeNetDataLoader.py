@@ -48,7 +48,7 @@ def load_part_splits(root):
 class PartNormalDataset(Dataset):
     def __init__(self, root='./data/shapenetcore_partanno_segmentation_benchmark_v0_normal',
                  npoints=2500, split='train', class_choice=None, normal_channel=False,
-                 eval_seed=42):
+                 eval_seed=42, return_source=False):
         if split not in ('train', 'val', 'test', 'trainval'):
             raise ValueError(f'Unknown split: {split}')
         if npoints <= 0:
@@ -60,6 +60,7 @@ class PartNormalDataset(Dataset):
         self.split = split
         self.normal_channel = normal_channel
         self.eval_seed = eval_seed
+        self.return_source = return_source
         self.eval_sampling = {'method': EVAL_SAMPLING_METHOD, 'seed': eval_seed,
                               'npoints': npoints, 'replace': True}
         self.catfile = str(Path(root) / 'synsetoffset2category.txt')
@@ -98,6 +99,11 @@ class PartNormalDataset(Dataset):
         return f'{path.parent.name}/{path.stem}'
 
     def __getitem__(self, index):
+        sample = self.sample(index, fixed=self.split in ('val', 'test'))
+        return sample if self.return_source else sample[:3]
+
+    def sample(self, index, *, fixed):
+        """Include original indices so duplicate draws can share a geometric prediction."""
         if index in self.cache:
             point_set, cls, seg = self.cache[index]
         else:
@@ -110,7 +116,7 @@ class PartNormalDataset(Dataset):
             seg = data[:, -1].astype(np.int32)
             if len(self.cache) < self.cache_size:
                 self.cache[index] = (point_set, cls, seg)
-        if self.split in ('val', 'test'):
+        if fixed:
             identity = self.object_id(self.datapath[index][1])
             key = f'{EVAL_SAMPLING_METHOD}|{self.eval_seed}|{identity}'
             seed = int.from_bytes(hashlib.sha256(key.encode()).digest()[:4], 'little')
@@ -118,7 +124,7 @@ class PartNormalDataset(Dataset):
             choice = rng.choice(len(seg), self.npoints, replace=True)
         else:
             choice = np.random.choice(len(seg), self.npoints, replace=True)
-        return point_set[choice], cls.copy(), seg[choice]
+        return point_set[choice], cls.copy(), seg[choice], choice
 
     def __len__(self):
         return len(self.datapath)

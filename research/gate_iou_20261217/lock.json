@@ -1,0 +1,50 @@
+{
+  "original": "ed39c6fa3020ad4ce20a8249bdf0331044b53e31a3db086a4d3293c29a3ec094",
+  "protocol": "08697ad5f0832d67f7de078561a30edc912a82ce6ca309918de8c5abda52bf30",
+  "choices": {
+    "single": {
+      "kind": "context_labels",
+      "cut": 0.05,
+      "tune": {
+        "kind": "context_labels",
+        "runs": 3,
+        "cut": 0.05,
+        "instance": 86.65267985594593,
+        "category": 80.16652855966751,
+        "small": 40.110299745030865,
+        "eligible": true,
+        "instance_sd": 0.0673377898192548,
+        "seed_493": 86.72383273142204,
+        "seed_494": 86.58994961237235,
+        "seed_495": 86.6442572240434
+      },
+      "weights": {
+        "493": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+        "494": "98e31c727fc0ffe7750f3d6f325c60f39174aae96e585ba5b2271ce7087aa85f",
+        "495": "5262f8aa73811f3dcd842f5d1be27a7e06716150b1e86c027bf5452d01e6022c"
+      }
+    },
+    "dual": {
+      "kind": "ssg_context_labels",
+      "cut": 0.15,
+      "tune": {
+        "kind": "ssg_context_labels",
+        "runs": 3,
+        "cut": 0.15,
+        "instance": 86.70665091287795,
+        "category": 80.59145170246728,
+        "small": 40.67812057464078,
+        "eligible": true,
+        "instance_sd": 0.02285682018391812,
+        "seed_493": 86.73303818460082,
+        "seed_494": 86.69392433931174,
+        "seed_495": 86.69299021472129
+      },
+      "weights": {
+        "493": "65bbfe9e174b612c3ddef6bdeca157ca25447d98574a49c4e712e48c68bb6bea",
+        "494": "b47fd7a6f2318bb7d5058c3010eafe65d274a5beaf244e86cd96794704be2ad0",
+        "495": "4d444f84d9967a6b1a9da4da4916bcea60bf43d124e54d7b0b389c754188bb41"
+      }
+    }
+  }
+}

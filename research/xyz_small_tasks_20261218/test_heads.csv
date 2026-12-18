@@ -1,0 +1,5 @@
+﻿track,method,n,accepted,gain_mae_pp,small_changed_n,small_changed_mae_pp,novel,novel_accepted,recovery_brier,false_add_brier,recoverable_actions,recoverable_gain_positive,recoverable_pred_positive,recovery_accepted,false_add_accepted,false_add_total,small_gain_accepted,small_loss_accepted
+joint,weighted,178664,4652,2.1694858,11101,3.1242564,33926,73,0.0064549,0.15944445,231,231,13,7,27,25952,307,261
+joint,plain,178664,3845,2.0861952,11101,3.013146,33926,101,0.0065076193,0.15946497,231,231,3,2,36,25952,287,197
+iou,weighted,178565,4486,2.3290014,10853,3.2298918,36113,93,0.0069102356,0.16796272,265,265,17,11,30,27158,305,248
+iou,plain,178565,3734,2.252663,10853,3.1409476,36113,162,0.0069767013,0.16784923,265,265,4,8,61,27158,277,188

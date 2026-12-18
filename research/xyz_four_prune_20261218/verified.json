@@ -1,0 +1,98 @@
+{
+  "checked": {
+    "tune": {
+      "n": 930,
+      "small": 202,
+      "variants": 50,
+      "table": "58ff6f76c097aa1b890e691d602cd91fd451419ab189326a302510059bf8da1f",
+      "pred": "08a8e1ff02c370abfa20e8ee2396c6de3720940419288c5de5e55e1add464194",
+      "extra": "3df86dcedda8e47db0c26e0f97705eed1ede2c8511caa153f456bed898ce04a8"
+    },
+    "review": {
+      "n": 937,
+      "small": 192,
+      "variants": 50,
+      "table": "b1358204d9fed62ed8f6d360763f256b751be4fcd30e71150a5ae94232e205ba",
+      "pred": "d0057b94b254d3106172a8fb267ce43c05dd86acfd05497a778ab8d08b99a54b",
+      "extra": "4c6f5dcd23d0d7559ccf971f86ea2686427210a8a7e60f30de8f6b4fdeb01eb0"
+    },
+    "test": {
+      "n": 2874,
+      "small": 681,
+      "variants": 50,
+      "table": "f33823e8c60ad51660e0f2d9929359ff8310f0a8c8f85ac7a8c57024f2531acb",
+      "pred": "181a56370332d5f2287419850a36da36589e05870d0ee2cb320ff2e0581209c5",
+      "extra": "f56547b9b61efb2e393a1f4a93876ce3015db526c2526612147544d3024b477b"
+    }
+  },
+  "locked": "9688028da167811bc0c3fb16f16f33e2f8678aaea79c11ee4f2ea343cc7210d6",
+  "extra": "5ea3be3f281666f084ef4b47d11a5e5834c016e230d6cca24f982426d6955463",
+  "sources": {
+    "tune": {
+      "previous": {
+        "verified": "563889b9d305fc3a686572d503f1c0363441ba0156832c20f1eb29ba8b6ab5be",
+        "gate": "49f4b9f6cc773c1158627a46996c3e26048cbd54bca40681f65a094055e27e40",
+        "pointnet": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+        "geometry": {
+          "patch_493.pt": "cd03f12bcceed0f2ab45ef7662cb09e07044f8bb3bfbfa803063b670922525b6",
+          "patch_494.pt": "d9e938d1c5429095cde24c6749b3c25fd6ba37460826f41cb0d551dea3a4aefb",
+          "patch_495.pt": "74ecd1ea1b229d5eda0b37a0d590b5757aeda36d0c2d0e257700f2a23420a3b2"
+        },
+        "sources": "e43152c8e30c91a1ef5690e437afdf64ea6554ba514e57579104ffca2891ce3a"
+      },
+      "stage": "tune",
+      "n": 930,
+      "channels": 3,
+      "gate": "oof",
+      "max_error": 0.0,
+      "cache": "746c371611a4c0331e56950823ca7e6163fc1dc97fd33b8b22c35bb4a8c24886",
+      "four": "4f3bed24526d97e563b002b9ca1537a5d909eaa514526a8a8cd5d78c40c68623",
+      "visual": "91146c059f8b9006930da401388b9b91c81c58031e46eef94fd74312288411bd",
+      "retrieval": "fd90865150b12825b9405210da099594232ee5244e763a1b76cee7c53c917c92"
+    },
+    "review": {
+      "previous": {
+        "verified": "563889b9d305fc3a686572d503f1c0363441ba0156832c20f1eb29ba8b6ab5be",
+        "gate": "49f4b9f6cc773c1158627a46996c3e26048cbd54bca40681f65a094055e27e40",
+        "pointnet": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+        "geometry": {
+          "patch_493.pt": "cd03f12bcceed0f2ab45ef7662cb09e07044f8bb3bfbfa803063b670922525b6",
+          "patch_494.pt": "d9e938d1c5429095cde24c6749b3c25fd6ba37460826f41cb0d551dea3a4aefb",
+          "patch_495.pt": "74ecd1ea1b229d5eda0b37a0d590b5757aeda36d0c2d0e257700f2a23420a3b2"
+        },
+        "sources": "e43152c8e30c91a1ef5690e437afdf64ea6554ba514e57579104ffca2891ce3a"
+      },
+      "stage": "review",
+      "n": 937,
+      "channels": 3,
+      "gate": "replayed",
+      "max_error": 0.0,
+      "cache": "75bc2635c2fd13f301e2594c40598ff759770fa8a26a5a81c61924e43464bb3b",
+      "four": "75b3925e94909263e8e39a78f621b8ae723d403389cbfeddaede72c3a75a82a4",
+      "visual": "91146c059f8b9006930da401388b9b91c81c58031e46eef94fd74312288411bd",
+      "retrieval": "fd90865150b12825b9405210da099594232ee5244e763a1b76cee7c53c917c92"
+    },
+    "test": {
+      "previous": {
+        "verified": "563889b9d305fc3a686572d503f1c0363441ba0156832c20f1eb29ba8b6ab5be",
+        "gate": "49f4b9f6cc773c1158627a46996c3e26048cbd54bca40681f65a094055e27e40",
+        "pointnet": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+        "geometry": {
+          "patch_493.pt": "cd03f12bcceed0f2ab45ef7662cb09e07044f8bb3bfbfa803063b670922525b6",
+          "patch_494.pt": "d9e938d1c5429095cde24c6749b3c25fd6ba37460826f41cb0d551dea3a4aefb",
+          "patch_495.pt": "74ecd1ea1b229d5eda0b37a0d590b5757aeda36d0c2d0e257700f2a23420a3b2"
+        },
+        "sources": "e43152c8e30c91a1ef5690e437afdf64ea6554ba514e57579104ffca2891ce3a"
+      },
+      "stage": "test",
+      "n": 2874,
+      "channels": 3,
+      "gate": "replayed",
+      "max_error": 0.0,
+      "cache": "44304c376de08ddfc4f494b9315876669d5d8dfb850978ab2a45dbc669f7e65e",
+      "four": "d72672891f3c4297f060de437bb4f3876663cc8c6b550fe440f53ad234a63d6b",
+      "visual": "e845593a63d8db7e365fd978df2e6717239d9733b7b017f981c6034a5b7d47c0",
+      "retrieval": "ea6a5774ea90e33077e742e1892af75c70895b13bc88ec91927388e43169dd60"
+    }
+  }
+}

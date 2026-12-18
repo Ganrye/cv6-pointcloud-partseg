@@ -1,0 +1,45 @@
+{
+  "targets_checked": 1593,
+  "review": {
+    "objects": 937,
+    "small": 192,
+    "variants": 26
+  },
+  "test": {
+    "objects": 2874,
+    "small": 681,
+    "variants": 26
+  },
+  "unchanged": {
+    "original": {
+      "best_model.pth": "0e835ab9e1c8ae0682da78c22d4f1e45a1f12959452312e07d805980752908ab",
+      "mlp.pt": "ed39c6fa3020ad4ce20a8249bdf0331044b53e31a3db086a4d3293c29a3ec094",
+      "context_labels_493.pt": "948665b0700bb759e4f79895d774d46ac33d42e2d224b801ee2e703c9617eaaf",
+      "blend_123.pt": "21b3205284d649c400964e6d261e7b4653614a50c02f9954052e669c23a59ae3",
+      "blend_42.pt": "54ec6f46f2d28210bdebb82411d0eef4e7fabee5216dcf7c4907baa166bc32a0",
+      "blend_7.pt": "d62b374062614621a2102916b6b601f578e1b9a02feeae25cc3034af362fdd9b",
+      "presence": "8bd7c0ef63e69765231d9929ce950bc880615fd382a7bf362e134768f338bdd6",
+      "plan": "94bb49490f34527165dba7d497b0ed9cb822a0c5189c9f4280c6eadc399dd683",
+      "guard": "256456ca4e09edf326b5043c3f615c5768af5271d5c5e596e71e25210362f258",
+      "prob.pt": "b84be7b83f3bed477271a7cf48513f5ec8f7804d39d44ed8b5bc59fb1341907d",
+      "local.pt": "f139fd27d6d8204d09cab10090d00c9346a4aae90f0d1474ca3f7bf324a2e648",
+      "graph.pt": "5a28c4cec85a79f6b7a3808d76bd913213b33f04ede0aab799e9c9e8ee4e817f",
+      "shape.pt": "62fa7abbae7d8efd59d18ad118e98f528772f8a5d22adcf7bbddd65d5728d729"
+    },
+    "new": {
+      "patch_493.pt": "cd03f12bcceed0f2ab45ef7662cb09e07044f8bb3bfbfa803063b670922525b6",
+      "patch_494.pt": "d9e938d1c5429095cde24c6749b3c25fd6ba37460826f41cb0d551dea3a4aefb",
+      "patch_495.pt": "74ecd1ea1b229d5eda0b37a0d590b5757aeda36d0c2d0e257700f2a23420a3b2"
+    },
+    "lock_sha256": "9dc279d9bf4e3fcf51f727017a9f9a07d51cce504d6c279c85a8d9c98db7a6d8"
+  },
+  "new": {
+    "direct_493.pt": "2041adad5c67cbf81ba4f70922d639313d574bee7308ed0b5d90a12b0e84afb0",
+    "direct_494.pt": "4eb6cbdc4e1d9999bd9e572081507298951aae3c095f14e747c76accbefa2ad1",
+    "direct_495.pt": "9bcde690161ad2062185b6ea150a1889e9b92f5422ed100f7f3d40faaaf6a4be",
+    "scaled_493.pt": "ca69463adda5d03a03ac2a74c6ce8a5e24a7095bacae4c82a16ff586da82370b",
+    "scaled_494.pt": "c7e1267338d1d458db3ff08aa7633e2f553122c87a8bf8baa21b7f783a9e1a25",
+    "scaled_495.pt": "e5627577f363312b9d357cb6e0283c97ddb122d498946aa3b414c96d6ba99c68"
+  },
+  "selection": "7ebdb1dbacaee2619eb1776d7367c7e5bac32e0b4b7a21ca6c4ce3a7d35bcfcd"
+}

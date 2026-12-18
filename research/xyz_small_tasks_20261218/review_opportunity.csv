@@ -1,0 +1,13 @@
+﻿track,reference,method,missed,preserve,reachable,true_positive_gain,positive_gain_pred,positive_tiny_pred,actual_hit
+joint,fixed,weighted,77,0,42,42,1,42,1
+joint,fixed,plain_same,77,0,42,42,1,39,1
+joint,fixed,mixed,77,0,42,42,1,42,1
+joint,raw,weighted,76,0,41,41,0,41,0
+joint,raw,plain_same,76,0,41,41,0,38,0
+joint,raw,mixed,76,0,41,41,0,41,0
+iou,fixed,weighted,79,0,43,43,0,43,0
+iou,fixed,plain_same,79,0,43,43,0,40,0
+iou,fixed,mixed,79,0,43,43,0,43,0
+iou,raw,weighted,79,0,43,43,0,43,0
+iou,raw,plain_same,79,0,43,43,0,40,0
+iou,raw,mixed,79,0,43,43,0,43,0

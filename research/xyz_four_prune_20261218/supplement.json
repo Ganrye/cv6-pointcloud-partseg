@@ -1,0 +1,46 @@
+{
+  "code": "3c0042b46488db172ef8ee867ab56b760072b9e39958ce0dec21992bf32670ef",
+  "selected": "no_spatial_no_four_mirror",
+  "settings": {
+    "shared_presence": [
+      "shared",
+      "presence",
+      "closed"
+    ],
+    "shared_presence_simple_geo": [
+      "shared",
+      "presence",
+      "no_boost"
+    ],
+    "shared_shape": [
+      "shared",
+      "shape",
+      "closed"
+    ],
+    "shared_no_boost": [
+      "shared",
+      "no_boost",
+      "closed"
+    ],
+    "no_spatial_no_four_mirror": [
+      "no_sym",
+      "presence",
+      "closed"
+    ],
+    "shared_presence_no_geo": [
+      "shared",
+      "presence",
+      "off"
+    ],
+    "no_spatial_no_mirrors": [
+      "neither",
+      "presence",
+      "closed"
+    ],
+    "no_spatial_no_geo_boost": [
+      "dual",
+      "presence",
+      "no_boost"
+    ]
+  }
+}

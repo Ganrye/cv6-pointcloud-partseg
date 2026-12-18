@@ -1,0 +1,34 @@
+{
+  "use40": {
+    "always189": [],
+    "large189": [
+      0
+    ],
+    "small189": [
+      1
+    ],
+    "typical_size": [],
+    "spread": [],
+    "part_count": [
+      0
+    ],
+    "minority": [],
+    "category": [
+      1,
+      7,
+      9,
+      15
+    ]
+  },
+  "otherwise": 189,
+  "keys": {
+    "always189": "typical_size",
+    "large189": "typical_size",
+    "small189": "typical_size",
+    "typical_size": "typical_size",
+    "spread": "spread",
+    "part_count": "part_count",
+    "minority": "minority",
+    "category": "category"
+  }
+}

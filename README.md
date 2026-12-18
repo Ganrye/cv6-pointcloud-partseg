@@ -2,7 +2,9 @@
 
 《计算机视觉》课程项目：在 ShapeNetPart 数据集上进行三维点云物体部件分割，为每个点预测部件标签。支持 PointNet、PointNet++ SSG / MSG，输入为 XYZ 坐标与物体类别，可选加入法向量；评测输出点准确率、Class mIoU、Instance mIoU 和各物体类别的 mIoU。
 
-当前流程：**train 更新参数 → 独立 val 固定点评测并选模 → test 固定点最终测试**。三个划分在物体层面互不重叠。
+**当前 XYZ 主方案为四专家门控与双分支几何融合**，实验名为 `xyz_fusion`。使用 [正式训练和测试入口](#四专家门控与双分支几何融合) 即可复评。原有 PointNet、PointNet++ 和法向量路线继续独立运行。
+
+训练、验证和测试划分在物体层面互不重叠。常规模型使用 train 训练、val 选模和 test 测试。融合方案沿用已完成实验的协议，另外使用验证集中的 930 件物体拟合门控，余下 937 件用于复核。测试集此前参与过错误分析。
 
 基于 [PointNet / PointNet++ PyTorch 实现](https://github.com/yanx27/Pointnet_Pointnet2_pytorch)。来源与许可证见 [UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)。
 
@@ -20,11 +22,11 @@ Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器
 
 ### 交互式点云查看器
 
-双击 `打开全量点云查看器.cmd` 或直接打开 [docs/index.html](docs/index.html)。页面自带 16 类共 160 件物体，每件包含同一组 2,048 个点、真实标注和四组预测，无需启动 Python 服务。双击脚本时，若本机有 `log/p3_viewer/index.html`，还可点“查看全量”切换到 2,874 件，再点“返回精选”。
+双击 `打开全量点云查看器.cmd` 默认打开本机的 `log/p3_viewer/index.html`，可浏览 16 类全部 2,874 件测试物体。点“返回精选”可切换到 160 件样例，再点“查看全量”返回，切换时保留所选路线。若本机没有全量文件，脚本会打开 [精选页](docs/index.html)。两页均内嵌点云、真实标注和预测，无需启动 Python 服务。
 
-默认按**右侧模型的物体 IoU 从高到低**排序，选择框显示分数。切换“仅坐标”“坐标与法向量”“基线间对比”时按当前结果重新排序。如需查看相对基线进步最大的案例，选择“提升最大优先”。拖动、滚轮同步控制三栏视角，点击“错误对照”查看红色错点。搜索支持物体名称、编号、原始 ID 和部件名。[部件中文名](assets/part_names.js)依据标注区域概括，仅用于展示。
+左上角可切换 **仅 XYZ** 和 **XYZ + 法向量**。两条路线均依次展示真实标注、对应的 PointNet 基线和最终方案。仅 XYZ 使用四专家门控与双分支几何融合，法向量路线使用局部复判与 MLP 裁决。默认按右侧模型的物体 IoU 降序排列，切换路线时保留当前物体。选择“提升最大优先”可查看增幅最大的案例。拖动、滚轮同步控制三栏视角，点击“错误对照”查看红色错点。搜索支持物体名称、编号、原始 ID 和[部件中文名](assets/part_names.js)。
 
-每类先按仅坐标路线的物体 IoU 变化选取两端、上下四分位和中位附近的 5 件样例，再补入其余物体中最终 IoU 最高的 5 件。精选样例偏向高分，页面底部的全测试集统计仍使用全部 2,874 件物体。
+每类按四专家最终结果相对基线的物体 IoU 变化选取两端、上下四分位和中位附近的 5 件样例，再补入其余物体中最终 IoU 最高的 5 件。精选样例偏向高分。展开“全测试集模型对比”可查看全部 2,874 件物体的指标，三种 XYZ 方法的实例平均 IoU 依次为 82.801%、84.198% 和 85.534%。
 
 ### 直接在当前仓库发布
 
@@ -33,19 +35,16 @@ Windows 下双击根目录的 **运行项目演示.cmd**，或直接在浏览器
 3. 部署完成后点击 **Visit site**。本仓库的默认地址为 [在线点云演示](https://ganrye.github.io/cv6-pointcloud-partseg/)。后续更新同一发布分支的 `docs/index.html` 即可。线上展示 160 件样例，无需上传 `log/`、权重或训练数据目录。
 
 <details>
-<summary>从四组评测结果重新生成页面</summary>
+<summary>从正式测试结果重新生成四专家对比页面</summary>
 
-在项目根目录运行以下 PowerShell 命令。更换模型时将目录换成使用相同采样和投票设置、带 `--save_all_predictions` 的评测结果。第一条导出命令生成仓库页面，第二条生成仅保存在本机的全量页面。
+在项目根目录运行以下 PowerShell 命令。[导出脚本](tools/viewer/export_fusion_html.py) 读取三次正式 XYZ 评测及原有两组法向量评测的 `all_predictions`，核对物体标识、坐标、点顺序、真值和指标。已有完整评测时可以直接执行最后两条命令。用 `--log_dir` 可选择另一个已导出全部预测的融合实验。
 
 ```powershell
-$galleryRuns = @(
-    '--xyz', 'log/part_seg/P3_offline_20261216/XYZ/evaluations/20261216T092122133211Z_f21b54',
-    '--normals', 'log/part_seg/P3_offline_20261216/XYZ_normals/evaluations/20261216T092241025838Z_60ff5f',
-    '--xyz-final', 'log/part_seg/pointnet_xyz_b/evaluations/20261201T120018541375Z_232bca',
-    '--normals-final', 'log/part_seg/normals_local_gate_20261201/mlp/evaluations/20261201T122140167023Z_8878b0'
-)
-.\.venv\Scripts\python.exe -m tools.viewer.export_p3_html @galleryRuns --per-category 10 --output docs/index.html
-.\.venv\Scripts\python.exe -m tools.viewer.export_p3_html @galleryRuns --per-category 0 --output log/p3_viewer/index.html
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_b --b_policy baseline --batch_size 8 --save_all_predictions
+.\.venv\Scripts\python.exe test_partseg.py --log_dir pointnet_xyz_b --b_policy learned --batch_size 8 --save_all_predictions
+.\.venv\Scripts\python.exe test_partseg.py --log_dir xyz_fusion --save_all_predictions
+.\.venv\Scripts\python.exe -m tools.viewer.export_fusion_html
+.\.venv\Scripts\python.exe -m tools.viewer.export_fusion_html --per-category 0 --output log/p3_viewer/index.html
 ```
 
 </details>
@@ -78,11 +77,17 @@ cv6-pointcloud-partseg/
 ├── 打开全量点云查看器.cmd     # Windows 双击打开 P3 查看器
 ├── partseg/                 # 训练和测试共用的实现
 │   ├── partseg_engine.py    # 每轮训练、推理与指标计算
+│   ├── fusion_training.py   # 冻结专家，训练三个种子的逐点门控
 │   ├── training_state.py    # 随机状态、批次顺序与断点恢复
 │   └── experiment_utils.py  # 日志、源码快照、图表和报告
-├── models/                  # PointNet / PointNet++ 网络与损失
+├── models/                  # 分割模型与损失
+│   ├── pointnet_part_seg_b.py       # PointNet、局部复判 B 和 40 维裁决器
+│   ├── pointnet_part_seg_fusion.py  # XYZ 双分支融合与已有标签约束
+│   └── xyz_fusion/          # 视觉、检索、门控、空间结构与几何区域模块
 ├── data_utils/              # ShapeNetDataLoader.py 读取与采样，provider.py 做数据增强
 ├── tools/                   # P2 队列、P3/P4 专项分析与交付工具
+│   ├── package_xyz_fusion.py # 从已训练组件一次性打包正式权重
+│   ├── build_xyz_bank.py     # 仅从训练集生成检索库
 │   ├── analysis/            # 重绘训练曲线、导出评测表、对比两次评测、分析部件
 │   └── viewer/              # 点云页面导出、查看器启动程序与 HTTP 服务
 ├── scripts/windows/         # P2 训练队列快捷命令：状态、暂停、恢复
@@ -119,6 +124,32 @@ cv6-pointcloud-partseg/
 |---|---|---|
 | `train_partseg.py` | train 训练、val 评测并保存最优权重 | `--model`、`--epoch`、`--batch_size`、`--npoint`、`--log_dir`、`--eval_seed` |
 | `test_partseg.py` | 加载指定实验的权重，在 test 上评测 | `--log_dir`、`--batch_size`、`--num_point`、`--num_votes`、`--eval_seed` |
+
+### 四专家门控与双分支几何融合
+
+本机已打包正式权重，并用 12,105 件训练物体构建检索库。运行以下命令即可从 ShapeNetPart 原始文件重新推理。使用支持 BF16 的 CUDA 显卡，固定 2,048 点、单次前向和纯 XYZ 输入。复现实验使用种子 42、批大小 8，不加 `--normal`。
+
+```powershell
+.\.venv\Scripts\python.exe test_partseg.py --log_dir xyz_fusion --batch_size 8 --num_workers 2 --eval_seed 42 --save_all_predictions
+```
+
+模型从 PointNet 初判的低置信度区域选 409 点，每点使用 32 个近邻复判。四专家分支逐点组合初判、复判、六视角深度图的 DINOv2 预测和训练集同类前五件投票。另一分支用 189 维 MLP 裁决，再从前 20 件参考物体中自适应筛选并融合。两路各占一半，合并后做一次镜像校正，再由空间结构网络连续调节小部件概率。独立几何网络提出 32 个八点区域，只接受当前预测已存在的标签。
+
+测试输出位于 `log/part_seg/xyz_fusion/evaluations/<运行编号>/`。打开 `report.html` 查看结果，`metrics.json` 记录小部件 IoU、遗漏和缺失部件误报，`all_predictions/` 保存逐物体预测。使用正式权重复测 2,874 件物体，点准确率 93.9726%，类别平均 IoU 81.9724%，实例平均 IoU 85.5345%，小部件平均 IoU 44.4819%，完全遗漏 218 个小部件，缺失部件误报 106 次。
+
+**重新训练门控**时使用新的输出目录。训练入口固定两条分支的上游模型，重新初始化三个门控，分别用种子 42、7、123 训练 16 轮。训练只读取验证集指定的 930 件校准物体及训练参考库。输出包含完整权重，默认复用基础实验的训练库。训练日志与每轮损失保存在新实验的 `runs/<运行编号>/`。这是最终门控阶段的训练入口，不包含全部上游模型的从零训练。
+
+```powershell
+.\.venv\Scripts\python.exe train_partseg.py --model pointnet_part_seg_fusion --fusion_base xyz_fusion --log_dir xyz_fusion_refit --epoch 16 --batch_size 32
+.\.venv\Scripts\python.exe test_partseg.py --log_dir xyz_fusion_refit --save_all_predictions
+```
+
+**换机或恢复文件**时，复制 `log/part_seg/xyz_fusion/checkpoints/best_model.pth` 和 `bank/`。权重包含 DINOv2 编码器，训练库按需从磁盘读取，两者均由 Git 忽略。已有权重却缺少训练库时只运行第二条命令。第一条仅适用于本机旧实验迁移，需有原 `pointnet_xyz_b` 权重与 `research` 下的各组件权重。打包和建库均拒绝覆盖已有目标。打包后，推理与门控复训均无需 `research` 目录或预先导出的测试预测。
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.package_xyz_fusion --log_dir xyz_fusion
+.\.venv\Scripts\python.exe -m tools.build_xyz_bank --log_dir xyz_fusion
+```
 
 ### 1. 先运行一轮，检查完整流程
 
@@ -203,14 +234,15 @@ cv6-pointcloud-partseg/
 | 参数 | 默认值 | 含义与使用方式 |
 |---|---|---|
 | `--log_dir` | **必填** | 要测试的实验名称。例如 `pointnet_xyz_val_run01` 会加载 `log/part_seg/pointnet_xyz_val_run01/checkpoints/best_model.pth`；填写实验目录名，不是完整目录或 `.pth` 路径。 |
-| `--batch_size` | `24` | 每批测试的物体数，只影响推理时的分批与显存占用。本机已验证 `8`，无需与训练的 batch size 相同。 |
+| `--batch_size` | 融合模型 `8`，其他模型 `24` | 每批测试的物体数。复现融合结果建议保持为 8。 |
 | `--num_point` | `2048` | 每个测试物体采样的点数；对应训练的 `--npoint`，建议使用相同值以保持评测设置一致。 |
 | `--normal` | 关闭 | 是否使用 XYZ＋法向量，必须与训练权重对应的输入通道一致。训练用了 `--normal`，测试也要加；训练仅用 XYZ，测试也不加。 |
 | `--eval_seed` | 自动读取权重中的种子；权重未记录时用 `42` | **测试期间的 test 评测种子。** 推荐省略，让脚本自动沿用该次训练保存的值。若明确写 `--eval_seed 7`，就使用 `7`，覆盖权重中记录的值。省略参数时，评测点仍然固定。详见下面的对应示例。 |
 | `--num_workers` | `4` | test 的 DataLoader 子进程数，`0` 关闭多进程。 |
 | `--vis_samples` | `16` | 测试时导出的真实点云样本数；按类别轮流、文件顺序预先选择，默认每类一个，不按预测好坏挑选。`0` 关闭点云 PNG/NPZ 导出，仍保存指标、类别图和报告。 |
 | `--gpu` | `0` | 用于推理的 NVIDIA GPU 编号，本机使用 `--gpu 0`。 |
-| `--num_votes` | `3` | 对同一批采样点执行多少次前向传播，再平均分割得分；必须为正整数。`1` 表示单次推理，增大数值会增加耗时，未必提升结果；它不表示重新采样次数或训练轮数。 |
+| `--num_votes` | XYZ+B 和融合模型 `1`，其他模型 `3` | 对同一批采样点执行前向传播并平均分割得分。融合模型仅支持单次推理。 |
+| `--b_policy` | XYZ+B 默认 `learned` | 仅适用于 `pointnet_xyz_b`。`baseline` 输出初判，`legacy` 比较最高置信度，`learned` 使用 40 维 MLP。 |
 | `-h` / `--help` | — | 打印参数帮助并退出，不执行评测。 |
 
 测试没有 `--model`、`--epoch`、`--learning_rate` 或 `--optimizer` 参数。新权重记录了模型名称，测试优先读取该名称，再用项目 `models/` 中的结构加载权重；旧权重要求实验 `logs/` 下恰好有一个模型日志，再从其文件名推断模型。请保持模型代码兼容，旧权重还需保留对应日志，并避免在同一实验目录混用不同模型。如果只有一个单独的 `.pth` 文件，当前测试入口不能直接通过参数指定它。

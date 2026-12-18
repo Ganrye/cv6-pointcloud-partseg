@@ -67,7 +67,8 @@ def analyze(identity, category, arrays, scores, parts, totals):
         if not np.array_equal(points, cloud['points']) or not np.array_equal(truth, cloud['truth']):
             raise ValueError(f'Point or GT mismatch: {identity}')
         pred = cloud['prediction']
-        if pred.shape != truth.shape or not np.isin(pred, parts).all() or row['category'] != category:
+        if (pred.shape != truth.shape or not np.isin(pred, parts).all() or
+                (row is not None and row['category'] != category)):
             raise ValueError(f'Invalid predictions: {identity}')
         correct.append(pred == truth)
         values = []
@@ -84,7 +85,7 @@ def analyze(identity, category, arrays, scores, parts, totals):
             else:
                 stats[3] += int(found.any())
         ious.append(sum(values) / len(values))
-        if (abs(ious[-1] - float(row['iou'])) > 1e-9 or
+        if row is not None and (abs(ious[-1] - float(row['iou'])) > 1e-9 or
                 abs(correct[-1].mean() - float(row['accuracy'])) > 1e-9):
             raise ValueError(f'Prediction metrics disagree: {identity}')
     return ious, correct
@@ -158,7 +159,7 @@ def standalone_template():
     return head, DECODER + tail
 
 
-def export(paths, output, per_category=5):
+def export(paths, output, per_category=5, *, writer=write_data):
     head, tail = standalone_template()
     head = head.replace('<title>', '<title>离线版 · ')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -166,7 +167,7 @@ def export(paths, output, per_category=5):
         staging = Path(temp) / 'offline.html'
         with staging.open('w', encoding='utf-8', newline='\n') as out:
             out.write(head)
-            write_data(paths, out, per_category)
+            writer(paths, out, per_category)
             out.write(OFFLINE + tail)
         staging.replace(output)
     print(f'{output.stat().st_size:,} bytes: {output}')

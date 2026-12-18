@@ -1,0 +1,22 @@
+{
+  "previous": "77fc164f8147193182ab359e5d5f1e1cbae34c4d7f6dd92278138a4adb35dd6c",
+  "new": {
+    "proposal_713.pt": "b00cca6a7679516bad3038f79cfcd88d695dac73050416c0c2424b486d51c818",
+    "proposal_714.pt": "122f3d4fb072657435c30d42d80f152c74649c07ba885885fb17d62d01d1e18f",
+    "gain_493.pt": "e2216539a87ef0c9182c4eca414706742d4c84a9335f1f5e05b485661c132003",
+    "gain_494.pt": "3b55290ca1217700f956b80c1cc73f1ab15a4a0b7f13077fd82d74508f0459ff",
+    "gain_495.pt": "3aae1c539ab84fb186710ad78fecb3d1106dad85b04aa6374a5ac0cf26d6edd4"
+  },
+  "targets": 2560,
+  "review": {
+    "objects": 937,
+    "small": 192,
+    "variants": 24
+  },
+  "test": {
+    "objects": 2874,
+    "small": 681,
+    "variants": 24
+  },
+  "selection": "9c918a304a478f2bd7059107a522fca94a31df669e2abc52db895459f6195b03"
+}
