@@ -1,0 +1,65 @@
+{
+  "split": "test",
+  "validation": {
+    "XYZ": {
+      "sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604",
+      "epoch": 133,
+      "miou": 0.8552527323564596
+    },
+    "normal": {
+      "epoch": 123,
+      "miou": 0.8621864334934891,
+      "sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5"
+    },
+    "invT": {
+      "epoch": 198,
+      "miou": 0.8621970610292106,
+      "sha256": "6f85ff9b7c5d41674263aa2a2994bcab89459994fce47286cf5aea079125a7b0"
+    }
+  },
+  "metrics": {
+    "XYZ": {
+      "accuracy": 0.9302101002522617,
+      "class_accuracy": 0.8154937534598184,
+      "class_miou": 0.7757970392098746,
+      "instance_miou": 0.8280148479976616,
+      "objects": 2874,
+      "points": 5885952
+    },
+    "normal": {
+      "accuracy": 0.935587650052192,
+      "class_accuracy": 0.8369631213245704,
+      "class_miou": 0.7967482091234483,
+      "instance_miou": 0.8386777463905638,
+      "objects": 2874,
+      "points": 5885952,
+      "small_iou": 0.393067709014076,
+      "small_instances": 681,
+      "fallback": 0
+    },
+    "invT": {
+      "accuracy": 0.9367140608689979,
+      "class_accuracy": 0.8361666972095796,
+      "class_miou": 0.7895662088129571,
+      "instance_miou": 0.8392432266410627,
+      "objects": 2874,
+      "points": 5885952,
+      "small_iou": 0.39660700561452544,
+      "small_instances": 681,
+      "fallback": 0
+    }
+  },
+  "delta_pp": {
+    "accuracy": 0.11264108168058673,
+    "class_miou": -0.718200031049121,
+    "instance_miou": 0.0565480250498851,
+    "small_iou": 0.35392966004494375
+  },
+  "inst_ci_pp": [
+    -0.21385159438356913,
+    0.339806881013709
+  ],
+  "fixed": 94183,
+  "harmed": 87553,
+  "contrast": "invT - normal"
+}
