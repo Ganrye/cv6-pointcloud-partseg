@@ -49,12 +49,14 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(len({row['object_id'] for row in meta['objects']}), 160)
         self.assertEqual(page.count('<script id="cloud-'), 160)
         self.assertEqual(meta['method'], 'shared_shape')
-        self.assertEqual(meta['pairs'], [[0, 2], [3, 4]])
+        self.assertEqual(meta['pairs'], [[0, 2], [3, 5]])
+        self.assertEqual(meta['tables'], [[0, 1, 2], [3, 4, 5]])
         self.assertEqual(meta['routes'], ['仅 XYZ', 'XYZ + 法向量'])
         self.assertEqual([meta['models'][right][1] for _, right in meta['pairs']],
-                         ['四专家门控与双分支几何融合', '局部复判 + MLP 裁决'])
-        self.assertEqual([round(r['instance'] * 100, 3) for r in meta['metrics'][3:]],
-                         [83.868, 84.429])
+                         ['四专家门控与双分支几何融合', '四专家门控与镜像校正'])
+        self.assertEqual([round(r['instance'] * 100, 4) for r in meta['metrics'][3:]],
+                         [83.8679, 84.4289, 85.1946])
+        self.assertEqual([meta['metrics'][5][k] for k in ('missed', 'absent_fp')], [193, 175])
         self.assertEqual((meta['total'], meta['small']), (2874, 681))
         self.assertEqual(len(meta['parts']), 50)
         self.assertEqual([round(r['instance'] * 100, 3) for r in meta['metrics'][:3]],
@@ -80,6 +82,29 @@ class GalleryTests(unittest.TestCase):
             for (a, b), changes in zip(meta['pairs'], row['changes'], strict=True):
                 before, after = labels[a] == truth, labels[b] == truth
                 self.assertEqual(changes, [(~before & after).sum(), (before & ~after).sum()])
+
+    def test_demo_uses_the_same_four_expert_labels_as_pages(self):
+        page = (ROOT / 'docs/index.html').read_text(encoding='utf-8')
+        meta = json.loads(page.split('<script id="gallery-index" type="application/json">', 1)[1].split('</script>', 1)[0])
+        demo = (ROOT / 'assets/demo_samples.js').read_text(encoding='utf-8')
+        data = json.loads(demo.split('const dataset = ', 1)[1].strip().removesuffix(';'))
+        indices = [i for pair in meta['pairs'] for i in pair]
+        self.assertEqual(data['runIds'], [meta['runIds'][i] for i in indices])
+        self.assertEqual(data['models'], [meta['models'][i][1:] for _, i in meta['pairs']])
+        self.assertEqual(data['metrics'], [[meta['metrics'][i][k] for k in ('instance','category','small')]
+                                           for i in indices])
+        clouds = page.split('<script id="cloud-')[1:]
+        slots = {row['object_id']: i for i, row in enumerate(meta['objects'])}
+        self.assertEqual(len(data['categories']), 16)
+        for group in data['categories'].values():
+            self.assertEqual(len(group['cases']), 3)
+            for case in group['cases']:
+                block = clouds[slots[case['id']]]
+                raw = gzip.decompress(base64.b64decode(block.split('>', 1)[1].split('<', 1)[0], validate=True))
+                sets = np.frombuffer(raw, dtype='u1', offset=12 * 2048).reshape(-1, 2048)
+                packed = base64.b64decode(case['data'], validate=True)
+                shown = np.frombuffer(packed, dtype='u1', offset=6 * 2048).reshape(-1, 2048)
+                np.testing.assert_array_equal(shown, sets[[0] + [k+1 for k in indices]])
 
     def test_local_routes(self):
         server=ThreadingHTTPServer(('127.0.0.1',0),make_handler(FakeGallery()))

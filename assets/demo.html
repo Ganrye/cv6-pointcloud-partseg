@@ -75,7 +75,8 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 .pane+.pane{border-left:1px solid #344855}
 .caption{display:flex;justify-content:space-between;align-items:center;padding:var(--inset) var(--inset) 0;gap:5px;line-height:28px}
 h2{font-size:22px;letter-spacing:.04em}
-.caption strong{font-size:21px;font-weight:600}
+.caption strong{font-size:21px;font-weight:600;white-space:nowrap}
+#method{font-size:clamp(14px,1.54vw,22px);letter-spacing:0}
 .pane:last-child h2,.pane:last-child strong{color:#93d2ff}
 .pane p{font-size:15px;line-height:22px;margin:4px var(--inset) 0;color:#b6c9d7}
 canvas{width:100%;height:100%;min-height:0;display:block;touch-action:none;cursor:grab}
@@ -212,15 +213,16 @@ details[open] summary{background:var(--tint);border-radius:10px 10px 0 0}
   <section id="stage">
     <div class="panes">
       <div class="pane"><div class="caption"><h2>真实标注</h2></div><p id="count"></p><canvas aria-label="真实分割"></canvas></div>
-      <div class="pane"><div class="caption"><h2>基线模型</h2><strong id="before"></strong></div><p title="PointNet">逐点初判</p><canvas aria-label="基线预测"></canvas></div>
-      <div class="pane"><div class="caption"><h2>项目最终效果</h2><strong id="after"></strong></div><p title="PointNet + 局部复判 + MLP 裁决">局部复判 → 多层感知机裁决</p><canvas aria-label="最终预测"></canvas></div>
+      <div class="pane"><div class="caption"><h2>PointNet 基线</h2><strong id="before"></strong></div><p id="baselineInfo"></p><canvas aria-label="基线预测"></canvas></div>
+      <div class="pane"><div class="caption"><h2 id="method"></h2><strong id="after"></strong></div><p id="methodInfo"></p><canvas aria-label="四专家预测"></canvas></div>
     </div>
     <div class="legend" id="legend"></div>
   </section>
   <details>
     <summary>样例详情与操作说明</summary>
     <div class="foot"><div id="changes" aria-live="polite"></div><span>拖动同步旋转　·　滚轮缩放　·　← → 切换类别</span></div>
-    <div class="foot"><span id="identity"></span><span>按仅用坐标时的交并比变化选例，两种输入展示同一物体。</span></div>
+    <div class="foot"><span id="small"></span><span>按仅用坐标时的交并比变化选例，两种输入展示同一物体。</span></div>
+    <div class="foot" id="archive" hidden></div>
   </details>
 </main>
 <script src="part_names.js"></script>
@@ -274,11 +276,18 @@ function update() {
     el(id).innerHTML = '<strong>'+percent(start)+'</strong><i>→</i><strong>'+percent(end)+'</strong><span>'+difference(end-start)+'</span>';
   }
   el('count').textContent = sample.points.length.toLocaleString('en-US')+' 个采样点 · '+parts.length+' 个合法部件';
-  el('before').textContent = '交并比 '+percent(oldScore);
-  el('after').textContent = '交并比 '+percent(newScore);
+  el('baselineInfo').textContent = (route?'坐标与法向量':'仅坐标')+' · 逐点初判';
+  const [title, detail] = dataset.models[route];
+  el('method').textContent = title;
+  el('methodInfo').textContent = detail;
+  canvases[2].setAttribute('aria-label',title);
+  el('before').textContent = percent(oldScore);
+  el('after').textContent = percent(newScore);
+  el('small').textContent = '小部件平均交并比　'+percent(dataset.metrics[route*2][2])+' → '+percent(dataset.metrics[route*2+1][2]);
+  el('archive').hidden = !route;
+  el('archive').textContent = route ? '法向量四专家加镜像的实例平均交并比为 '+(dataset.metrics[3][0]*100).toFixed(4)+'%（本机复测），论文表 12 存档为 85.2183%。' : '';
   el('changes').innerHTML = '<span>本例交并比 '+difference(newScore-oldScore)+'</span> <span>纠正 '+fixed+' 点</span> <span>新增错误 '+harmed+' 点</span>';
   el('changes').className = newScore >= oldScore ? 'gain' : 'loss';
-  el('identity').textContent = '物体编号　'+sample.id;
   colors = new Map(parts.map((part,i) => [part,palette[i]]));
   el('legend').replaceChildren();
   const legend = parts.map(p => [partNames[p],colors.get(p)]);
@@ -402,7 +411,7 @@ document.onkeydown = e => {
   if (e.key==='ArrowLeft') step(-1);
 };
 for (const [key,name] of Object.entries(names)) el('category').add(new Option(name,key));
-el('scope').textContent = dataset.total.toLocaleString('en-US')+' 个物体 · 16 类　基线 → 最终';
+el('scope').textContent = dataset.total.toLocaleString('en-US')+' 个物体 · 16 类　基线 → 四专家';
 choose();
 const observer = new ResizeObserver(draw);
 canvases.forEach(canvas => observer.observe(canvas));

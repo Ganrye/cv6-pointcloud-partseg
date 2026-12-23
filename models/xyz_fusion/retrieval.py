@@ -5,6 +5,18 @@ import torch
 import torch.nn.functional as F
 
 
+def backbone_digest(state):
+    """Bind a train bank to one frozen feature extractor, independent of its gates."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    for name, tensor in sorted(state.items()):
+        if name.startswith("frozen.net."):
+            digest.update(name.encode())
+            digest.update(tensor.detach().cpu().contiguous().numpy().tobytes())
+    return digest.hexdigest()
+
+
 def describe(x, f):
     span = (x.amax(1) - x.amin(1)).clamp_min(1e-5)
     bins = ((x - x.amin(1, True)) / span[:, None] * 9).long().clamp(0, 8)
@@ -82,6 +94,30 @@ class ReferenceBank(torch.nn.Module):
         for name in ("categories", "descriptors"):
             self.register_buffer(name, torch.from_numpy(np.load(root / f"{name}.npy")), persistent=False)
 
+    def match(self, query, index):
+        xyz, f, y = (
+            torch.from_numpy(a[index]).to(query.device) for a in (self.xyz, self.features, self.labels)
+        )
+        key = embed(xyz, f, False)
+        values, matched = (query[:, None] @ key.transpose(-1, -2)).max(-1)
+        return values, y.long().gather(2, matched)
+
+    def five_votes(self, x, features, categories, index=None):
+        """Only five references; explicit indices are for the matched random control."""
+        if index is None:
+            similarity = describe(x, features.float()) @ self.descriptors.T
+            similarity.masked_fill_(categories[:, None] != self.categories[None], -torch.inf)
+            index = similarity.topk(5).indices
+        if (
+            index.shape != (len(x), 5)
+            or (index < 0).any()
+            or (index >= len(self.categories)).any()
+            or not (self.categories[index] == categories[:, None]).all()
+        ):
+            raise ValueError("Expected five same-category training references per object")
+        scores, labels = self.match(embed(x, features, True), index.cpu().numpy())
+        return retrieve(scores, labels, None, (0, 12, 0))
+
     def forward(self, x, features, categories):
         descriptor = describe(x, features.float())
         similarity = descriptor @ self.descriptors.T
@@ -98,15 +134,46 @@ class ReferenceBank(torch.nn.Module):
         query = embed(x, features, True)
         labels, scores = [], []
         for index in np.split(nearest.cpu().numpy(), 4, axis=1):
-            xyz, f, y = (
-                torch.from_numpy(a[index]).to(x.device) for a in (self.xyz, self.features, self.labels)
-            )
-            key = embed(xyz, f, False)
-            values, matched = (query[:, None] @ key.transpose(-1, -2)).max(-1)
+            values, matched_labels = self.match(query, index)
             scores.append(values)
-            labels.append(y.long().gather(2, matched))
+            labels.append(matched_labels)
         votes = x.new_zeros(len(x), x.size(1), 6)
         weights = (scores[0].float() * 12).softmax(1)
         votes.scatter_add_(2, labels[0].transpose(1, 2), weights.transpose(1, 2))
         adaptive = retrieve(torch.cat(scores, 1), torch.cat(labels, 1), sim, (0.035, 50, 60))
         return votes, adaptive
+
+
+def validate_bank(bank, dataset, checkpoint, *, normal=False):
+    """Fail before inference if the train bank, protocol or category mapping changed."""
+    import json
+    from partseg.experiment_utils import file_sha256
+
+    if not (bank / "manifest.json").is_file():
+        raise FileNotFoundError(
+            "Build the train bank with python -m tools.build_xyz_bank --log_dir " + bank.parent.name
+        )
+    manifest = json.loads((bank / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        checkpoint["protocol"] != ("normal_four" if normal else "shared_shape")
+        or checkpoint["normal_channel"] != normal
+        or manifest.get("normal_channel", False) != normal
+        or dataset.normal_channel != normal
+        or (
+            (normal or "backbone_sha256" in manifest)
+            and manifest.get("backbone_sha256") != backbone_digest(checkpoint["model_state_dict"])
+        )
+        or (normal and manifest["files"]["xyz.npy"] != checkpoint["visual_train_sha256"])
+        or dataset.eval_sampling != checkpoint["eval_sampling"]
+        or manifest["count"] != 12105
+        or manifest["train"] != dataset.split_summary["membership_sha256"]["train"]
+        or manifest["sampling"] != checkpoint["eval_sampling"]
+        or manifest["classes"] != list(dataset.classes)
+        or checkpoint["classes"] != manifest["classes"]
+        or manifest["parts"] != [dataset.seg_classes[k] for k in dataset.classes]
+        or manifest["parts"] != checkpoint["parts"]
+    ):
+        raise ValueError("Fusion bank, input channels, sampling or checkpoint metadata differ")
+    for name in ("xyz.npy", "labels.npy", "categories.npy", "descriptors.npy", "features.npy"):
+        if file_sha256(bank / name) != manifest["files"][name]:
+            raise ValueError(f"Incorrect reference bank digest for {name}")

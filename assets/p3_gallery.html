@@ -148,6 +148,7 @@ tbody tr:hover{background:#f1f8ff}
       <thead><tr><th>模型</th><th>点准确率</th><th>类别平均交并比</th><th>实例平均交并比</th><th>小部件交并比</th><th>小部件遗漏</th><th>缺失部件误报</th></tr></thead>
       <tbody id="modelRows"></tbody>
     </table></div>
+    <p id="archive" hidden></p>
     <p>小部件共 681 个，每个含 1 至 102 个标注点。遗漏指未预测出该小部件，误报指预测了标注中不存在的部件。测试集已用于此前的错误分析。</p>
   </details>
   <details>
@@ -215,15 +216,19 @@ function classTable(){
 }
 function modelTable(){
   const xyz=left===0;
-  const titles=xyz
-    ? ['PointNet 基线','PointNet + 局部复判 + 40 维 MLP','四专家门控与双分支几何融合网络']
-    : ['PointNet 法向量基线','法向量主干 + 局部复判 + MLP 裁决'];
+  const indices=meta.tables?.[pair] ?? (xyz?[left,1,right]:[left,right]);
+  const titles=[xyz?'PointNet 基线':'六通道 PointNet 基线','局部复判 + 40 维 MLP',meta.models[right][1]];
   $('routeInfo').textContent=xyz
-    ? '三种方法均使用相同的 XYZ 采样点，不输入法向量。四专家包括 PointNet 初判、局部复判、同类检索与 DINOv2 多视图预测，门控结果再与 189 维 MLP 分支融合，并通过空间和几何校正得到最终分割。'
-    : '两种方法均输入 XYZ 坐标与法向量。右栏在该路线的 PointNet 初判上加入局部复判和 MLP 裁决。';
-  const format=v=>(v*100).toFixed(3)+'%';
+    ? '仅输入坐标。四专家门控与 189 维 MLP 检索分支等权融合，再进行镜像校正、小部件空间调节和几何区域融合。'
+    : indices.length===3
+      ? '六通道初判后分别进行两组实验。右栏将初判、局部复判、多视角预测和同类检索逐点融合，再做镜像校正。40 维 MLP 仅作独立对照。'
+      : '两组均使用坐标和法向量。右栏展示局部复判与 MLP 裁决。';
+  const format=v=>(v*100).toFixed(4)+'%';
+  $('archive').hidden=xyz || indices.length!==3;
+  if(!$('archive').hidden){
+    $('archive').textContent='四专家加镜像的实例平均交并比在论文表 12 中为 85.2183%。本页使用本地复测的逐点预测，实测值为 '+format(meta.metrics[right].instance)+'。';
+  }
   $('modelRows').replaceChildren();
-  const indices=xyz?[left,1,right]:[left,right];
   indices.forEach((index,i)=>{
     const r=meta.metrics[index],tr=document.createElement('tr');
     cells(tr,[titles[i],format(r.accuracy),format(r.category),format(r.instance),format(r.small),r.missed,r.absent_fp]);

@@ -1,6 +1,7 @@
-"""Refit just the three final XYZ gates using the original stratified calibration subset."""
+"""Refit the gate ensemble on 930 XYZ or 1,867 normal-route validation objects."""
 
 import argparse
+import importlib
 from pathlib import Path
 
 import numpy as np
@@ -20,8 +21,16 @@ LOG = ROOT / "log/part_seg"
 
 def parse_fusion_args(argv):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=["pointnet_part_seg_fusion"])
-    parser.add_argument("--fusion_base", default="xyz_fusion", help="frozen experiment under log/part_seg")
+    parser.add_argument(
+        "--model", required=True, choices=["pointnet_part_seg_fusion", "pointnet_part_seg_normal_fusion"]
+    )
+    parser.add_argument("--normal", action="store_true", help="required for six-channel fusion")
+    parser.add_argument(
+        "--fit_controls",
+        action="store_true",
+        help="also fit three, feature-only and random gates for the normal ablation",
+    )
+    parser.add_argument("--fusion_base", help="frozen experiment under log/part_seg")
     parser.add_argument("--log_dir", required=True, help="new output experiment")
     parser.add_argument("--gpu", default="0")
     parser.add_argument("--epoch", type=int, default=16, help="epochs per gate, seeds 42, 7, 123")
@@ -31,6 +40,11 @@ def parse_fusion_args(argv):
     )
     parser.add_argument("--num_workers", type=int, default=2)
     args = parser.parse_args(argv)
+    if args.normal != (args.model == "pointnet_part_seg_normal_fusion"):
+        parser.error("use --normal exactly for pointnet_part_seg_normal_fusion")
+    if args.fit_controls and not args.normal:
+        parser.error("--fit_controls requires normal fusion")
+    args.fusion_base = args.fusion_base or ("normal_fusion" if args.normal else "xyz_fusion")
     if min(args.epoch, args.batch_size, args.learning_rate) <= 0 or args.num_workers < 0:
         parser.error("invalid epochs, batch size, rate or workers")
     return args
@@ -48,16 +62,36 @@ def calibration_indices(categories):
 
 
 @torch.no_grad()
-def collect(model, loader):
+def collect(model, loader, random_ids=None):
     batches = []
+    random_batches = []
+    offset = 0
     for xyz, classes, labels in tqdm(loader, desc="Frozen experts"):
         c = classes.flatten().long().cuda()
         x = xyz.cuda()
-        features, prob, mask = model.experts(x, F.one_hot(c, 16).float())[0]
+        category = F.one_hot(c, 16).float()
         local = labels.cuda().long() - model.lookup[c, :1]
+        if random_ids is None:
+            features, prob, mask = model.experts(x, category)[0]
+        else:
+            ids = random_ids[offset : offset + len(x)].to(x.device)
+            (features, prob, mask), extra = model.paired_experts(x, category, ids)
+            rp = extra[1].gather(-1, local[:, :, None, None].expand(-1, -1, 4, 1)).squeeze(-1)
+            random_batches.append((extra[0][..., 65:].cpu(), rp[..., 3:].cpu()))
+            offset += len(x)
         target_prob = prob.gather(-1, local[:, :, None, None].expand(-1, -1, 4, 1)).squeeze(-1)
-        batches.append((features, target_prob, mask))
-    return tuple(torch.cat(column) for column in zip(*batches))
+        batches.append((features.cpu(), target_prob.cpu(), mask.cpu()))
+    standard = tuple(torch.cat(column) for column in zip(*batches))
+    result = {"retrieved": standard}
+    if random_ids is not None:
+        x, prob, valid = standard
+        rx, rp = (torch.cat(col) for col in zip(*random_batches))
+        result["three"] = (x[..., :65], prob[..., :3], valid[..., :3])
+        no_vote = valid.clone()
+        no_vote[..., 3] = False
+        result["feature"] = (x, prob, no_vote)
+        result["random"] = (torch.cat([x[..., :65], rx], -1), torch.cat([prob[..., :3], rp], -1), valid)
+    return result
 
 
 def fit_gate(net, inputs, epochs, batch_size, rate, seed, log):
@@ -84,8 +118,9 @@ def fit_gate(net, inputs, epochs, batch_size, rate, seed, log):
 
 
 def train_fusion(args):
-    from pointnet_part_seg_fusion import get_model, validate_bank
     from xyz_fusion.gates import network
+
+    module = importlib.import_module(args.model)
 
     destination = LOG / args.log_dir
     target = destination / "checkpoints/best_model.pth"
@@ -95,42 +130,67 @@ def train_fusion(args):
         raise RuntimeError("The DINOv2 depth encoder requires CUDA BF16 support")
     path = LOG / args.fusion_base / "checkpoints/best_model.pth"
     base = torch.load(path, map_location="cpu", weights_only=True)
-    if base["model"] != args.model or base["normal_channel"]:
-        raise ValueError("A packaged XYZ fusion checkpoint is required")
+    if base["model"] != args.model or base["normal_channel"] != args.normal:
+        raise ValueError("A packaged fusion checkpoint with matching input channels is required")
     bank_name = base.get("bank_experiment", args.fusion_base)
     bank = LOG / bank_name / "bank"
     val = PartNormalDataset(
         root=ROOT / "data/shapenetcore_partanno_segmentation_benchmark_v0_normal",
         split="val",
+        normal_channel=args.normal,
         npoints=2048,
         eval_seed=42,
     )
-    indices = calibration_indices([category for category, _ in val.datapath])
-    if len(indices) != 930 or val.split_summary["membership_sha256"] != base["split_fingerprints"]:
+    indices = (
+        list(range(len(val)))
+        if args.normal
+        else calibration_indices([category for category, _ in val.datapath])
+    )
+    if (
+        len(indices) != (1867 if args.normal else 930)
+        or val.split_summary["membership_sha256"] != base["split_fingerprints"]
+    ):
         raise ValueError("Invalid calibration split")
-    validate_bank(bank, val, base)
+    module.validate_bank(bank, val, base)
     seeds = (42, 7, 123)
     with b_inference_precision(), ExperimentRun(destination, "train", args) as run:
         run.update(
             source=file_sha256(path),
             gate_seeds=seeds,
             calibration_split="val",
-            calibration_seed=120103,
+            calibration_seed=None if args.normal else 120103,
             calibration_ids=[val.object_id(val.datapath[i][1]) for i in indices],
         )
-        model = get_model(50, parts=base["parts"], encoder=base["encoder"], bank=bank)
+        model = module.get_model(
+            50, normal_channel=args.normal, parts=base["parts"], encoder=base["encoder"], bank=bank
+        )
         model.load_state_dict(base["model_state_dict"])
         loader = DataLoader(Subset(val, indices), batch_size=8, num_workers=args.num_workers)
-        inputs = collect(model.cuda().eval(), loader)
+        base.pop("control_gates", None)
+        base.pop("control_rng", None)
+        random_ids = None
+        if args.fit_controls:
+            rng = np.random.default_rng(42)
+            random_ids = module.random_references(model.bank.categories, val, rng)
+            base["control_rng"] = rng.bit_generator.state
+        datasets = collect(model.cuda().eval(), loader, random_ids)
         history = []
-        for i, seed in enumerate(seeds):
-            torch.manual_seed(seed)
-            gate = network().cuda()
-            history.extend(
-                fit_gate(gate, inputs, args.epoch, args.batch_size, args.learning_rate, seed, run.logger.info)
-            )
-            model.gates[i].load_state_dict(gate.state_dict())
-        write_csv(run.directory / "gate_loss.csv", history, ["seed", "epoch", "loss", "lr"])
+        for mode, data in datasets.items():
+            inputs = tuple(t.cuda() for t in data)
+            run.logger.info("Fitting %s on %d validation objects", mode, len(indices))
+            for i, seed in enumerate(seeds):
+                torch.manual_seed(seed)
+                gate = network(inputs[1].size(-1)).cuda()
+                rows = fit_gate(
+                    gate, inputs, args.epoch, args.batch_size, args.learning_rate, seed, run.logger.info
+                )
+                history.extend(dict(mode=mode, **row) for row in rows)
+                if mode == "retrieved":
+                    model.gates[i].load_state_dict(gate.state_dict())
+                else:
+                    base.setdefault("control_gates", {}).setdefault(mode, []).append(gate.cpu().state_dict())
+            del inputs
+        write_csv(run.directory / "gate_loss.csv", history, ["mode", "seed", "epoch", "loss", "lr"])
         base.update(
             model_state_dict=model.cpu().state_dict(),
             bank_experiment=bank_name,

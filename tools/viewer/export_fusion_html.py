@@ -1,8 +1,10 @@
-"""Export the paired XYZ experiments and separate historical normals comparisons."""
+"""Export all presentation pages from the two independently evaluated fusion routes."""
 
 import argparse
+import base64
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -11,32 +13,32 @@ from tools.viewer.view_p3 import ROOT, load_arrays, read_csv
 
 
 LOG = ROOT / "log/part_seg"
-NORMALS = [
-    LOG / "P3_offline_20261216/XYZ_normals/evaluations/20261216T092241025838Z_60ff5f",
-    LOG / "normals_local_gate_20261201/mlp/evaluations/20261201T122140167023Z_8878b0",
-]
 MODELS = [
     ["基线", "PointNet 基线", "仅 XYZ"],
     ["MLP", "局部复判 + MLP", "PointNet 初判 · 40 维 MLP 裁决"],
     ["四专家", "四专家门控与双分支几何融合", "仅 XYZ · 统一镜像校正与小部件概率调节"],
     ["基线", "PointNet 基线", "XYZ + 法向量"],
-    ["复判", "局部复判 + MLP 裁决", "XYZ + 法向量 · 40 维 MLP"],
+    ["MLP", "局部复判 + MLP", "XYZ + 法向量 · 40 维 MLP 裁决"],
+    ["四专家", "四专家门控与镜像校正", "XYZ + 法向量 · 同类检索与多视角预测"],
 ]
 ROUTES = ["仅 XYZ", "XYZ + 法向量"]
-PAIRS = [[0, 2], [3, 4]]
+PAIRS = [[0, 2], [3, 5]]
+TABLES = [[0, 1, 2], [3, 4, 5]]
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def latest_run(experiment, policy=None):
+def latest_run(experiment, policy=None, *, normal=False):
     """Use a completed fixed-point run that saved all predictions for this policy."""
     for path in sorted((LOG / experiment / "evaluations").glob("*/config.json"), reverse=True):
         config = read_json(path)
         args = config["args"]
         if (
             config["status"] == "completed"
+            and args.get("normal") == normal
+            and not args.get("no_mirror", False)
             and args.get("b_policy") == policy
             and args.get("eval_seed") == 42
             and args.get("num_votes") == 1
@@ -45,11 +47,25 @@ def latest_run(experiment, policy=None):
             return path.parent
     raise FileNotFoundError(
         f"Run test_partseg.py --log_dir {experiment} --save_all_predictions "
-        f"with eval_seed 42 and b_policy={policy}"
+        + ("--normal " if normal else "")
+        + (f"--b_policy {policy} " if policy else "")
+        + "--eval_seed 42"
     )
 
 
-def write_fusion(paths, out, per_category):
+def collect(paths):
+    if len(paths) != len(MODELS):
+        raise ValueError("Expected baseline, local MLP and fusion for each route")
+    refs = [read_json(p / "metrics.json") for p in paths]
+    for (base, local, final), protocol in zip(TABLES, ("shared_shape", "normal_four"), strict=True):
+        if (
+            refs[base].get("b_policy") != "baseline"
+            or refs[local].get("b_policy") != "learned"
+            or refs[base]["checkpoint_sha256"] != refs[local]["checkpoint_sha256"]
+            or refs[final]["fusion"]["protocol"] != protocol
+            or (protocol == "normal_four" and refs[final].get("mirror") is not True)
+        ):
+            raise ValueError(f"Incompatible baseline, MLP or fusion run for {protocol}")
     evaluations = [read_run(path, i >= 3) for i, path in enumerate(paths)]
     protocol, entries, _ = evaluations[0]
     ids = sorted(entries)
@@ -114,7 +130,6 @@ def write_fusion(paths, out, per_category):
                 absent_fp=sum(stats[j][3] for stats in totals.values()),
             )
         )
-    reference = read_json(paths[2] / "metrics.json")
     fields = dict(
         instance="instance_miou",
         category="class_miou",
@@ -123,12 +138,31 @@ def write_fusion(paths, out, per_category):
         missed="small_part_missed",
         absent_fp="absent_part_false_positives",
     )
-    if (
-        small_n != 681
-        or reference["fusion"]["protocol"] != "shared_shape"
-        or any(abs(summary[2][k] - reference[field]) > 1e-8 for k, field in fields.items())
-    ):
-        raise ValueError("Recomputed four-expert metrics disagree with the official evaluation")
+    if small_n != 681:
+        raise ValueError("Unexpected number of small parts")
+    for path, scores, reference in zip(paths, summary, refs, strict=True):
+        for k, field in fields.items():
+            if abs(scores[k] - reference[field]) > 1e-8:
+                raise ValueError(f"{path}: recomputed {field} disagrees with saved metrics")
+    print("Verified six predictions for 2,874 objects", [r["instance"] for r in summary], flush=True)
+    meta = dict(
+        pairs=PAIRS,
+        tables=TABLES,
+        models=MODELS,
+        routes=ROUTES,
+        metrics=summary,
+        parts=[dict(category=c, part=k, stats=stats) for (c, k), stats in sorted(totals.items())],
+        total=len(ids),
+        small=small_n,
+        method="shared_shape",
+        runIds=[p.name for p in paths],
+    )
+    return meta, records, runs, xyz, truth, predictions
+
+
+def write_fusion(bundle, out, per_category):
+    meta, records, runs, xyz, truth, predictions = bundle
+    ids = list(records)
 
     selected = representative_ids(runs[0], runs[2], per_category)
     lookup = {oid: i for i, oid in enumerate(ids)}
@@ -138,25 +172,71 @@ def write_fusion(paths, out, per_category):
         samples.append(records[oid])
         encoded = pack_cloud(xyz[i], truth[i], [p[i] for p in predictions])
         out.write(f'<script id="cloud-{slot}" type="application/octet-stream">{encoded}</script>\n')
-    parts = [dict(category=c, part=k, stats=stats) for (c, k), stats in sorted(totals.items())]
-    data = dict(
-        objects=samples,
-        pairs=PAIRS,
-        parts=parts,
-        models=MODELS,
-        routes=ROUTES,
-        metrics=summary,
-        total=len(ids),
-        small=small_n,
-        method="shared_shape",
-    )
+    data = dict(meta, objects=samples)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     out.write(
         '<script id="gallery-index" type="application/json">'
         + encoded.replace("<", r"\u003c")
         + "</script>\n"
     )
-    print(f"{len(samples)}/{len(ids)} objects", summary[:3])
+    print(f"{len(samples)}/{len(ids)} objects")
+
+
+def write_demo(bundle, target):
+    """Preserve the compact, synchronous demo format with the two fusion predictions."""
+    meta, records, runs, xyz, truth, predictions = bundle
+    indices = [i for pair in PAIRS for i in pair]
+    groups = {}
+    for i, oid in enumerate(records):
+        delta = runs[2][oid]["iou"] - runs[0][oid]["iou"]
+        groups.setdefault(records[oid]["category"], []).append((delta, oid, i))
+    categories = {}
+    for name, entries in groups.items():
+        entries.sort()
+        cases = []
+        for rank in (-1, (len(entries) - 1) // 2, 0):
+            _, oid, i = entries[rank]
+            coords = np.rint(xyz[i].clip(-1, 1) * 32767).astype("<i2")
+            labels = np.stack([truth[i], *(predictions[j][i] for j in indices)])
+            data = base64.b64encode(coords.tobytes() + labels.tobytes()).decode("ascii")
+            cases.append(dict(id=oid, data=data))
+        categories[name] = dict(
+            parts=[p["part"] for p in meta["parts"] if p["category"] == name], cases=cases
+        )
+    data = dict(
+        total=meta["total"],
+        metrics=[[meta["metrics"][i][k] for k in ("instance", "category", "small")] for i in indices],
+        models=[MODELS[b][1:] for _, b in PAIRS],
+        runIds=[meta["runIds"][i] for i in indices],
+        categories=categories,
+    )
+    with TemporaryDirectory(dir=target.parent) as tmp:
+        staged = Path(tmp) / target.name
+        staged.write_text(
+            "// XYZ int16 LE, GT, XYZ baseline/fusion, normal baseline/fusion (uint8).\n"
+            "const dataset = "
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            + ";\n",
+            encoding="utf8",
+            newline="\n",
+        )
+        staged.replace(target)
+
+
+def export_all(bundle):
+    from tools.viewer.export_pages import export_pages
+
+    full = ROOT / "log/p3_viewer/index.html"
+    export(bundle, ROOT / "docs/index.html", 10, writer=write_fusion)
+    export(bundle, full, 0, writer=write_fusion)
+    export(bundle, ROOT / "deliverables/现场演示.html", 5, writer=write_fusion)
+    with TemporaryDirectory(dir=ROOT / "deliverables") as tmp:
+        from shutil import copyfile
+
+        copyfile(full, Path(tmp) / "full.html")
+        (Path(tmp) / "full.html").replace(ROOT / "deliverables/p3_gallery_full.html")
+    write_demo(bundle, ROOT / "assets/demo_samples.js")
+    export_pages()
 
 
 if __name__ == "__main__":
@@ -164,6 +244,14 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "docs/index.html")
     parser.add_argument("--per-category", type=int, default=10, help="0 embeds all test objects")
     parser.add_argument("--log_dir", default="xyz_fusion", help="fusion experiment with exported predictions")
+    parser.add_argument(
+        "--normal_log_dir", default="normal_fusion", help="six-channel fusion with mirror enabled"
+    )
+    parser.add_argument(
+        "--all-pages",
+        action="store_true",
+        help="refresh the demo, Pages, full and offline galleries together",
+    )
     args = parser.parse_args()
     if (
         args.per_category < 0
@@ -175,6 +263,12 @@ if __name__ == "__main__":
         latest_run("pointnet_xyz_b", "baseline"),
         latest_run("pointnet_xyz_b", "learned"),
         latest_run(args.log_dir),
-        *NORMALS,
+        latest_run("normal_b", "baseline", normal=True),
+        latest_run("normal_b", "learned", normal=True),
+        latest_run(args.normal_log_dir, normal=True),
     ]
-    export(paths, args.output, args.per_category, writer=write_fusion)
+    bundle = collect(paths)
+    if args.all_pages:
+        export_all(bundle)
+    else:
+        export(bundle, args.output, args.per_category, writer=write_fusion)

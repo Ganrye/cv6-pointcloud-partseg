@@ -23,7 +23,11 @@ sys.path.insert(0, str(ROOT / 'models'))
 def parse_args(argv=None):
     mode = argparse.ArgumentParser(add_help=False)
     mode.add_argument('--model')
-    if mode.parse_known_args(argv)[0].model == 'pointnet_part_seg_fusion':
+    model = mode.parse_known_args(argv)[0].model
+    if model == 'pointnet_part_seg_b':
+        from partseg.acceptance_training import parse_acceptance_args
+        return parse_acceptance_args(argv)
+    if model in ('pointnet_part_seg_fusion', 'pointnet_part_seg_normal_fusion'):
         from partseg.fusion_training import parse_fusion_args
         return parse_fusion_args(argv)
     parser = argparse.ArgumentParser('Train ShapeNetPart with independent validation')
@@ -65,7 +69,10 @@ def weights_init(module):
 
 def main(args):
     os.environ['CUDA_VISIBLE_DEVICES'] = args.gpu
-    if args.model == 'pointnet_part_seg_fusion':
+    if args.model == 'pointnet_part_seg_b':
+        from partseg.acceptance_training import train_acceptance
+        return train_acceptance(args)
+    if args.model in ('pointnet_part_seg_fusion', 'pointnet_part_seg_normal_fusion'):
         from partseg.fusion_training import train_fusion
         return train_fusion(args)
     seed_training(args.seed, args.deterministic)

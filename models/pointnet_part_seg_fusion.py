@@ -7,7 +7,7 @@ import torch.nn.functional as F
 
 from pointnet_part_seg_b import FrozenB, acceptance_features, get_loss as get_loss
 from xyz_fusion import gates, geometry, structure
-from xyz_fusion.retrieval import ReferenceBank, mirror
+from xyz_fusion.retrieval import ReferenceBank, mirror, validate_bank as validate_bank
 from xyz_fusion.vision import VisualExpert
 
 
@@ -76,15 +76,7 @@ class get_model(nn.Module):
     def experts(self, x, category):
         classes = category.argmax(1)
         fields, features = self.frozen(x.transpose(1, 2), category, return_features=True)
-        raw, _, idx, _, patch, *_ = fields
-        legal = self.lookup[classes]
-
-        def local(probs):
-            index = legal[:, None].clamp_min(0).expand(-1, probs.size(1), -1)
-            return probs.gather(-1, index).masked_fill(legal[:, None] < 0, 0)
-
-        p = local(raw)
-        b = torch.zeros_like(p).scatter_(1, idx[..., None].expand(-1, -1, 6), local(patch))
+        p, b = gates.local_probabilities(fields, self.lookup[classes])
         vote, adaptive = self.bank(x, features, classes)
         visual, views = self.visual(x, classes)
         inputs = gates.features(x, classes, p, b, visual, views, vote)
@@ -138,29 +130,3 @@ class get_model(nn.Module):
         global_ids = legal.masked_fill(legal < 0, 50)
         out = x.new_zeros(len(x), 2048, 51).scatter_(2, global_ids[:, None].expand_as(final), final)
         return out[:, :, :50].clamp_min(torch.finfo(out.dtype).tiny).log(), None
-
-
-def validate_bank(bank, dataset, checkpoint):
-    """Fail before inference if the train bank, protocol or category mapping changed."""
-    import json
-    from partseg.experiment_utils import file_sha256
-
-    if not (bank / "manifest.json").is_file():
-        raise FileNotFoundError(
-            "Build the train bank with python -m tools.build_xyz_bank --log_dir " + bank.parent.name
-        )
-    manifest = json.loads((bank / "manifest.json").read_text(encoding="utf-8"))
-    if (
-        checkpoint["protocol"] != "shared_shape"
-        or manifest["count"] != 12105
-        or manifest["train"] != dataset.split_summary["membership_sha256"]["train"]
-        or manifest["sampling"] != checkpoint["eval_sampling"]
-        or manifest["classes"] != list(dataset.classes)
-        or checkpoint["classes"] != manifest["classes"]
-        or manifest["parts"] != [dataset.seg_classes[k] for k in dataset.classes]
-        or manifest["parts"] != checkpoint["parts"]
-    ):
-        raise ValueError("XYZ fusion bank and checkpoint metadata differ")
-    for name in ("xyz.npy", "labels.npy", "categories.npy", "descriptors.npy", "features.npy"):
-        if file_sha256(bank / name) != manifest["files"][name]:
-            raise ValueError(f"Incorrect reference bank digest for {name}")
