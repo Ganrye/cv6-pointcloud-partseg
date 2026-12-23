@@ -1,0 +1,40 @@
+diff --git a/models/pointnet_part_seg.py b/models/pointnet_part_seg.py
+--- a/models/pointnet_part_seg.py
++++ b/models/pointnet_part_seg.py
+@@ -5,6 +5,17 @@
+ import torch.nn.functional as F
+ from pointnet_utils import STN3d, STNkd, feature_transform_reguliarzer
+
++
++
++def align_normals(n, T):
++    # Row vectors. Cofactor matrix = det(T) T^{-T}. Undo the sign before normalizing.
++    a,b,c=T.unbind(1)
++    cof=torch.stack([torch.linalg.cross(b,c),torch.linalg.cross(c,a),torch.linalg.cross(a,b)],dim=1)
++    det=(a*cof[:,0]).sum(-1).view(-1,1,1)
++    scale=(T.square().sum((1,2),keepdim=True)/3).pow(1.5)
++    fallback=det.abs() <= 1e-6*scale
++    mapped=torch.bmm(n,cof)*torch.where(det<0,-1.,1.)
++    return F.normalize(torch.where(fallback,n,mapped),dim=-1,eps=1e-12),fallback
+
+ class get_model(nn.Module):
+     def __init__(self, part_num=50, normal_channel=True):
+@@ -14,6 +25,8 @@
+         else:
+             channel = 3
+         self.part_num = part_num
++        self.inverse_normals = True
++        self.register_buffer('fallback_count',torch.zeros((),dtype=torch.long),persistent=False)
+         self.stn = STN3d(channel)
+         self.conv1 = torch.nn.Conv1d(channel, 64, 1)
+         self.conv2 = torch.nn.Conv1d(64, 128, 1)
+@@ -42,6 +55,9 @@
+             point_cloud, feature = point_cloud.split(3, dim=2)
+         point_cloud = torch.bmm(point_cloud, trans)
+         if D > 3:
++            if self.inverse_normals:
++                feature, fallback = align_normals(feature, trans)
++                self.fallback_count.add_(fallback.sum())
+             point_cloud = torch.cat([point_cloud, feature], dim=2)
+
+         point_cloud = point_cloud.transpose(2, 1)

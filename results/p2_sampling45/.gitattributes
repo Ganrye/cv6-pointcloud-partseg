@@ -1,0 +1,4 @@
+# Preserve P2's original exports, including the Windows CSV line endings.
+tables/*.csv -text whitespace=cr-at-eol
+*.html -text whitespace=cr-at-eol
+protocol.json -text whitespace=cr-at-eol
