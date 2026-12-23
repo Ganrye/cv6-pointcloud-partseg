@@ -472,6 +472,8 @@ P3 新增：测试自动导出部件交并集、混淆矩阵、类别分布与�
 - [训练设置](docs/P2_RUN_PLAN.md)
 - [暂停与续训](docs/P2_PAUSE_RESUME.md)
 - [实验结果与分析](docs/P2_RESULTS.md)
+- [表 10 · 原始法向量与逆转置并单位化对照](results/p2_normal_alignment/)
+- [附录 A · 输入点数与采样稳定性（45 组评测）](results/p2_sampling45/) · [复核与复评说明](research/p2_sampling45/)
 - [模型结构与损失](docs/P2_MODEL.md)
 
 权重、200 轮指标和完整测试明细通过 `P2_交接包_20261028.zip` 单独共享。数据集和 Python 环境另行准备；本仓库保留代码、结果表和精选图表。

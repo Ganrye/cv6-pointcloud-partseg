@@ -1,0 +1,122 @@
+{
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "numpy": "2.4.6",
+  "python": "3.11.17",
+  "batch": 16,
+  "split": {
+    "train": "98bf40936e2aa46bf4f7a8c1b63daa592767a1fcf5946a872796c83e9e877841",
+    "val": "af357bac94a9132353cea6faace35906479762ff014429055c971263ebf43d23",
+    "test": "49572d3a7521b9ed2160f2a2cb7e2914f49af810425ea3834ba0323b2e7cf244"
+  },
+  "sampling": "sha256-mt19937-choice-replacement-v1",
+  "training_seed": 42,
+  "weights": {
+    "xyz": {
+      "epoch": 133,
+      "path": "cv6-pointcloud-partseg-p2\\deliverables\\P2_交接包_20261028\\训练记录与权重\\XYZ\\best_model.pth",
+      "sha256": "378e08c3ae9be0f32999d94d9281097c4b911e60e72ce04b7a2bd9e7b5b03604"
+    },
+    "normal": {
+      "epoch": 123,
+      "path": "cv6-pointcloud-partseg-p2\\deliverables\\P2_交接包_20261028\\训练记录与权重\\XYZ_normals\\best_model.pth",
+      "sha256": "6076c4d388fe9096032a0a728929237119c9b2f960c902548e09d0f3523ee0a5"
+    },
+    "invT": {
+      "epoch": 198,
+      "path": "P2_normal_followup\\run\\log\\part_seg\\invT_s42\\checkpoints\\best_model.pth",
+      "sha256": "6f85ff9b7c5d41674263aa2a2994bcab89459994fce47286cf5aea079125a7b0"
+    }
+  },
+  "parts": {
+    "Earphone": [
+      16,
+      17,
+      18
+    ],
+    "Motorbike": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "Rocket": [
+      41,
+      42,
+      43
+    ],
+    "Car": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "Laptop": [
+      28,
+      29
+    ],
+    "Cap": [
+      6,
+      7
+    ],
+    "Skateboard": [
+      44,
+      45,
+      46
+    ],
+    "Mug": [
+      36,
+      37
+    ],
+    "Guitar": [
+      19,
+      20,
+      21
+    ],
+    "Bag": [
+      4,
+      5
+    ],
+    "Lamp": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "Table": [
+      47,
+      48,
+      49
+    ],
+    "Airplane": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "Pistol": [
+      38,
+      39,
+      40
+    ],
+    "Chair": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "Knife": [
+      22,
+      23
+    ]
+  },
+  "source": {
+    "P2_normal_followup\\run\\models\\pointnet_part_seg.py": "6a32f87bdae029e52dc94bf6c5caff9dc99960b9ede382a2614b78fdc361ec5f",
+    "P2_normal_followup\\run\\models\\pointnet_utils.py": "f720a0570a90b220d471983366a777d8b043bcb1cb12d442cf93bfe48ff087a2",
+    "P2_normal_followup\\run\\partseg_engine.py": "b2b0f99d1bc47a4f88f836b60343c6ccd4b072f784c85de4c00849fe567a4b41",
+    "P2_normal_followup\\run\\data_utils\\ShapeNetDataLoader.py": "1ef0f69fd5e32bad1e20ce7c16b7e84a8b03b3f92589db2a769fd310d7a65d74"
+  }
+}
