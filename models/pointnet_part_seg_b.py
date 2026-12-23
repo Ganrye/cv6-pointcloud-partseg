@@ -1,9 +1,9 @@
-"""Frozen XYZ PointNet, geometry refiner B and its class-independent acceptance policy."""
+"""Frozen PointNet, geometry refiner B and its class-independent acceptance policy."""
 import torch
 from torch import nn
 from torch.nn import functional as F
 
-from pointnet_part_seg import get_model as XYZPointNet
+from pointnet_part_seg import get_model as PointNet
 
 
 def gather(points, index):
@@ -30,15 +30,16 @@ class GeometryHead(nn.Module):
 
 
 class FrozenB(nn.Module):
-    def __init__(self):
+    def __init__(self, normal_channel=False):
         super().__init__()
-        self.net = XYZPointNet(50, normal_channel=False)
+        self.net = PointNet(50, normal_channel=normal_channel)
         self.head = GeometryHead()
         # The complete checkpoint carries the legal-part mask in its training category order.
         self.register_buffer('mask', torch.zeros(16, 50, dtype=torch.bool))
 
     def forward(self, point_cloud, category, *, return_features=False):
-        xyz = point_cloud.transpose(1, 2).contiguous()
+        # Normals inform the backbone, never the distances or offsets of B.
+        xyz = point_cloud[:, :3].transpose(1, 2).contiguous()
         raw, _, features = self.net.forward_with_features(point_cloud.contiguous(), category)
         legal = self.mask[category.argmax(-1)]
         probabilities = torch.zeros_like(raw)
@@ -114,8 +115,11 @@ class AcceptanceMLP(nn.Module):
         self.register_buffer('sd', torch.ones(40))
         self.net = nn.Sequential(nn.Linear(40, 64), nn.SiLU(), nn.Linear(64, 32), nn.SiLU(), nn.Linear(32, 4))
 
+    def logits(self, features):
+        return self.net(((features - self.mu) / self.sd).clamp(-10, 10))
+
     def forward(self, features):
-        logits = self.net(((features - self.mu) / self.sd).clamp(-10, 10))
+        logits = self.logits(features)
         # The fourth output predicted training-time IoU utility; only the first three form a posterior.
         posterior = logits[..., :3].softmax(-1)
         return posterior[..., 1] - posterior[..., 0] > 0.20
@@ -124,26 +128,31 @@ class AcceptanceMLP(nn.Module):
 class get_model(nn.Module):
     def __init__(self, part_num, normal_channel=False, policy='learned'):
         super().__init__()
-        if part_num != 50 or normal_channel:
-            raise ValueError('The XYZ+B checkpoint requires XYZ input and 50 output parts')
+        if part_num != 50:
+            raise ValueError('PointNet+B requires 50 output parts')
         if policy not in ('learned', 'legacy', 'baseline'):
             raise ValueError(f'Unknown B policy: {policy}')
         self.policy = policy
-        self.frozen = FrozenB()
+        self.frozen = FrozenB(normal_channel)
         self.arb = AcceptanceMLP()
+
+    def decide(self, fields, policy):
+        """Apply one policy to cached, identical PointNet and B predictions."""
+        probabilities, _, candidates, candidate_p, proposal, *_ = fields
+        if policy == 'baseline':
+            return probabilities
+        if policy == 'legacy':
+            accept = proposal.amax(-1) >= candidate_p.amax(-1)
+        elif policy == 'learned':
+            accept = self.arb(acceptance_features(*fields))
+        else:
+            raise ValueError(f'Unknown B policy: {policy}')
+        chosen = torch.where(accept.unsqueeze(-1), proposal, candidate_p)
+        return probabilities.scatter(1, candidates.unsqueeze(-1).expand_as(chosen), chosen)
 
     def forward(self, point_cloud, category):
         category = category.reshape(len(point_cloud), 16)
-        fields = self.frozen(point_cloud, category)
-        probabilities, _, candidates, candidate_p, proposal, *_ = fields
-        if self.policy == 'baseline':
-            return probabilities.clamp_min(torch.finfo(probabilities.dtype).tiny).log(), None
-        if self.policy == 'legacy':
-            accept = proposal.amax(-1) >= candidate_p.amax(-1)
-        else:
-            accept = self.arb(acceptance_features(*fields))
-        chosen = torch.where(accept.unsqueeze(-1), proposal, candidate_p)
-        final = probabilities.scatter(1, candidates.unsqueeze(-1).expand_as(chosen), chosen)
+        final = self.decide(self.frozen(point_cloud, category), self.policy)
         return final.clamp_min(torch.finfo(final.dtype).tiny).log(), None
 
 

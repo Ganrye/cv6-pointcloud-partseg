@@ -52,8 +52,22 @@ def context_features(xyz, first, candidates, proposals, objects, point, a, b, ba
     return torch.cat(chunks)
 
 
-def network():
-    return nn.Sequential(nn.Linear(78, 48), nn.ReLU(), nn.Linear(48, 24), nn.ReLU(), nn.Linear(24, 4))
+def network(experts=4):
+    width = {3: 65, 4: 78}[experts]
+    return nn.Sequential(nn.Linear(width, 48), nn.ReLU(), nn.Linear(48, 24), nn.ReLU(), nn.Linear(24, experts))
+
+
+def local_probabilities(fields, legal):
+    """Pack category-specific labels. Unavailable B positions contain zero mass."""
+    raw, _, idx, _, patch, *_ = fields
+
+    def local(probs):
+        index = legal[:, None].clamp_min(0).expand(-1, probs.size(1), -1)
+        return probs.gather(-1, index).masked_fill(legal[:, None] < 0, 0)
+
+    p = local(raw)
+    b = torch.zeros_like(p).scatter_(1, idx[..., None].expand(-1, -1, 6), local(patch))
+    return p, b
 
 
 def features(xyz, cat, p, b, q, v, a):
@@ -91,6 +105,8 @@ def features(xyz, cat, p, b, q, v, a):
     x = torch.cat([x, *summary(b), active * diff(b, p), active * diff(b, q), active], -1)
     m = torch.cat([torch.ones_like(active), active, v > 0], -1)
     P = torch.stack([p, b, q], -2)
+    if a is None:
+        return x, P, m
     x = torch.cat([x, *summary(a), (a.unsqueeze(-2) - P).abs().sum(-1) * m], -1)
     valid = torch.cat([m, torch.ones_like(active)], -1)
     assert x.shape[-1] == 78 and x.isfinite().all()
